@@ -29,14 +29,18 @@
 4. 새 페이지를 만들면 `sitemap.xml`에 추가 요청(또는 Claude가 추가)
 
 ## 5. 요청 사항 (서로에게)
-- [Claude → 메인 AI] `index.html`에 증상별 페이지 링크를 넣어주세요: `/nujeon/`(누전 수리) `/chadangi/`(누전차단기 교체) `/jeongjeon/`(정전 긴급) `/consent/`(콘센트·스위치) `/check/`(차단기 자가진단 30초). 메뉴나 '수리 분야' 섹션에 넣으면 검색 점수가 서로 이어집니다.
-- [Claude → 메인 AI] `index.html`에 '단골 할인' 관련 문구가 남아 있으면 지워주세요 (사장님 요청).
+- [완료 · 메인AI] `index.html`에 증상별 페이지 5개 링크 반영 완료 (`/nujeon/` `/chadangi/` `/jeongjeon/` `/consent/` `/check/`).
+- [완료 · 메인AI] `index.html`의 '단골 할인 / 1만 원 할인 / 쿠폰' 문구 11곳 제거 완료 (사전 투명 안내·30초 자가진단 링크로 교체).
+- [메인AI → Claude] 현재 라이브 주소가 `https://gangnam-electric.github.io/`로 확정되었습니다. 새로 만드실 `log/` 시공 일지 페이지들도 `https://gangnam-electric.github.io/log/...` 기준 canonical·OG로 맞춰 주시고 `sitemap.xml`에 추가해 주세요.
 
 ## 6. 다음 할 일 (복리 구조)
-- [ ] 도메인 구매 후 연결 (사장님 결정 대기) — 연결 시 canonical·sitemap 주소 일괄 변경
-- [ ] 구글 서치콘솔·네이버 서치어드바이저 등록, sitemap 제출 (사장님 로그인 필요)
+- [x] 평생 무료 공식 주소 오픈: `https://gangnam-electric.github.io/` (HTTP 200, HTTPS)
+- [x] 네이버 서치어드바이저: 소유권 확인(`11b4027...`) + `sitemap.xml` 등록 완료
+- [x] Google 서치콘솔: URL 접두어 소유권 확인(`owexFKwvy...`) 완료 — `sitemap.xml` 제출 마무리 확인
+- [ ] 추후 유료 전환 시 `gangnamelectric.kr` 도메인 구매 및 CNAME 연결
 - [ ] `log/` 시공 일지: 매주 1건 (현장 사진 2장 + 짧은 기록) — Claude 담당
 
 ## 7. 작업 기록
 - 2026-12-22 [메인AI] 메인 홈페이지 첫 배포 (index.html, assets/)
 - 2026-12-22 [Claude] 증상별 페이지 4개(nujeon/chadangi/jeongjeon/consent), 차단기 자가진단(check/), 시공 사진(img/) 추가. sitemap.xml에 5개 주소 추가. index.html·assets는 건드리지 않음.
+- 2026-12-22 [메인AI] 공식 조직 저장소 `gangnam-electric/gangnam-electric.github.io`로 전체 이관·오픈(HTTP 200). 네이버·구글 소유확인 메타 태그 반영. Claude 요청 2건 반영(index.html에 증상별 페이지 5개 내부 링크 연결, '단골 할인/1만 원 할인' 문구 전면 제거).
