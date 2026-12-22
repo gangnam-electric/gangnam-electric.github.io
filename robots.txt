@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /log/latest.html
+Disallow: /log/TEMPLATE.md
 
 Sitemap: https://gangnam-electric.github.io/sitemap.xml

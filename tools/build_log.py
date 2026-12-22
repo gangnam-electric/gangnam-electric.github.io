@@ -108,6 +108,24 @@ def index_page(entries):
 <section><div class="wrap"><div class="loglist">{cards}</div></div></section>
 ''' + foot(sms())
 
+def latest_fragment(entries, n=3):
+    """메인 index.html에 붙일 '최신 시공 일지' 조각. 메인AI가 <!-- latest:start -->~<!-- latest:end --> 사이에 통째로 붙여 넣음.
+    경로는 사이트 루트 기준(/log/, /img/). 스타일은 .ge-latest 안에서만 적용."""
+    css = (".ge-latest{padding:56px 0;background:#F4F6F9}.ge-latest .ge-wrap{max-width:1100px;margin:0 auto;padding:0 20px}"
+           ".ge-latest h2{margin:0 0 6px;color:#082A4E}.ge-latest .ge-sub{margin:0 0 20px;color:#4B5563}"
+           ".ge-latest .ge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}"
+           ".ge-latest .ge-card{display:block;background:#fff;border-radius:14px;overflow:hidden;text-decoration:none;color:#111827;box-shadow:0 1px 3px rgba(8,42,78,.08)}"
+           ".ge-latest .ge-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}"
+           ".ge-latest .ge-card div{padding:14px 16px}.ge-latest time{font-size:13px;color:#4B5563}"
+           ".ge-latest h3{margin:4px 0 6px;font-size:18px;color:#082A4E}.ge-latest .ge-card p{margin:0;font-size:14px;color:#4B5563}"
+           ".ge-latest .ge-more{display:inline-block;margin-top:18px;font-weight:700;color:#F58A07;text-decoration:none}"
+           ".ge-latest a:focus-visible{outline:3px solid #F58A07;outline-offset:2px}")
+    cards = ''.join(f'<a class="ge-card" href="/log/{e["slug"]}/"><img src="/img/{e["photos"][0][0]}" alt="{E(e["title"])} 시공 사진" loading="lazy" decoding="async"><div><time datetime="{e["date"]}">{e["date"].replace("-",".")} · {E(e["category"])}</time><h3>{E(e["title"])}</h3><p>{E(e["summary"])}</p></div></a>' for e in entries[:n])
+    return (f'<!-- latest:start (tools/build_log.py 자동 생성, 직접 수정 금지) -->\n<style>{css}</style>\n'
+            f'<section class="ge-latest" aria-labelledby="ge-latest-h"><div class="ge-wrap"><h2 id="ge-latest-h">최근 시공 일지</h2>'
+            f'<p class="ge-sub">직접 작업한 현장을 사진과 함께 기록해요.</p><div class="ge-grid">{cards}</div>'
+            f'<a class="ge-more" href="/log/">시공 일지 전체 보기 →</a></div></section>\n<!-- latest:end -->\n')
+
 def update_sitemap(entries):
     p = os.path.join(ROOT, 'sitemap.xml')
     s = open(p, encoding='utf-8').read()
@@ -125,5 +143,6 @@ for e in entries:
     d = os.path.join(ROOT, 'log', e['slug']); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(entry_page(e))
 open(os.path.join(ROOT, 'log', 'index.html'), 'w', encoding='utf-8').write(index_page(entries))
+open(os.path.join(ROOT, 'log', 'latest.html'), 'w', encoding='utf-8').write(latest_fragment(entries))
 update_sitemap(entries)
 print('시공 일지', len(entries), '건 생성')
