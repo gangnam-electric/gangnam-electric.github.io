@@ -13,8 +13,9 @@ E = html.escape
 NAV = [('nujeon','누전'),('chadangi','차단기'),('jeongjeon','정전'),('consent','콘센트'),('check','자가진단'),('log','시공 일지')]
 RELATED = {'nujeon':'누전 수리 안내','chadangi':'누전차단기 교체 안내','jeongjeon':'정전 긴급 대처','consent':'콘센트·스위치 교체 안내'}
 
-def sms(what):
-    b = f"안녕하세요, 강남누전전기 홈페이지 보고 문의드려요.\n({what} 시공 일지 보고 연락드려요)\n\n증상: \n동네: (예: 강남구 삼성동)\n원하는 시간: (예: 오늘 저녁)\n\n※ 사진 첨부합니다."
+def sms(what=None):
+    seen = f"\n(시공 일지 '{what}' 보고 연락드려요)" if what else "\n(시공 일지 보고 연락드려요)"
+    b = f"안녕하세요, 강남누전전기 홈페이지 보고 문의드려요.{seen}\n\n증상: \n동네: (예: 강남구 삼성동)\n원하는 시간: (예: 오늘 저녁)\n\n※ 사진 첨부합니다."
     return 'sms:' + TEL + '?&amp;body=' + quote(b)
 
 def head(title, desc, url, img, up, ld):
@@ -94,7 +95,7 @@ def index_page(entries):
 <h1>시공 일지</h1><p>직접 작업한 현장을 사진과 함께 기록해요. 어떤 증상이었고 어떻게 고쳤는지, 비슷한 고민이 있는 분께 참고가 되도록 남깁니다.</p>
 </div></section>
 <section><div class="wrap"><div class="loglist">{cards}</div></div></section>
-''' + foot(sms('시공 일지'))
+''' + foot(sms())
 
 def update_sitemap(entries):
     p = os.path.join(ROOT, 'sitemap.xml')
