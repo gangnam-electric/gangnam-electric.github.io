@@ -824,6 +824,30 @@
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
     }
+    .urgent-call {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: var(--navy);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+    .urgent-call b {
+      display: block;
+      font-size: 18px;
+      line-height: 1.35;
+      color: #FFD08A;
+      margin-bottom: 3px;
+    }
+    .urgent-call span {
+      font-size: 14px;
+      color: #E2E9F2;
+    }
+    .urgent-call .btn { width: 100%; }
     .form-card {
       background: var(--bg);
       border: 1px solid var(--line);
@@ -975,6 +999,7 @@
       .hero-ba { grid-area: ba; }
       .hero-points { grid-area: points; }
       .hero h1 { font-size: 44px; }
+      .urgent-call .btn { width: auto; }
       .service-grid { grid-template-columns: repeat(3, 1fr); }
       .spec-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .steps { grid-template-columns: repeat(4, 1fr); }
@@ -1015,7 +1040,7 @@
         <a href="#contact">간편 견적</a>
         <a href="#faq">자주 묻는 질문</a>
       </nav>
-      <a class="header-call" href="tel:050406592476">전화 상담</a>
+      <a class="header-call js-sms" href="sms:050406592476?body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EA%B0%95%EB%82%A8%EB%88%84%EC%A0%84%EC%A0%84%EA%B8%B0%20%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%20%EB%B3%B4%EA%B3%A0%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A0%A4%EC%9A%94.%0A%0A%EC%A6%9D%EC%83%81%3A%20%0A%EB%8F%99%EB%84%A4%3A%20%28%EC%98%88%3A%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%82%BC%EC%84%B1%EB%8F%99%29%0A%ED%9D%AC%EB%A7%9D%20%EC%9D%BC%EC%A0%95%3A%20%28%EC%98%88%3A%20%EC%98%A4%EB%8A%98%20%EC%A0%80%EB%85%81%29%0A%0A%E2%80%BB%20%EC%82%AC%EC%A7%84%20%EC%B2%A8%EB%B6%80%ED%95%A9%EB%8B%88%EB%8B%A4.">문자 상담</a>
     </div>
   </header>
 
@@ -1029,7 +1054,7 @@
             방문 안 하셔도 괜찮아요. 고장 난 차단기나 콘센트 사진 한 장만 보내주시면 원인과 예상 비용부터 안내해 드립니다. 출장 전에 비용 안내 후 진행하며, 불필요한 교체는 권하지 않아요.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="tel:050406592476">안심번호 전화 · 0504-0659-2476</a>
+            <a class="btn btn-primary js-sms" href="sms:050406592476?body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EA%B0%95%EB%82%A8%EB%88%84%EC%A0%84%EC%A0%84%EA%B8%B0%20%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%20%EB%B3%B4%EA%B3%A0%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A0%A4%EC%9A%94.%0A%0A%EC%A6%9D%EC%83%81%3A%20%0A%EB%8F%99%EB%84%A4%3A%20%28%EC%98%88%3A%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%82%BC%EC%84%B1%EB%8F%99%29%0A%ED%9D%AC%EB%A7%9D%20%EC%9D%BC%EC%A0%95%3A%20%28%EC%98%88%3A%20%EC%98%A4%EB%8A%98%20%EC%A0%80%EB%85%81%29%0A%0A%E2%80%BB%20%EC%82%AC%EC%A7%84%20%EC%B2%A8%EB%B6%80%ED%95%A9%EB%8B%88%EB%8B%A4.">문자로 사진 보내기</a>
           </div>
         </div>
 
@@ -1311,8 +1336,16 @@
     <section id="contact" class="contact-band" aria-labelledby="contact-title">
       <div class="wrap">
         <div class="sec-head">
-          <h2 id="contact-title">간편 견적 문의 (전화·문자·웹)</h2>
-          <p>아래에 동네와 증상만 적어주시면 문자로 바로 보낼 수 있는 문의서를 만들어 드려요. 사진이 있으면 문자에 함께 첨부해 주세요.</p>
+          <h2 id="contact-title">급한 정전·누전은 전화로 · 사진 견적은 문자로</h2>
+          <p>낮이든 새벽이든 급한 정전·누전은 아래 안심번호로 바로 전화 주세요. 사진 견적은 동네와 증상만 적어 문의서를 만들면 문자로 바로 보낼 수 있어요.</p>
+        </div>
+
+        <div class="urgent-call">
+          <div>
+            <b>급한 정전·누전 · 24시간 연중무휴</b>
+            <span>전화 주시면 원인과 예상 비용부터 안내해 드립니다. 부재중이면 확인하는 대로 바로 전화드립니다.</span>
+          </div>
+          <a class="btn btn-primary" href="tel:050406592476">안심번호 전화 · 0504-0659-2476</a>
         </div>
 
         <form id="inquiry-form" class="form-card" novalidate>
@@ -1431,8 +1464,8 @@
     </div>
   </footer>
 
-  <div class="sticky-cta" aria-label="전화 상담">
-    <a class="btn btn-primary" href="tel:050406592476">안심번호 전화 · 0504-0659-2476</a>
+  <div class="sticky-cta" aria-label="문자 상담">
+    <a class="btn btn-primary js-sms" href="sms:050406592476?body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EA%B0%95%EB%82%A8%EB%88%84%EC%A0%84%EC%A0%84%EA%B8%B0%20%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%20%EB%B3%B4%EA%B3%A0%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A0%A4%EC%9A%94.%0A%0A%EC%A6%9D%EC%83%81%3A%20%0A%EB%8F%99%EB%84%A4%3A%20%28%EC%98%88%3A%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%82%BC%EC%84%B1%EB%8F%99%29%0A%ED%9D%AC%EB%A7%9D%20%EC%9D%BC%EC%A0%95%3A%20%28%EC%98%88%3A%20%EC%98%A4%EB%8A%98%20%EC%A0%80%EB%85%81%29%0A%0A%E2%80%BB%20%EC%82%AC%EC%A7%84%20%EC%B2%A8%EB%B6%80%ED%95%A9%EB%8B%88%EB%8B%A4.">문자로 사진 보내기</a>
   </div>
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="시공 사진 확대 보기">
