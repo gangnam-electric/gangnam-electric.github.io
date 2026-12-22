@@ -3,7 +3,8 @@
 사용법: log/entries.json 에 항목을 추가한 뒤 저장소 루트에서
     python3 tools/build_log.py
 를 실행하면 log/index.html, log/<slug>/index.html, sitemap.xml(시공 일지 부분)이 갱신됩니다.
-사진은 img/ 폴더에 넣고 파일명만 적으세요. 없는 사실(동네·원인·가격)은 적지 않습니다."""
+사진은 img/ 폴더에 넣고 파일명만 적으세요. 없는 사실(동네·원인·가격)은 적지 않습니다.
+자세한 형식은 log/TEMPLATE.md 참고. area(동네)·symptom(증상)은 선택 항목입니다."""
 import json, html, os, re
 from urllib.parse import quote
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -13,8 +14,9 @@ E = html.escape
 NAV = [('nujeon','누전'),('chadangi','차단기'),('jeongjeon','정전'),('consent','콘센트'),('check','자가진단'),('log','시공 일지')]
 RELATED = {'nujeon':'누전 수리 안내','chadangi':'누전차단기 교체 안내','jeongjeon':'정전 긴급 대처','consent':'콘센트·스위치 교체 안내'}
 
-def sms(what):
-    b = f"안녕하세요, 강남누전전기 홈페이지 보고 문의드려요.\n({what} 시공 일지 보고 연락드려요)\n\n증상: \n동네: (예: 강남구 삼성동)\n원하는 시간: (예: 오늘 저녁)\n\n※ 사진 첨부합니다."
+def sms(what=None):
+    seen = f"\n(시공 일지 '{what}' 보고 연락드려요)" if what else "\n(시공 일지 보고 연락드려요)"
+    b = f"안녕하세요, 강남누전전기 홈페이지 보고 문의드려요.{seen}\n\n증상: \n동네: (예: 강남구 삼성동)\n원하는 시간: (예: 오늘 저녁)\n\n※ 사진 첨부합니다."
     return 'sms:' + TEL + '?&amp;body=' + quote(b)
 
 def head(title, desc, url, img, up, ld):
@@ -78,7 +80,7 @@ def entry_page(e):
 <div class="crumb"><a href="../../">강남누전전기 홈</a> › <a href="../">시공 일지</a></div>
 <span class="tag">{E(e["category"])}</span>
 <h1 style="margin-top:10px">{E(e["title"])}</h1><p>{E(e["summary"])}</p>
-<p class="meta" style="color:var(--lime)"><time datetime="{e["date"]}">{e["date"].replace("-",".")}</time> 기록</p>
+<p class="meta" style="color:var(--lime)"><time datetime="{e["date"]}">{e["date"].replace("-",".")}</time> 기록{(" · " + E(e["area"])) if e.get("area") else ""}</p>{('<p style="color:#fff"><strong>증상</strong> · ' + E(e["symptom"]) + '</p>') if e.get("symptom") else ""}
 </div></section>
 <section><div class="wrap art">{"".join(parts)}{rel_html}
 <p style="margin-top:28px"><a href="../">← 시공 일지 전체 보기</a></p></div></section>
@@ -94,7 +96,7 @@ def index_page(entries):
 <h1>시공 일지</h1><p>직접 작업한 현장을 사진과 함께 기록해요. 어떤 증상이었고 어떻게 고쳤는지, 비슷한 고민이 있는 분께 참고가 되도록 남깁니다.</p>
 </div></section>
 <section><div class="wrap"><div class="loglist">{cards}</div></div></section>
-''' + foot(sms('시공 일지'))
+''' + foot(sms())
 
 def update_sitemap(entries):
     p = os.path.join(ROOT, 'sitemap.xml')
