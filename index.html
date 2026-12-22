@@ -15,7 +15,10 @@
   <meta property="og:site_name" content="강남누전전기" />
   <meta property="og:title" content="강남누전전기 | 24시간 누전·차단기·정전 긴급 수리" />
   <meta property="og:description" content="고장 난 부분 사진 한 장만 보내주시면 원인과 예상 비용부터 안내해 드립니다. 강남·서초·서대문 중심 서울 전 지역 24시 출동." />
-  <meta property="og:image" content="https://gangnam-electric.github.io/assets/hero-meter.jpg" />
+  <meta property="og:image" content="https://gangnam-electric.github.io/assets/ba-outlet.jpg" />
+  <meta property="og:image:width" content="960" />
+  <meta property="og:image:height" content="960" />
+  <meta property="og:image:alt" content="욕실 노후 콘센트를 방우형 방수 커버 콘센트로 교체한 비포·애프터 사진" />
   <meta property="og:url" content="https://gangnam-electric.github.io/" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="강남누전전기 | 24시간 누전·차단기·정전 긴급 수리" />
@@ -48,9 +51,9 @@
           }
         },
         "image": [
-          "https://gangnam-electric.github.io/assets/hero-meter.jpg",
           "https://gangnam-electric.github.io/assets/ba-outlet.jpg",
-          "https://gangnam-electric.github.io/assets/ba-ceiling.jpg"
+          "https://gangnam-electric.github.io/assets/ba-ceiling.jpg",
+          "https://gangnam-electric.github.io/assets/hero-meter.jpg"
         ],
         "logo": "https://gangnam-electric.github.io/assets/logo.png",
         "address": {
@@ -293,8 +296,8 @@
     .hero-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 24px;
-      align-items: center;
+      gap: 20px;
+      align-items: start;
     }
     .hero-kicker {
       display: inline-block;
@@ -386,28 +389,49 @@
       font-size: 13px;
       margin-bottom: 2px;
     }
-    .hero-photo {
-      border-radius: 16px;
+    /* Hero before/after cards */
+    .hero-ba {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .hero-ba-card {
+      margin: 0;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.24);
+      border-radius: 14px;
       overflow: hidden;
-      border: 2px solid rgba(255,255,255,0.18);
-      background: #0F2338;
-      position: relative;
+      cursor: pointer;
     }
-    .hero-photo img {
+    .hero-ba-card img {
       width: 100%;
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 1 / 1;
       object-fit: cover;
-      object-position: center 40%;
+      display: block;
     }
-    .hero-photo-cap {
+    .hero-ba-cap {
       background: rgba(5, 29, 54, 0.92);
-      color: #E5ECF5;
-      font-size: 13px;
-      padding: 10px 14px;
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
+      padding: 10px 12px 12px;
+    }
+    .hero-ba-cap b {
+      display: block;
+      font-size: 14.5px;
+      line-height: 1.35;
+      color: #FFD08A;
+    }
+    .hero-ba-cap span {
+      display: block;
+      margin-top: 2px;
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: #CBD5E1;
+    }
+    .hero-ba-hint {
+      grid-column: 1 / -1;
+      margin: 0;
+      font-size: 12.5px;
+      color: #AFC0D4;
+      text-align: right;
     }
 
     /* Notice / Coupon Banner */
@@ -580,12 +604,11 @@
       color: var(--muted);
     }
 
-    /* Before/After & Gallery */
-    .ba-grid {
+    /* Gallery */
+    .gallery-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 16px;
-      margin-bottom: 18px;
+      gap: 10px;
     }
     .photo-card {
       background: var(--surface);
@@ -941,12 +964,21 @@
     @media (min-width: 760px) {
       .nav-links { display: flex; }
       .hero { padding: 48px 0 54px; }
-      .hero-grid { grid-template-columns: 1.15fr 0.85fr; gap: 36px; }
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+        grid-template-areas: "copy ba" "points ba";
+        column-gap: 32px;
+        row-gap: 18px;
+        align-items: center;
+      }
+      .hero-copy { grid-area: copy; }
+      .hero-ba { grid-area: ba; }
+      .hero-points { grid-area: points; }
       .hero h1 { font-size: 44px; }
       .service-grid { grid-template-columns: repeat(3, 1fr); }
       .spec-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .steps { grid-template-columns: repeat(4, 1fr); }
-      .ba-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-grid { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); }
       .mini-gallery { grid-template-columns: repeat(3, 1fr); }
       .info-grid { grid-template-columns: 1fr 1fr; }
       .form-grid { grid-template-columns: 1fr 1fr; }
@@ -990,7 +1022,7 @@
   <main id="top">
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
-        <div>
+        <div class="hero-copy">
           <span class="hero-kicker">사업자 인증 완료 · 24시간 긴급 출동</span>
           <h1 id="hero-title">전열기구 쓰다 차단기 내려가시죠?<br /><em>사진 한 장</em>이면 원인부터 봐드려요.</h1>
           <p class="hero-lead">
@@ -999,33 +1031,44 @@
           <div class="hero-actions">
             <a class="btn btn-primary" href="tel:050406592476">안심번호 전화 · 0504-0659-2476</a>
           </div>
-          <div class="hero-points">
-            <div class="hero-point">
-              <b>계측기 원인 진단</b>
-              집 전체를 뜯지 않고 누전 선로만 정확히 찾습니다.
-            </div>
-            <div class="hero-point">
-              <b>작업 전 비용 안내</b>
-              출장 전 예상 금액부터 말씀드리고 진행합니다.
-            </div>
-            <div class="hero-point">
-              <b>24시간 연중무휴</b>
-              낮이든 새벽이든 급한 정전·누전 편하게 연락 주세요.
-            </div>
-            <div class="hero-point">
-              <b>30초 자가진단</b>
-              차단기 내려갈 때 집에서 바로 점검하는 체크리스트 제공.
-            </div>
-          </div>
         </div>
 
-        <figure class="hero-photo" style="margin:0;">
-          <img src="assets/hero-meter.jpg" alt="강남누전전기 작업자가 멀티미터 계측기로 벽면 콘센트 전압·누전을 점검하는 실제 현장 모습" />
-          <figcaption class="hero-photo-cap">
-            <span>계측기 정밀 점검 후 꼭 필요한 부분만 수리</span>
-            <span>서울 강남구 삼성동 기준</span>
-          </figcaption>
-        </figure>
+        <div class="hero-ba" role="group" aria-label="실제 시공 비포·애프터 사진">
+          <figure class="hero-ba-card" data-full="assets/ba-outlet.jpg" data-cap="욕실 방우형 콘센트 교체 — 노후 콘센트 탈거 · 방수 커버 신설" role="button" tabindex="0">
+            <img src="assets/ba-outlet.jpg" alt="욕실 노후 콘센트를 탈거하고 방우형 방수 커버 콘센트로 교체한 비포·애프터 비교 사진" loading="eager" fetchpriority="high" decoding="async" />
+            <figcaption class="hero-ba-cap">
+              <b>욕실 방우형 콘센트 교체</b>
+              <span>노후 콘센트 탈거 · 방수 커버 신설</span>
+            </figcaption>
+          </figure>
+          <figure class="hero-ba-card" data-full="assets/ba-ceiling.jpg" data-cap="천장 배선·조명 마감 시공 — 노출 배선 정리 · 천장 타공 및 배선 인출" role="button" tabindex="0">
+            <img src="assets/ba-ceiling.jpg" alt="콘크리트 천장 노출 배선을 정리하고 천장 타공 및 조명 배선 인출을 마친 비포·애프터 비교 사진" loading="eager" decoding="async" />
+            <figcaption class="hero-ba-cap">
+              <b>천장 배선·조명 마감 시공</b>
+              <span>노출 배선 정리 · 천장 타공 및 배선 인출</span>
+            </figcaption>
+          </figure>
+          <p class="hero-ba-hint">사진을 누르면 크게 볼 수 있어요</p>
+        </div>
+
+        <div class="hero-points">
+          <div class="hero-point">
+            <b>계측기 원인 진단</b>
+            집 전체를 뜯지 않고 누전 선로만 정확히 찾습니다.
+          </div>
+          <div class="hero-point">
+            <b>작업 전 비용 안내</b>
+            출장 전 예상 금액부터 말씀드리고 진행합니다.
+          </div>
+          <div class="hero-point">
+            <b>24시간 연중무휴</b>
+            낮이든 새벽이든 급한 정전·누전 편하게 연락 주세요.
+          </div>
+          <div class="hero-point">
+            <b>30초 자가진단</b>
+            차단기 내려갈 때 집에서 바로 점검하는 체크리스트 제공.
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1157,28 +1200,19 @@
       <div class="wrap">
         <div class="sec-head">
           <h2 id="gallery-title">실제 현장 시공 사진</h2>
-          <p>강남누전전기가 직접 작업한 비포·에프터 및 현장 기록입니다. 사진을 누르면 크게 볼 수 있어요.</p>
+          <p>비포·애프터 사진은 위 첫 화면에 있고, 여기에는 계측기 점검과 작업 과정을 모았습니다. 사진을 누르면 크게 볼 수 있어요.</p>
         </div>
 
-        <div class="ba-grid">
-          <figure class="photo-card" style="margin:0;" data-full="assets/ba-outlet.jpg" data-cap="욕실 방우형 콘센트 교체 — 노후 콘센트 탈거 · 방수 커버 신설">
-            <img src="assets/ba-outlet.jpg" alt="욕실 노후 콘센트를 탈거하고 방우형 방수 커버 콘센트로 교체한 전후 비교 사진" loading="lazy" decoding="async" />
+        <div class="gallery-grid">
+          <figure class="photo-card" style="margin:0;" data-full="assets/hero-meter.jpg" data-cap="계측기로 콘센트 전압·누전 점검 — 작업 전 원인부터 확인">
+            <img src="assets/hero-meter.jpg" alt="강남누전전기 작업자가 멀티미터 계측기로 벽면 콘센트 전압·누전을 점검하는 실제 현장 모습" loading="lazy" decoding="async" />
             <figcaption class="photo-cap">
-              <b>욕실 방우형 콘센트 교체 (BEFORE / AFTER)</b>
-              <span>노후 콘센트 탈거 · 방수 커버 신설</span>
+              <b>계측기 정밀 점검</b>
+              <span>작업 전 콘센트 전압·누전부터 확인합니다</span>
             </figcaption>
           </figure>
 
-          <figure class="photo-card" style="margin:0;" data-full="assets/ba-ceiling.jpg" data-cap="천장 배선·조명 마감 시공 — 노출 배선 정리 · 천장 타공 및 배선 인출">
-            <img src="assets/ba-ceiling.jpg" alt="콘크리트 천장 노출 배선을 정리하고 천장 타공 및 조명 배선 인출을 마친 전후 비교 사진" loading="lazy" decoding="async" />
-            <figcaption class="photo-cap">
-              <b>천장 배선·조명 마감 시공 (BEFORE / AFTER)</b>
-              <span>노출 배선 정리 · 천장 타공 및 배선 인출</span>
-            </figcaption>
-          </figure>
-        </div>
-
-        <div class="mini-gallery">
+          <div class="mini-gallery">
           <button type="button" class="thumb" data-full="assets/work-bath-outlet.jpg" data-cap="욕실 변기·수도 옆 타일 벽 방우형 콘센트 설치 완료">
             <img src="assets/work-bath-outlet.jpg" alt="욕실 변기·수도 옆 방우형 콘센트 설치 완료 사진" loading="lazy" decoding="async" />
             <span>방우형 콘센트 설치</span>
@@ -1203,6 +1237,7 @@
             <img src="assets/work-bath-ceiling.jpg" alt="욕실 천장 온수기 전원 케이블과 타공 배선 사진" loading="lazy" decoding="async" />
             <span>욕실 천장 배선 타공</span>
           </button>
+          </div>
         </div>
         <div style="text-align:center; margin-top:20px;">
           <a class="btn btn-outline" href="/log/">시공 일지 전체 보기 →</a>
@@ -1423,11 +1458,18 @@
     const lbClose = document.getElementById('lb-close');
 
     document.querySelectorAll('[data-full]').forEach((el) => {
-      el.addEventListener('click', () => {
+      const openPhoto = () => {
         lbImg.src = el.getAttribute('data-full');
         lbImg.alt = el.getAttribute('data-cap') || '시공 사진';
         lbCap.textContent = el.getAttribute('data-cap') || '';
         lb.classList.add('open');
+      };
+      el.addEventListener('click', openPhoto);
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openPhoto();
+        }
       });
     });
 
