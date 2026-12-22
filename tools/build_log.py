@@ -16,7 +16,7 @@ RELATED = {'nujeon':'누전 수리 안내','chadangi':'누전차단기 교체 �
 
 def sms(what=None):
     seen = f"\n(시공 일지 '{what}' 보고 연락드려요)" if what else "\n(시공 일지 보고 연락드려요)"
-    b = f"안녕하세요, 강남누전전기 홈페이지 보고 문의드려요.{seen}\n\n증상: \n동네: (예: 강남구 삼성동)\n원하는 시간: (예: 오늘 저녁)\n\n※ 사진 첨부합니다."
+    b = f"안녕하세요, 강남누전전기 홈페이지 보고 문의드려요.{seen}\n\n증상: \n동네: (예: 강남구 삼성동)\n희망 일정: (예: 오늘 저녁)\n\n※ 사진 첨부합니다."
     return 'sms:' + TEL + '?&amp;body=' + quote(b)
 
 def head(title, desc, url, img, up, ld):
