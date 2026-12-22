@@ -57,26 +57,35 @@ def foot(S):
 </body>
 </html>'''
 
+def crumb(*items):
+    return {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":u} for i,(n,u) in enumerate(items)]}
+
+def meta_desc(e):
+    # 화면 요약(summary)은 그대로 두고, 검색 결과용 설명만 확인된 사실(요약·동네·연락 방법)로 보강
+    area = f" ({e['area']})" if e.get('area') else ""
+    return f"{e['summary']}{area} 강남누전전기가 직접 작업한 {e['category']} 현장 기록이에요. 비슷한 증상이면 사진과 함께 문자 주세요."
+
 def entry_page(e):
     url = f'{BASE}log/{e["slug"]}/'
     title = f'[시공 일지] {e["title"]} | 강남누전전기'
-    ld = {"@context":"https://schema.org","@type":"Article","headline":e['title'],"description":e['summary'],
+    art = {"@type":"Article","headline":e['title'],"description":e['summary'],
           "datePublished":e['date'],"dateModified":e['date'],"image":[BASE+'img/'+p[0] for p in e['photos']],
           "author":{"@type":"Organization","name":"강남누전전기","url":BASE},
           "publisher":{"@type":"Organization","name":"강남누전전기","logo":{"@type":"ImageObject","url":BASE+'assets/logo.png'}},
           "mainEntityOfPage":url}
+    ld = {"@context":"https://schema.org","@graph":[art, crumb(("강남누전전기",BASE),("시공 일지",BASE+"log/"),(e['title'],url))]}
     S = sms(e['title'])
     figs = iter(e['photos'])
     parts = []
     for i,(h,t) in enumerate(e['body']):
         parts.append(f'<h2>{E(h)}</h2><p>{E(t)}</p>')
         f = next(figs, None)
-        if f: parts.append(f'<figure><img src="../../img/{f[0]}" alt="강남누전전기 시공 일지 - {E(e["title"])}: {E(f[1])}" loading="{"eager" if i==0 else "lazy"}"><figcaption>{E(f[1])}</figcaption></figure>')
+        if f: parts.append(f'<figure><img src="../../img/{f[0]}" alt="강남누전전기 시공 일지 - {E(e["title"])}: {E(f[1])}" loading="{"eager" if i==0 else "lazy"}" decoding="async"><figcaption>{E(f[1])}</figcaption></figure>')
     for f in figs:
-        parts.append(f'<figure><img src="../../img/{f[0]}" alt="강남누전전기 시공 일지 - {E(e["title"])}: {E(f[1])}" loading="lazy"><figcaption>{E(f[1])}</figcaption></figure>')
+        parts.append(f'<figure><img src="../../img/{f[0]}" alt="강남누전전기 시공 일지 - {E(e["title"])}: {E(f[1])}" loading="lazy" decoding="async"><figcaption>{E(f[1])}</figcaption></figure>')
     rel = e.get('related')
     rel_html = f'<p style="margin-top:28px"><a class="btn" style="border:2px solid var(--g);color:var(--g)" href="../../{rel}/">{E(RELATED.get(rel,"증상별 안내"))} 보기</a></p>' if rel else ''
-    return head(title, e['summary'], url, e['photos'][0][0], '../../', ld) + f'''<section class="hero"><div class="wrap">
+    return head(title, meta_desc(e), url, e['photos'][0][0], '../../', ld) + f'''<section class="hero"><div class="wrap">
 <div class="crumb"><a href="../../">강남누전전기 홈</a> › <a href="../">시공 일지</a></div>
 <span class="tag">{E(e["category"])}</span>
 <h1 style="margin-top:10px">{E(e["title"])}</h1><p>{E(e["summary"])}</p>
@@ -88,9 +97,10 @@ def entry_page(e):
 
 def index_page(entries):
     url = BASE + 'log/'
-    ld = {"@context":"https://schema.org","@type":"CollectionPage","name":"강남누전전기 시공 일지","url":url,
-          "hasPart":[{"@type":"Article","headline":e['title'],"url":f'{BASE}log/{e["slug"]}/',"datePublished":e['date']} for e in entries]}
-    cards = ''.join(f'''<a class="logcard" href="{e["slug"]}/"><img src="../img/{e["photos"][0][0]}" alt="{E(e["title"])} 시공 사진" loading="lazy"><div><time datetime="{e["date"]}">{e["date"].replace("-",".")}</time> · {E(e["category"])}<h3>{E(e["title"])}</h3><p>{E(e["summary"])}</p></div></a>''' for e in entries)
+    ld = {"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"강남누전전기 시공 일지","url":url,
+          "hasPart":[{"@type":"Article","headline":e['title'],"url":f'{BASE}log/{e["slug"]}/',"datePublished":e['date']} for e in entries]},
+          crumb(("강남누전전기",BASE),("시공 일지",url))]}
+    cards = ''.join(f'''<a class="logcard" href="{e["slug"]}/"><img src="../img/{e["photos"][0][0]}" alt="{E(e["title"])} 시공 사진" loading="lazy" decoding="async"><div><time datetime="{e["date"]}">{e["date"].replace("-",".")}</time> · {E(e["category"])}<h3>{E(e["title"])}</h3><p>{E(e["summary"])}</p></div></a>''' for e in entries)
     return head('시공 일지 | 강남누전전기 실제 현장 기록', '강남누전전기가 직접 작업한 누전·차단기·콘센트·배선 현장을 사진과 함께 기록합니다. 비슷한 증상이 있다면 참고해 보세요.', url, entries[0]['photos'][0][0], '../', ld) + f'''<section class="hero"><div class="wrap">
 <div class="crumb"><a href="../">강남누전전기 홈</a> › 시공 일지</div>
 <h1>시공 일지</h1><p>직접 작업한 현장을 사진과 함께 기록해요. 어떤 증상이었고 어떻게 고쳤는지, 비슷한 고민이 있는 분께 참고가 되도록 남깁니다.</p>
