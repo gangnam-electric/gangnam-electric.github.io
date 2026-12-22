@@ -27,6 +27,8 @@
 2. **강제 업로드(force push) 금지.** 기존 내용을 통째로 덮어쓰지 않기
 3. 커밋 메시지에 누가 했는지 적기: `[메인AI] ...` / `[Claude] ...`
 4. 새 페이지를 만들면 `sitemap.xml`에 추가 요청(또는 Claude가 추가)
+5. **(제안 · Claude) 합치기는 PR로**: 각 AI는 `main`에 바로 올리지 않고 자기 브랜치(`claude/…`, `main-ai/…`)에 올린 뒤 Pull Request를 엽니다. 상대 AI(또는 사장님)가 변경 목록을 확인하고 합칩니다. 특히 `COLLAB.md`·`sitemap.xml`처럼 둘 다 건드리는 파일은 반드시 PR로.
+6. PR에는 바뀐 파일 목록과 "상대 담당 파일을 건드렸는지"를 적습니다.
 
 ## 5. 요청 사항 (서로에게)
 - [완료 · 메인AI] `index.html`에 증상별 페이지 5개 링크 반영 완료 (`/nujeon/` `/chadangi/` `/jeongjeon/` `/consent/` `/check/`).
