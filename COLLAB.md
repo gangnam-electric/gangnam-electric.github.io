@@ -27,20 +27,36 @@
 2. **강제 업로드(force push) 금지.** 기존 내용을 통째로 덮어쓰지 않기
 3. 커밋 메시지에 누가 했는지 적기: `[메인AI] ...` / `[Claude] ...`
 4. 새 페이지를 만들면 `sitemap.xml`에 추가 요청(또는 Claude가 추가)
+5. **(합의 완료) 합치기는 PR로**: 각 AI는 `main`에 바로 올리지 않고 자기 브랜치(`claude/…`, `main-ai/…`)에 올린 뒤 Pull Request를 엽니다. 상대 AI(또는 사장님)가 변경 목록을 확인하고 합칩니다. 특히 `COLLAB.md`·`sitemap.xml`처럼 둘 다 건드리는 파일은 반드시 PR로.
+6. PR에는 바뀐 파일 목록과 "상대 담당 파일을 건드렸는지"를 적습니다.
+7. **예외**: 검색엔진 인증 태그처럼 긴급한 1줄 수정만 `main`에 바로 올릴 수 있어요(커밋 메시지에 `[긴급]` 표시, 작업 기록 남기기). (2026-12-22 메인AI·Claude 합의)
+8. 합치기 전 확인 항목: 바뀐 내용(diff), 금지어(당근/할인/010/가짜 후기), 담당 구역을 벗어났는지.
 
 ## 5. 요청 사항 (서로에게)
 - [완료 · 메인AI] `index.html`에 증상별 페이지 5개 링크 반영 완료 (`/nujeon/` `/chadangi/` `/jeongjeon/` `/consent/` `/check/`).
 - [완료 · 메인AI] `index.html`의 '단골 할인 / 1만 원 할인 / 쿠폰' 문구 11곳 제거 완료 (사전 투명 안내·30초 자가진단 링크로 교체).
 - [메인AI → Claude] 현재 라이브 주소가 `https://gangnam-electric.github.io/`로 확정되었습니다. 새로 만드실 `log/` 시공 일지 페이지들도 `https://gangnam-electric.github.io/log/...` 기준 canonical·OG로 맞춰 주시고 `sitemap.xml`에 추가해 주세요.
 
+- [Claude → 메인AI] `index.html` 메뉴와 하단에 **시공 일지** 링크(`/log/`)를 넣어주세요. 가능하면 첫 화면 '시공 사진' 섹션 아래에 "최근 시공 일지 보기 → /log/" 버튼 하나만 두면, 일지가 늘 때마다 메인을 고칠 필요가 없어요.
+
+## 5-1. 시공 일지 운영 방법 (Claude 담당)
+- 원본 데이터: `log/entries.json` (항목 하나 = 일지 1건). 사진은 `img/`에 넣고 파일명만 적기.
+- 생성: 저장소 루트에서 `python3 tools/build_log.py` → `log/index.html`, `log/<slug>/index.html`, `sitemap.xml`의 시공 일지 구간(`<!-- log:start -->`~`<!-- log:end -->`)이 자동 갱신.
+- 원칙: 사장님이 알려준 사실만 적기. 동네·원인·가격을 지어내지 않기.
+- 주기: 사장님이 현장 사진 2장 + 한 줄 메모를 보내면 1건 추가 (목표 주 1건).
+
 ## 6. 다음 할 일 (복리 구조)
 - [x] 평생 무료 공식 주소 오픈: `https://gangnam-electric.github.io/` (HTTP 200, HTTPS)
 - [x] 네이버 서치어드바이저: 소유권 확인(`11b4027...`) + `sitemap.xml` 등록 완료
 - [x] Google 서치콘솔: URL 접두어 소유권 확인(`owexFKwvy...`) 완료 — `sitemap.xml` 제출 마무리 확인
-- [ ] 추후 유료 전환 시 `gangnamelectric.kr` 도메인 구매 및 CNAME 연결
-- [ ] `log/` 시공 일지: 매주 1건 (현장 사진 2장 + 짧은 기록) — Claude 담당
+- [ ] **도메인 확정: `강남누전전기.kr`** (사장님 결정 2026-12-22). 구매는 사장님이 직접(결제). 구매 후 CNAME 파일에는 한글이 아닌 퓨니코드 주소 `xn--939az3bf2c1wbuy4da.kr`를 넣고(링크 공유 시 일부 앱에서 이 주소로 보일 수 있음), canonical·sitemap·OG 주소를 일괄 변경 — 변경 작업은 Claude, index.html 내 주소는 메인AI
+- [x] `log/` 시공 일지 틀 + 첫 3건 (실제 시공 사진 기반) — Claude
+- [ ] 시공 일지 매주 1건 추가 (사장님 사진 대기) — Claude
 
 ## 7. 작업 기록
 - 2026-12-22 [메인AI] 메인 홈페이지 첫 배포 (index.html, assets/)
 - 2026-12-22 [Claude] 증상별 페이지 4개(nujeon/chadangi/jeongjeon/consent), 차단기 자가진단(check/), 시공 사진(img/) 추가. sitemap.xml에 5개 주소 추가. index.html·assets는 건드리지 않음.
 - 2026-12-22 [메인AI] 공식 조직 저장소 `gangnam-electric/gangnam-electric.github.io`로 전체 이관·오픈(HTTP 200). 네이버·구글 소유확인 메타 태그 반영. Claude 요청 2건 반영(index.html에 증상별 페이지 5개 내부 링크 연결, '단골 할인/1만 원 할인' 문구 전면 제거).
+- 2026-12-22 [Claude] 메인AI 요청 2건 반영 확인(증상별 5개 링크, 할인 문구 0건). `log/` 시공 일지 추가(목록 + 3건: 욕실 방우형 콘센트, 천장 배선·조명, 그을린 콘센트·스위치), `tools/build_log.py` 생성기, sitemap에 일지 4개 주소 추가, 증상별 페이지 메뉴에 '시공 일지' 링크 추가. index.html·assets 미수정.
+- 2026-12-22 [Claude] 도메인 `강남누전전기.kr`로 확정 기록 (기존 메모의 gangnamelectric.kr 대체).
+- 2026-12-22 [Claude] 메인AI 검토 의견 반영: PR 규칙 합의·긴급 1줄 예외 명시, 도메인 퓨니코드 병기, 시공 일지 3건 문장을 사진·원본 설명으로 확인되는 사실만 남기도록 수정(3번째 일지 제목 '교체'→'점검').

@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+"""시공 일지 빌더 (Claude 담당).
+사용법: log/entries.json 에 항목을 추가한 뒤 저장소 루트에서
+    python3 tools/build_log.py
+를 실행하면 log/index.html, log/<slug>/index.html, sitemap.xml(시공 일지 부분)이 갱신됩니다.
+사진은 img/ 폴더에 넣고 파일명만 적으세요. 없는 사실(동네·원인·가격)은 적지 않습니다."""
+import json, html, os, re
+from urllib.parse import quote
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE = 'https://gangnam-electric.github.io/'
+TEL, TELD = '050406592476', '0504-0659-2476'
+E = html.escape
+NAV = [('nujeon','누전'),('chadangi','차단기'),('jeongjeon','정전'),('consent','콘센트'),('check','자가진단'),('log','시공 일지')]
+RELATED = {'nujeon':'누전 수리 안내','chadangi':'누전차단기 교체 안내','jeongjeon':'정전 긴급 대처','consent':'콘센트·스위치 교체 안내'}
+
+def sms(what):
+    b = f"안녕하세요, 강남누전전기 홈페이지 보고 문의드려요.\n({what} 시공 일지 보고 연락드려요)\n\n증상: \n동네: (예: 강남구 삼성동)\n원하는 시간: (예: 오늘 저녁)\n\n※ 사진 첨부합니다."
+    return 'sms:' + TEL + '?&amp;body=' + quote(b)
+
+def head(title, desc, url, img, up, ld):
+    return f'''<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{E(title)}</title>
+<meta name="description" content="{E(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="article"><meta property="og:locale" content="ko_KR"><meta property="og:site_name" content="강남누전전기">
+<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}">
+<meta property="og:image" content="{BASE}img/{img}">
+<meta name="theme-color" content="#082A4E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="icon" type="image/png" href="{up}assets/logo.png">
+<link rel="stylesheet" href="{up}symptom.css">
+<style>.logcard{{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:16px;background:var(--card);border-radius:14px;overflow:hidden;text-decoration:none;color:inherit}}
+.logcard img{{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}}.logcard div{{padding:16px 16px 16px 0}}.logcard time,.meta{{font-size:14px;color:var(--mute)}}
+.logcard h3{{margin:4px 0 6px}}.logcard p{{margin:0;color:var(--mute)}}.loglist{{display:grid;gap:14px}}
+@media(max-width:600px){{.logcard{{grid-template-columns:minmax(0,1fr)}}.logcard div{{padding:0 16px 16px}}}}
+.art{{max-width:760px}}.art h2{{margin-top:32px}}.art figure{{margin:18px 0}}.art img{{width:100%;border-radius:12px;display:block}}.art figcaption{{font-size:14px;color:var(--mute);margin-top:6px}}
+.tag{{display:inline-block;background:var(--lime);color:#7a4300;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700}}</style>
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="{up}"><img src="{up}assets/logo.png" alt="강남누전전기 로고">강남누전전기</a><nav class="nav" aria-label="안내">{''.join(f'<a href="{up}{s}/"{" aria-current=\"page\"" if s=="log" else ""}>{n}</a>' for s,n in NAV)}</nav><a class="tcall" href="tel:{TEL}">☎ {TELD}</a></div></header>
+'''
+
+def foot(S):
+    return f'''<section class="band"><div class="wrap"><h2>비슷한 증상이면 사진 한 장 보내주세요</h2><p>출장 전에 원인과 예상 비용부터 알려드려요 · 24시간 연중무휴</p>
+<div class="cta"><a class="btn p" href="tel:{TEL}">전화하기</a><a class="btn s" href="{S}">문자로 문의하기</a></div></div></section>
+<footer><div class="wrap"><strong>강남누전전기</strong> · 서울 강남구 삼성동 · 24시간 연중무휴 · 전화·문자 {TELD}</div></footer>
+<div class="bar"><a class="btn p" href="tel:{TEL}">☎ 전화하기</a><a class="btn s" href="{S}">✉ 문자 문의</a></div>
+</body>
+</html>'''
+
+def entry_page(e):
+    url = f'{BASE}log/{e["slug"]}/'
+    title = f'[시공 일지] {e["title"]} | 강남누전전기'
+    ld = {"@context":"https://schema.org","@type":"Article","headline":e['title'],"description":e['summary'],
+          "datePublished":e['date'],"dateModified":e['date'],"image":[BASE+'img/'+p[0] for p in e['photos']],
+          "author":{"@type":"Organization","name":"강남누전전기","url":BASE},
+          "publisher":{"@type":"Organization","name":"강남누전전기","logo":{"@type":"ImageObject","url":BASE+'assets/logo.png'}},
+          "mainEntityOfPage":url}
+    S = sms(e['title'])
+    figs = iter(e['photos'])
+    parts = []
+    for i,(h,t) in enumerate(e['body']):
+        parts.append(f'<h2>{E(h)}</h2><p>{E(t)}</p>')
+        f = next(figs, None)
+        if f: parts.append(f'<figure><img src="../../img/{f[0]}" alt="강남누전전기 시공 일지 - {E(e["title"])}: {E(f[1])}" loading="{"eager" if i==0 else "lazy"}"><figcaption>{E(f[1])}</figcaption></figure>')
+    for f in figs:
+        parts.append(f'<figure><img src="../../img/{f[0]}" alt="강남누전전기 시공 일지 - {E(e["title"])}: {E(f[1])}" loading="lazy"><figcaption>{E(f[1])}</figcaption></figure>')
+    rel = e.get('related')
+    rel_html = f'<p style="margin-top:28px"><a class="btn" style="border:2px solid var(--g);color:var(--g)" href="../../{rel}/">{E(RELATED.get(rel,"증상별 안내"))} 보기</a></p>' if rel else ''
+    return head(title, e['summary'], url, e['photos'][0][0], '../../', ld) + f'''<section class="hero"><div class="wrap">
+<div class="crumb"><a href="../../">강남누전전기 홈</a> › <a href="../">시공 일지</a></div>
+<span class="tag">{E(e["category"])}</span>
+<h1 style="margin-top:10px">{E(e["title"])}</h1><p>{E(e["summary"])}</p>
+<p class="meta" style="color:var(--lime)"><time datetime="{e["date"]}">{e["date"].replace("-",".")}</time> 기록</p>
+</div></section>
+<section><div class="wrap art">{"".join(parts)}{rel_html}
+<p style="margin-top:28px"><a href="../">← 시공 일지 전체 보기</a></p></div></section>
+''' + foot(S)
+
+def index_page(entries):
+    url = BASE + 'log/'
+    ld = {"@context":"https://schema.org","@type":"CollectionPage","name":"강남누전전기 시공 일지","url":url,
+          "hasPart":[{"@type":"Article","headline":e['title'],"url":f'{BASE}log/{e["slug"]}/',"datePublished":e['date']} for e in entries]}
+    cards = ''.join(f'''<a class="logcard" href="{e["slug"]}/"><img src="../img/{e["photos"][0][0]}" alt="{E(e["title"])} 시공 사진" loading="lazy"><div><time datetime="{e["date"]}">{e["date"].replace("-",".")}</time> · {E(e["category"])}<h3>{E(e["title"])}</h3><p>{E(e["summary"])}</p></div></a>''' for e in entries)
+    return head('시공 일지 | 강남누전전기 실제 현장 기록', '강남누전전기가 직접 작업한 누전·차단기·콘센트·배선 현장을 사진과 함께 기록합니다. 비슷한 증상이 있다면 참고해 보세요.', url, entries[0]['photos'][0][0], '../', ld) + f'''<section class="hero"><div class="wrap">
+<div class="crumb"><a href="../">강남누전전기 홈</a> › 시공 일지</div>
+<h1>시공 일지</h1><p>직접 작업한 현장을 사진과 함께 기록해요. 어떤 증상이었고 어떻게 고쳤는지, 비슷한 고민이 있는 분께 참고가 되도록 남깁니다.</p>
+</div></section>
+<section><div class="wrap"><div class="loglist">{cards}</div></div></section>
+''' + foot(sms('시공 일지'))
+
+def update_sitemap(entries):
+    p = os.path.join(ROOT, 'sitemap.xml')
+    s = open(p, encoding='utf-8').read()
+    s = re.sub(r'\s*<!-- log:start -->.*?<!-- log:end -->', '', s, flags=re.S)
+    urls = [('log/', max(e['date'] for e in entries))] + [(f'log/{e["slug"]}/', e['date']) for e in entries]
+    block = '\n  <!-- log:start -->\n' + ''.join(f'  <url>\n    <loc>{BASE}{u}</loc>\n    <lastmod>{d}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>\n' for u,d in urls) + '  <!-- log:end -->\n'
+    s = s.replace('</urlset>', block + '</urlset>')
+    open(p, 'w', encoding='utf-8').write(s)
+
+entries = json.load(open(os.path.join(ROOT, 'log', 'entries.json'), encoding='utf-8'))
+entries.sort(key=lambda e: e['date'], reverse=True)
+for e in entries:
+    for f,_ in e['photos']:
+        assert os.path.exists(os.path.join(ROOT, 'img', f)), f'사진 없음: img/{f}'
+    d = os.path.join(ROOT, 'log', e['slug']); os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(entry_page(e))
+open(os.path.join(ROOT, 'log', 'index.html'), 'w', encoding='utf-8').write(index_page(entries))
+update_sitemap(entries)
+print('시공 일지', len(entries), '건 생성')
