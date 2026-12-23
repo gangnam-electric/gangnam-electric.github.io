@@ -116,7 +116,7 @@
             "name": "방문하기 전에 비용을 미리 알 수 있나요?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "네. 고장 난 차단기나 콘센트, 탄 자국 사진 한 장과 계신 동네를 문자로 보내주시면 방문 전에 원인과 예상 비용부터 안내해 드립니다. 괜찮으시면 진행하며, 불필요한 교체는 권하지 않습니다."
+              "text": "네. 홈페이지 초간편 폼상담에 고장 난 차단기나 콘센트, 탄 자국 사진 한 장과 계신 동네를 올려주시면 방문 전에 원인과 예상 비용부터 안내해 드립니다. 괜찮으시면 진행하며, 불필요한 교체는 권하지 않습니다."
             }
           },
           {
@@ -148,7 +148,7 @@
             "name": "AI기사 전화 상담은 어떻게 이용하나요?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "24시간 언제든 070-5277-6558로 전화하시면 똑똑한 AI기사가 받아 상담해 드립니다. 이거 고쳐야 하나 싶을 때 궁금한 증상부터 편하게 물어보셔도 괜찮아요. 사진과 함께 문자로 문의하실 때는 안심번호 0504-0659-2476으로 문자를 보내주세요."
+              "text": "24시간 언제든 070-5277-6558로 전화하시면 똑똑한 AI기사가 받아 상담해 드립니다. 이거 고쳐야 하나 싶을 때 궁금한 증상부터 편하게 물어보셔도 괜찮아요. 사진과 함께 문의하실 때는 홈페이지 초간편 폼상담에 사진 한 장을 올려주시면 돼요."
             }
           },
           {
@@ -940,7 +940,7 @@
       border-radius: var(--radius);
       padding: 20px;
     }
-    .form-grid {
+    .pf-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 12px;
@@ -1015,6 +1015,115 @@
       font-weight: 600;
     }
     .form-err.show { display: block; }
+
+    /* Photo inquiry form (초간편 폼상담) */
+    #photo-form { scroll-margin-top: 72px; }
+    .photo-form { margin-bottom: 14px; }
+    .pf-head { margin-bottom: 14px; }
+    .pf-head h3 {
+      margin: 0 0 4px;
+      font-family: var(--font-display);
+      font-size: 23px;
+      font-weight: 400;
+      line-height: 1.25;
+      color: var(--navy);
+    }
+    .pf-head p { margin: 0; font-size: 14.5px; color: var(--muted); word-break: keep-all; }
+    .field .field-label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+    .field .photo-drop {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 126px;
+      margin: 0;
+      padding: 16px;
+      overflow: hidden;
+      text-align: center;
+      border: 2px dashed #A9B7C8;
+      border-radius: 12px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--muted);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .field .photo-drop:hover,
+    .field .photo-drop:focus-within { border-color: var(--amber); background: #FFFAF2; }
+    .photo-drop input[type="file"] {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      padding: 0;
+      border: 0;
+      opacity: 0;
+      font-size: 0;
+      cursor: pointer;
+    }
+    .photo-drop .pd-icon { font-size: 26px; line-height: 1; }
+    .photo-drop b { font-size: 15.5px; font-weight: 700; color: var(--navy); }
+    .photo-drop .pd-sub { font-size: 12.5px; line-height: 1.45; color: var(--muted); word-break: keep-all; }
+    .photo-preview {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: #fff;
+      border: 1px solid var(--ok-line);
+      border-radius: 12px;
+    }
+    .photo-preview.show { display: flex; }
+    .photo-preview img {
+      width: 64px;
+      height: 64px;
+      border-radius: 9px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #E5E7EB;
+    }
+    .photo-meta { flex: 1; min-width: 0; }
+    .photo-meta b { display: block; font-size: 13.5px; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .photo-meta span { display: block; font-size: 12.5px; color: var(--muted); }
+    .photo-clear {
+      flex-shrink: 0;
+      min-height: 40px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #fff;
+      color: var(--navy);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .photo-clear:hover { border-color: var(--amber); }
+    .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+    .pf-note { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); }
+    .form-sent { display: none; }
+    .photo-form.is-sent .pf-body { display: none; }
+    .photo-form.is-sent .form-sent {
+      display: block;
+      padding: 16px 18px;
+      background: #ECFDF5;
+      border: 1px solid #86EFAC;
+      border-radius: 12px;
+      color: #14532D;
+    }
+    .form-sent b { display: block; font-size: 18px; margin-bottom: 4px; }
+    .form-sent p { margin: 0; font-size: 14px; }
 
     /* Sticky bottom action bar */
     .sticky-cta {
@@ -1093,8 +1202,8 @@
       .gallery-grid { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); }
       .mini-gallery { grid-template-columns: repeat(3, 1fr); }
       .info-grid { grid-template-columns: 1fr 1fr; }
-      .form-grid { grid-template-columns: 1fr 1fr; }
-      .form-grid .field-full { grid-column: 1 / -1; }
+      .pf-grid { grid-template-columns: 1fr 1fr; }
+      .pf-grid .field-full { grid-column: 1 / -1; }
       .footer-grid { grid-template-columns: 1.3fr 1fr; }
       .sticky-cta { display: none; }
       body { padding-bottom: 0; }
@@ -1124,10 +1233,10 @@
         <a href="#process">진행 방법</a>
         <a href="#gallery">시공 사진</a>
         <a href="/log/">시공 일지</a>
-        <a href="#contact">간편 견적</a>
+        <a href="#photo-form">초간편 폼상담</a>
         <a href="#faq">자주 묻는 질문</a>
       </nav>
-      <a class="header-call js-sms" href="sms:050406592476?body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EA%B0%95%EB%82%A8%EB%88%84%EC%A0%84%EC%A0%84%EA%B8%B0%20%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%20%EB%B3%B4%EA%B3%A0%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A0%A4%EC%9A%94.%0A%0A%EC%A6%9D%EC%83%81%3A%20%0A%EB%8F%99%EB%84%A4%3A%20%28%EC%98%88%3A%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%82%BC%EC%84%B1%EB%8F%99%29%0A%ED%9D%AC%EB%A7%9D%20%EC%9D%BC%EC%A0%95%3A%20%28%EC%98%88%3A%20%EC%98%A4%EB%8A%98%20%EC%A0%80%EB%85%81%29%0A%0A%E2%80%BB%20%EC%82%AC%EC%A7%84%20%EC%B2%A8%EB%B6%80%ED%95%A9%EB%8B%88%EB%8B%A4.">문자 상담</a>
+      <a class="header-call js-photo-cta" href="#photo-form">초간편 폼상담</a>
     </div>
   </header>
 
@@ -1141,7 +1250,7 @@
             방문 안 하셔도 괜찮아요. 고장 난 차단기나 콘센트 사진 한 장만 보내주시면 원인과 예상 비용부터 안내해 드립니다. 출장 전에 비용 안내 후 진행하며, 불필요한 교체는 권하지 않아요.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary js-sms" href="sms:050406592476?body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EA%B0%95%EB%82%A8%EB%88%84%EC%A0%84%EC%A0%84%EA%B8%B0%20%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%20%EB%B3%B4%EA%B3%A0%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A0%A4%EC%9A%94.%0A%0A%EC%A6%9D%EC%83%81%3A%20%0A%EB%8F%99%EB%84%A4%3A%20%28%EC%98%88%3A%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%82%BC%EC%84%B1%EB%8F%99%29%0A%ED%9D%AC%EB%A7%9D%20%EC%9D%BC%EC%A0%95%3A%20%28%EC%98%88%3A%20%EC%98%A4%EB%8A%98%20%EC%A0%80%EB%85%81%29%0A%0A%E2%80%BB%20%EC%82%AC%EC%A7%84%20%EC%B2%A8%EB%B6%80%ED%95%A9%EB%8B%88%EB%8B%A4.">문자로 사진 보내기</a>
+            <a class="btn btn-primary js-photo-cta" href="#photo-form">사진 한 장 툭, 초간편 폼상담</a>
             <a class="btn btn-ai" href="tel:07052776558">
               <span class="ai-q">"이거 고쳐야 하나?"</span>
               <span class="ai-go">똑똑한 AI기사에게 물어보기</span>
@@ -1431,8 +1540,8 @@
     <section id="contact" class="contact-band" aria-labelledby="contact-title">
       <div class="wrap">
         <div class="sec-head">
-          <h2 id="contact-title">AI기사에게 24시간 물어보기 · 사진 견적은 문자로</h2>
-          <p>"이거 고쳐야 하나?" 싶을 때는 아래 <strong>AI기사 상담 전화 070-5277-6558</strong>로 편하게 전화 주세요. 궁금한 증상만 말씀하셔도 괜찮아요. 사진 견적은 동네와 증상만 적어 문의서를 만들면 <strong>사진 문자·안심번호 0504-0659-2476</strong>으로 문자로 보낼 수 있어요.</p>
+          <h2 id="contact-title">사진 한 장 툭, 초간편 폼상담</h2>
+          <p>고장 난 차단기·콘센트·탄 자국 사진 한 장과 증상 한 줄, 연락처, 계신 동네만 남겨주시면 확인 후 원인과 예상 비용부터 안내해 드립니다. "이거 고쳐야 하나?" 싶을 때는 아래 <strong>AI기사 상담 전화 070-5277-6558</strong>로 편하게 물어보셔도 좋아요.</p>
         </div>
 
         <div class="urgent-call ai-call">
@@ -1446,68 +1555,108 @@
           </a>
         </div>
 
-        <div class="urgent-call call-sub">
-          <div>
-            <b>사진 문자·안심번호 · 0504-0659-2476</b>
-            <span>사진 한 장과 동네, 증상을 문자로 보내주시면 원인과 예상 비용부터 안내해 드립니다. 통화도 이 번호로 가능해요.</span>
-          </div>
-          <a class="btn btn-navy" href="tel:050406592476">안심번호 전화 · 0504-0659-2476</a>
-        </div>
+        <!-- 초간편 사진 폼상담: 접수 수신 이메일 연결 방법은 아래 form 안의 주석 참고 -->
+        <form id="photo-form" class="form-card photo-form" action="https://formsubmit.co/__FORM_RECEIVER_EMAIL__" method="POST" enctype="multipart/form-data" novalidate>
+          <!--
+            [접수 연결 방법 — 배포 전 action 1줄 교체]
+            1) 아래 action의 __FORM_RECEIVER_EMAIL__ 자리에 강남누전전기 업무용 수신 이메일을 넣습니다.
+               (공개 저장소이므로 개인 이메일·개인 전화번호는 여기에 적지 않습니다.)
+            2) 그 주소로 첫 접수가 들어오면 FormSubmit가 보낸 확인 메일의 Activate 버튼을 한 번 누르면 접수가 시작됩니다.
+               ※ 인증 전 첫 접수는 메일 본문만 전달되고 사진 첨부는 보관되지 않으니, 인증 후 사진으로 한 번 시험 접수해 주세요.
+            3) 인증 메일과 함께 FormSubmit가 준 임의 문자열을 action에 넣으면 페이지에 이메일 주소를 보이지 않아도 됩니다.
+               예: action="https://formsubmit.co/abcd1234efgh5678" (이메일이 보이는 주소 대신 사용)
+            4) __FORM_RECEIVER_EMAIL__ 이 그대로인 동안에는 실제 전송 대신,
+               문자(0504-0659-2476)에 내용을 이어서 보내는 예비 접수 버튼이 뜹니다.
+            5) 스팸이 늘면 아래 _captcha 값을 false → true 로 바꾸면 reCAPTCHA가 켜집니다.
+            6) 사진은 1장·10MB까지(FormSubmit 한도). 2.5MB가 넘는 사진은 브라우저에서 긴 변 1600px JPEG로 줄여서 올립니다.
+          -->
+          <input type="hidden" name="_subject" value="[강남누전전기] 초간편 폼상담 접수 — 사진 첨부" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_next" value="https://gangnam-electric.github.io/?sent=1#photo-form" />
+          <input class="hp-field" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
-        <form id="inquiry-form" class="form-card" novalidate>
-          <div class="form-grid">
-            <div class="field">
-              <label for="f-area">계신 동네 *</label>
-              <input id="f-area" name="area" type="text" placeholder="예: 강남구 삼성동, 서초구 잠원동" required />
-            </div>
-            <div class="field">
-              <label for="f-symptom">증상 / 작업 분야 *</label>
-              <select id="f-symptom" name="symptom" required>
-                <option value="">선택해 주세요</option>
-                <option value="누전차단기 자꾸 내려감">누전차단기 자꾸 내려감</option>
-                <option value="정전 / 일부 전등·콘센트 안 들어옴">정전 / 일부 전등·콘센트 안 들어옴</option>
-                <option value="콘센트·스위치 교체 / 탄 냄새">콘센트·스위치 교체 / 탄 냄새</option>
-                <option value="욕실 방우형 콘센트 교체">욕실 방우형 콘센트 교체</option>
-                <option value="조명·LED·간접등 설치/수리">조명·LED·간접등 설치/수리</option>
-                <option value="환풍기·주방후드·실링팬·기타">환풍기·주방후드·실링팬·기타</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="f-when">희망 방문 일정</label>
-              <select id="f-when" name="when">
-                <option value="지금 바로 (긴급)">지금 바로 (긴급)</option>
-                <option value="오늘 중">오늘 중</option>
-                <option value="내일 이후">내일 이후</option>
-                <option value="일정 협의">일정 협의</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="f-phone">연락받을 번호 (선택)</label>
-              <input id="f-phone" name="phone" type="tel" placeholder="예: 010-0000-0000" />
-            </div>
-            <div class="field field-full">
-              <label for="f-detail">상세 증상 / 참고 사항 *</label>
-              <textarea id="f-detail" name="detail" placeholder="예: 전열기구 켰더니 차단기가 내려가고 다시 안 올라가요. 탄 냄새는 안 납니다." required></textarea>
-            </div>
+          <div class="form-sent" id="form-sent" role="status">
+            <b>접수되었어요!</b>
+            <p>사진과 내용을 확인한 뒤 바로 연락드릴게요. 급하시면 안심번호 0504-0659-2476 또는 AI기사 070-5277-6558로 전화 주세요.</p>
           </div>
 
-          <div class="form-err" id="form-err" role="alert">계신 동네, 증상, 상세 내용을 입력해 주세요.</div>
+          <div class="pf-body" id="pf-body">
+            <div class="pf-head">
+              <h3>초간편 접수</h3>
+              <p>사진 1장, 증상 한 줄, 연락처, 대략 동네 — 네 가지만 적으면 접수 끝이에요.</p>
+            </div>
 
-          <div class="form-actions">
-            <button type="submit" class="btn btn-primary">문의서 만들기</button>
-            <a class="btn btn-navy" href="tel:050406592476">안심번호로 전화</a>
-          </div>
+            <div class="pf-grid">
+              <div class="field field-full">
+                <span class="field-label">고장 난 부분 사진 1장 *</span>
+                <label class="photo-drop" for="f-photo" id="photo-drop">
+                  <input id="f-photo" name="photo" type="file" accept="image/*" required />
+                  <span class="pd-icon" aria-hidden="true">📷</span>
+                  <b id="pd-title">사진 한 장 툭, 여기를 눌러 올려주세요</b>
+                  <span class="pd-sub">차단기·콘센트·탄 자국이 보이게 찍어주세요. 사진첩에서 고르셔도 돼요.</span>
+                </label>
+                <div class="photo-preview" id="photo-preview" aria-live="polite">
+                  <img id="photo-thumb" alt="선택한 사진 미리보기" />
+                  <div class="photo-meta">
+                    <b id="photo-name"></b>
+                    <span id="photo-size"></span>
+                  </div>
+                  <button type="button" class="photo-clear" id="photo-clear">빼기</button>
+                </div>
+              </div>
 
-          <div class="form-result" id="form-result" role="status">
-            <b>문의서가 준비되었어요!</b> 아래 버튼으로 문자를 바로 보내거나 내용을 길게 눌러 복사해 보내주세요.
-            <pre id="result-preview" style="user-select:text; -webkit-user-select:text;"></pre>
-            <div style="font-size:12.5px; color:#166534; margin-bottom:8px;">※ 아래 버튼을 누르면 문자 앱이 열리며 위 문구가 자동으로 입력돼요. 열리지 않으면 위 문구를 길게 눌러 복사해 보내주세요.</div>
-            <div style="display:flex; flex-wrap:wrap; gap:8px;">
-              <a class="btn btn-primary" id="result-sms" href="sms:050406592476">문자 앱으로 전송</a>
+              <div class="field field-full">
+                <label for="f-symptom">증상 한 줄 *</label>
+                <input id="f-symptom" name="symptom" type="text" maxlength="120" placeholder="예: 전열기구 켰더니 차단기가 내려가고 안 올라와요" required />
+              </div>
+              <div class="field">
+                <label for="f-area">대략 동네 *</label>
+                <input id="f-area" name="area" type="text" placeholder="예: 강남구 삼성동, 서초구 잠원동" required />
+              </div>
+              <div class="field">
+                <label for="f-phone">연락처 *</label>
+                <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="예: 010-0000-0000" required />
+              </div>
+              <div class="field field-full">
+                <label for="f-when">희망 일정 (선택)</label>
+                <select id="f-when" name="when">
+                  <option value="">상담하면서 정해요</option>
+                  <option value="지금 바로 (긴급)">지금 바로 (긴급)</option>
+                  <option value="오늘 중">오늘 중</option>
+                  <option value="내일 이후">내일 이후</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-err" id="form-err" role="alert">사진 1장, 증상 한 줄, 대략 동네, 연락처를 모두 넣어주세요.</div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="pf-submit">사진 올리고 접수하기</button>
               <a class="btn btn-outline" href="tel:050406592476">안심번호로 전화</a>
+            </div>
+            <p class="pf-note">보내주신 사진과 연락처는 상담과 방문 안내에만 사용합니다.</p>
+
+            <div class="form-result" id="form-result" role="status">
+              <b>내용이 준비됐어요. 문자로 이어서 보내주세요.</b>
+              아래 내용을 문자 앱으로 넘겨드릴게요. 열린 문자 앱에 <strong>사진 한 장</strong>을 함께 첨부해 보내주시면 돼요.
+              <pre id="result-preview" style="user-select:text; -webkit-user-select:text;"></pre>
+              <div style="font-size:12.5px; color:#166534; margin-bottom:8px;">※ 아래 버튼을 누르면 문자 앱이 열리며 위 내용이 자동으로 입력돼요. 열리지 않으면 위 내용을 길게 눌러 복사해 보내주세요.</div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <a class="btn btn-primary" id="result-sms" href="sms:050406592476">문자로 이어서 보내기</a>
+                <a class="btn btn-outline" href="tel:050406592476">안심번호로 전화</a>
+              </div>
             </div>
           </div>
         </form>
+
+        <div class="urgent-call call-sub">
+          <div>
+            <b>안심번호 전화 · 0504-0659-2476</b>
+            <span>전화 상담도 이 번호로 가능해요. 급한 정전·누전은 전화가 가장 빠릅니다.</span>
+          </div>
+          <a class="btn btn-navy" href="tel:050406592476">안심번호 전화 · 0504-0659-2476</a>
+        </div>
       </div>
     </section>
 
@@ -1521,7 +1670,7 @@
         <div class="faq-list">
           <div class="faq-item" data-open="true">
             <button type="button" class="faq-q">방문하기 전에 비용을 미리 알 수 있나요?<span class="chev">▼</span></button>
-            <div class="faq-a">네. 고장 난 차단기나 콘센트, 탄 자국 사진 한 장과 계신 동네를 문자로 보내주시면 방문 전에 원인과 예상 비용부터 안내해 드립니다. 괜찮으시면 진행하며, 불필요한 교체는 권하지 않습니다.</div>
+            <div class="faq-a">네. 홈페이지 초간편 폼상담에 고장 난 차단기나 콘센트, 탄 자국 사진 한 장과 계신 동네를 올려주시면 방문 전에 원인과 예상 비용부터 안내해 드립니다. 괜찮으시면 진행하며, 불필요한 교체는 권하지 않습니다.</div>
           </div>
           <div class="faq-item" data-open="false">
             <button type="button" class="faq-q">전열기구·온수매트 쓰다 차단기가 자꾸 내려갈 때는?<span class="chev">▼</span></button>
@@ -1541,7 +1690,7 @@
           </div>
           <div class="faq-item" data-open="false">
             <button type="button" class="faq-q">AI기사 전화 상담은 어떻게 이용하나요?<span class="chev">▼</span></button>
-            <div class="faq-a">24시간 언제든 070-5277-6558로 전화하시면 똑똑한 AI기사가 받아 상담해 드립니다. "이거 고쳐야 하나?" 싶을 때 궁금한 증상부터 편하게 물어보셔도 괜찮아요. 사진과 함께 문자로 문의하실 때는 안심번호 0504-0659-2476으로 문자를 보내주세요.</div>
+            <div class="faq-a">24시간 언제든 070-5277-6558로 전화하시면 똑똑한 AI기사가 받아 상담해 드립니다. "이거 고쳐야 하나?" 싶을 때 궁금한 증상부터 편하게 물어보셔도 괜찮아요. 사진과 함께 문의하실 때는 홈페이지 초간편 폼상담에 사진 한 장을 올려주시면 돼요.</div>
           </div>
         </div>
       </div>
@@ -1576,7 +1725,7 @@
 
   <div class="sticky-cta" aria-label="상담 버튼">
     <a class="btn btn-primary" href="tel:07052776558">AI기사 전화</a>
-    <a class="btn btn-navy js-sms" href="sms:050406592476?body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EA%B0%95%EB%82%A8%EB%88%84%EC%A0%84%EC%A0%84%EA%B8%B0%20%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%20%EB%B3%B4%EA%B3%A0%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A0%A4%EC%9A%94.%0A%0A%EC%A6%9D%EC%83%81%3A%20%0A%EB%8F%99%EB%84%A4%3A%20%28%EC%98%88%3A%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%82%BC%EC%84%B1%EB%8F%99%29%0A%ED%9D%AC%EB%A7%9D%20%EC%9D%BC%EC%A0%95%3A%20%28%EC%98%88%3A%20%EC%98%A4%EB%8A%98%20%EC%A0%80%EB%85%81%29%0A%0A%E2%80%BB%20%EC%82%AC%EC%A7%84%20%EC%B2%A8%EB%B6%80%ED%95%A9%EB%8B%88%EB%8B%A4.">문자로 사진 보내기</a>
+    <a class="btn btn-navy js-photo-cta" href="#photo-form">초간편 폼상담</a>
   </div>
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="시공 사진 확대 보기">
@@ -1622,56 +1771,195 @@
     lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLb(); });
 
-    // Inquiry form -> local summary + one-tap SMS
+    // 초간편 폼상담: 사진 고르기·미리보기, 접수(FormSubmit) 또는 문자 예비 전송
     const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
     const smsSep = isIOS ? '&body=' : '?body=';
-    document.querySelectorAll('.js-sms').forEach((el) => {
-      if (isIOS && el.href.includes('?body=')) {
-        el.href = el.href.replace('?body=', '&body=');
-      }
+
+    // 히어로·상단·하단 고정 바의 '초간편 폼상담' → 폼으로 스크롤한 뒤 사진 칸에 포커스
+    document.querySelectorAll('.js-photo-cta').forEach((el) => {
+      el.addEventListener('click', () => {
+        setTimeout(() => {
+          const fi = document.getElementById('f-photo');
+          if (!fi) return;
+          try { fi.focus({ preventScroll: true }); } catch (_) { fi.focus(); }
+        }, 500);
+      });
     });
 
-    const iForm = document.getElementById('inquiry-form');
-    const iErr = document.getElementById('form-err');
-    const iRes = document.getElementById('form-result');
-    const iPrev = document.getElementById('result-preview');
-    const iSms = document.getElementById('result-sms');
+    const pForm = document.getElementById('photo-form');
+    if (pForm) {
+      const fileInput = document.getElementById('f-photo');
+      const pdTitle = document.getElementById('pd-title');
+      const pPrev = document.getElementById('photo-preview');
+      const pThumb = document.getElementById('photo-thumb');
+      const pName = document.getElementById('photo-name');
+      const pSize = document.getElementById('photo-size');
+      const pClear = document.getElementById('photo-clear');
+      const pErr = document.getElementById('form-err');
+      const pRes = document.getElementById('form-result');
+      const pResText = document.getElementById('result-preview');
+      const pSms = document.getElementById('result-sms');
+      const pSubmit = document.getElementById('pf-submit');
+      const MAX_BYTES = 10 * 1024 * 1024;   // FormSubmit 첨부 한도(전체 10MB)
+      const SHRINK_OVER = 2.5 * 1024 * 1024; // 이보다 큰 사진은 가볍게 줄여요
+      let thumbUrl = null;
+      let pickSeq = 0;
 
-    if (iForm) {
-      iForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const area = document.getElementById('f-area').value.trim();
-        const symptom = document.getElementById('f-symptom').value.trim();
-        const when = document.getElementById('f-when').value.trim();
-        const phone = document.getElementById('f-phone').value.trim();
-        const detail = document.getElementById('f-detail').value.trim();
+      const isImg = (f) => /^image\//.test(f.type) || /\.(jpe?g|png|gif|webp|heic|heif|bmp)$/i.test(f.name || '');
+      const fmtSize = (bytes) => bytes >= 1048576
+        ? (bytes / 1048576).toFixed(1) + 'MB'
+        : Math.max(1, Math.round(bytes / 1024)) + 'KB';
 
-        if (!area || !symptom || !detail) {
-          iErr.classList.add('show');
-          iRes.classList.remove('show');
+      const showErr = (text) => {
+        pErr.textContent = text;
+        pErr.classList.add('show');
+        pRes.classList.remove('show');
+        try { pErr.scrollIntoView({ block: 'nearest' }); } catch (_) {}
+      };
+
+      const setPreview = (file) => {
+        if (thumbUrl) { URL.revokeObjectURL(thumbUrl); thumbUrl = null; }
+        if (!file) {
+          pPrev.classList.remove('show');
+          pThumb.removeAttribute('src');
+          pdTitle.textContent = '사진 한 장 툭, 여기를 눌러 올려주세요';
           return;
         }
-        iErr.classList.remove('show');
-        const msg = [
-          '안녕하세요, 강남누전전기 홈페이지 보고 문자드립니다.',
-          '',
-          `• 계신 동네: ${area}`,
-          `• 증상: ${symptom}`,
-          `• 희망 일정: ${when}`,
-          phone ? `• 연락받을 번호: ${phone}` : null,
-          `• 상세 내용: ${detail}`,
-          '',
-          '(고장 난 차단기·콘센트 사진이 있으면 함께 첨부해 주세요)'
-        ].filter((v) => v !== null).join('\n');
+        thumbUrl = URL.createObjectURL(file);
+        pThumb.src = thumbUrl;
+        pName.textContent = file.name || '사진';
+        pSize.textContent = fmtSize(file.size) + ' · 다른 사진을 고르려면 위를 눌러주세요';
+        pPrev.classList.add('show');
+        pdTitle.textContent = '다른 사진으로 바꾸기';
+      };
 
-        iPrev.textContent = msg;
-        iSms.href = 'sms:050406592476' + smsSep + encodeURIComponent(msg);
-        iRes.classList.add('show');
+      // 휴대폰 원본 사진이 커도 접수되도록 2.5MB가 넘으면 긴 변 1600px JPEG로 줄여요. (실패하면 원본 그대로)
+      const shrinkPhoto = async (file) => {
         try {
-          localStorage.setItem('inquiry_last_text', msg);
-          localStorage.setItem('inquiry_last_at', new Date().toISOString());
-        } catch (_) {}
+          if (!file || file.size <= SHRINK_OVER || !isImg(file)) return file;
+          const url = URL.createObjectURL(file);
+          const img = await new Promise((resolve, reject) => {
+            const im = new Image();
+            im.onload = () => resolve(im);
+            im.onerror = reject;
+            im.src = url;
+          });
+          const scale = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+          const w = Math.max(1, Math.round(img.naturalWidth * scale));
+          const h = Math.max(1, Math.round(img.naturalHeight * scale));
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          URL.revokeObjectURL(url);
+          const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.82));
+          if (!blob || blob.size >= file.size) return file;
+          const base = (file.name || 'photo').replace(/\.[^.]+$/, '');
+          return new File([blob], base + '.jpg', { type: 'image/jpeg', lastModified: Date.now() });
+        } catch (_) {
+          return file;
+        }
+      };
+
+      fileInput.addEventListener('change', async () => {
+        const seq = ++pickSeq;
+        const raw = fileInput.files && fileInput.files[0];
+        pErr.classList.remove('show');
+        pRes.classList.remove('show');
+        if (!raw) { setPreview(null); return; }
+        if (!isImg(raw)) {
+          fileInput.value = '';
+          setPreview(null);
+          showErr('사진 파일(이미지) 한 장만 올릴 수 있어요.');
+          return;
+        }
+        setPreview(raw);
+        if (raw.size > SHRINK_OVER) pSize.textContent = fmtSize(raw.size) + ' · 사진을 가볍게 정리하는 중…';
+        const ready = await shrinkPhoto(raw);
+        if (seq !== pickSeq) return;
+        if (ready !== raw) {
+          try {
+            const dt = new DataTransfer();
+            dt.items.add(ready);
+            fileInput.files = dt.files;
+          } catch (_) {}
+        }
+        setPreview(ready);
       });
+
+      pClear.addEventListener('click', () => {
+        pickSeq++;
+        fileInput.value = '';
+        setPreview(null);
+        pErr.classList.remove('show');
+        pRes.classList.remove('show');
+        try { fileInput.focus({ preventScroll: true }); } catch (_) { fileInput.focus(); }
+      });
+
+      pForm.addEventListener('submit', (e) => {
+        const file = (fileInput.files && fileInput.files[0]) || null;
+        const symptom = document.getElementById('f-symptom').value.trim();
+        const area = document.getElementById('f-area').value.trim();
+        const phone = document.getElementById('f-phone').value.trim();
+        const when = document.getElementById('f-when').value.trim();
+        const missing = [];
+        if (!file) missing.push('사진 1장');
+        if (!symptom) missing.push('증상 한 줄');
+        if (!area) missing.push('대략 동네');
+        if (!phone) missing.push('연락처');
+        if (missing.length) {
+          e.preventDefault();
+          showErr(missing.join(', ') + '을(를) 넣어주세요.');
+          return;
+        }
+        if (phone.replace(/[^0-9]/g, '').length < 8) {
+          e.preventDefault();
+          showErr('연락처를 다시 한번 확인해 주세요.');
+          return;
+        }
+        if (file.size > MAX_BYTES) {
+          e.preventDefault();
+          showErr('사진이 10MB를 넘어요. 조금 작게 찍거나 휴대폰 화면을 캡처해서 올려주세요.');
+          return;
+        }
+        pErr.classList.remove('show');
+
+        // 수신 이메일(__FORM_RECEIVER_EMAIL__)이 아직 연결 전이면 → 문자로 이어 보내기
+        if (pForm.getAttribute('action').includes('__FORM_RECEIVER_EMAIL__')) {
+          e.preventDefault();
+          const msg = [
+            '안녕하세요, 강남누전전기 홈페이지 보고 문의드립니다.',
+            '',
+            '• 증상: ' + symptom,
+            '• 대략 동네: ' + area,
+            '• 연락처: ' + phone,
+            when ? '• 희망 일정: ' + when : null,
+            '• 사진: ' + (file.name || '사진 1장') + ' (문자에 함께 첨부)',
+            '',
+            '※ 열린 문자 앱에 사진 한 장을 함께 첨부해 주세요.'
+          ].filter((v) => v !== null).join('\n');
+          pResText.textContent = msg;
+          pSms.href = 'sms:050406592476' + smsSep + encodeURIComponent(msg);
+          pRes.classList.add('show');
+          try { pRes.scrollIntoView({ block: 'nearest' }); } catch (_) {}
+          return;
+        }
+
+        // 실제 접수: FormSubmit로 사진·내용이 multipart 전송돼요.
+        pSubmit.disabled = true;
+        pSubmit.textContent = '사진 올리는 중…';
+      });
+
+      window.addEventListener('pageshow', () => {
+        pSubmit.disabled = false;
+        pSubmit.textContent = '사진 올리고 접수하기';
+      });
+
+      // 접수 후 FormSubmit가 _next(?sent=1#photo-form)로 돌려보내면 감사 화면 표시
+      if (new URLSearchParams(location.search).get('sent') === '1') {
+        pForm.classList.add('is-sent');
+        try { history.replaceState(null, '', location.pathname + '#photo-form'); } catch (_) {}
+      }
     }
   </script>
 </body>
