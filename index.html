@@ -2260,7 +2260,7 @@
       });
     });
 
-    // '어느 증상인가요?' 그림 클릭 → #photo-form으로 부드럽게 스크롤, 증상 자동 입력(1초 민트 하이라이트), 사진 칸으로 포커스
+    // '어느 증상인가요?' 그림 클릭 → #photo-form으로 부드럽게 스크롤, 증상 자동 입력(도착 후 1초 민트 하이라이트), 사진 칸으로 포커스
     document.querySelectorAll('.sx-card[data-symptom]').forEach((card) => {
       card.addEventListener('click', (e) => {
         e.preventDefault();
@@ -2268,23 +2268,41 @@
         const symptomInput = document.getElementById('f-symptom');
         const photoInput = document.getElementById('f-photo');
         const form = document.getElementById('photo-form');
-        if (symptomInput && symptom) {
-          symptomInput.value = symptom;
-          symptomInput.classList.remove('is-prefilled');
-          void symptomInput.offsetWidth;
-          symptomInput.classList.add('is-prefilled');
-          window.setTimeout(() => symptomInput.classList.remove('is-prefilled'), 1100);
-        }
-        if (form) {
-          form.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          try { history.replaceState(null, '', '#photo-form'); } catch (_) {}
-        } else {
+        if (symptomInput && symptom) symptomInput.value = symptom;
+
+        const reveal = () => {
+          if (symptomInput && symptom) {
+            symptomInput.classList.remove('is-prefilled');
+            void symptomInput.offsetWidth;
+            symptomInput.classList.add('is-prefilled');
+            window.setTimeout(() => symptomInput.classList.remove('is-prefilled'), 1100);
+          }
+          if (photoInput) {
+            try { photoInput.focus({ preventScroll: true }); } catch (_) { photoInput.focus(); }
+          }
+        };
+
+        if (!form) {
           location.hash = '#photo-form';
+          reveal();
+          return;
         }
-        window.setTimeout(() => {
-          if (!photoInput) return;
-          try { photoInput.focus({ preventScroll: true }); } catch (_) { photoInput.focus(); }
-        }, 520);
+        try { history.replaceState(null, '', '#photo-form'); } catch (_) {}
+        if (Math.abs(form.getBoundingClientRect().top - 72) < 8) { reveal(); return; }
+        let done = false;
+        const finish = () => {
+          if (done) return;
+          done = true;
+          window.removeEventListener('scrollend', finish);
+          reveal();
+        };
+        if ('onscrollend' in window) {
+          window.addEventListener('scrollend', finish);
+          window.setTimeout(finish, 1600);
+        } else {
+          window.setTimeout(finish, 900);
+        }
+        form.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     });
 
