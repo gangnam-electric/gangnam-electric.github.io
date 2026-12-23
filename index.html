@@ -1616,15 +1616,73 @@
     .hero-cat-tail { transform-box: fill-box; transform-origin: 0% 100%; animation: tailSway 4.8s ease-in-out infinite; }
     .step-window { animation: warmBreath 6.4s ease-in-out infinite; }
     .step-dog-tail { transform-box: fill-box; transform-origin: 0% 100%; animation: tailWag 4.4s ease-in-out infinite; }
-    .calm-vignette { margin: 40px auto 0; max-width: 640px; padding: 0; }
+    .calm-vignette { margin: 44px auto 0; max-width: 640px; padding: 0; }
     .calm-vignette svg { display: block; width: 100%; height: auto; max-height: 86px; margin: 0 auto; overflow: visible; }
     .calm-vignette .v-glow { transform-box: fill-box; transform-origin: 50% 50%; animation: bulbGlowPulse 7s ease-in-out infinite; }
     .calm-vignette .v-cat-tail { transform-box: fill-box; transform-origin: 100% 100%; animation: tailSway 5.6s ease-in-out infinite; }
     .calm-vignette .v-dog-tail { transform-box: fill-box; transform-origin: 100% 100%; animation: tailWag 4.8s ease-in-out infinite; }
 
+    /* v10 — 미술관 복도 같은 '섹션 사이 숨 쉬는 여백(인터루드)',
+       그림으로 꽉 채우지 않고 비움 ↔ 은은한 한 줄의 리듬으로 눈이 쉬어 가게 */
+    .interlude-breath {
+      background: var(--bg-alt);
+      padding: 28px 0 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .interlude-breath .interlude-hair {
+      display: block;
+      width: 42px;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--line);
+      opacity: 0.8;
+    }
+    .interlude-gallery {
+      background: var(--bg);
+      padding: 40px 0 0;
+      text-align: center;
+    }
+    .interlude-gallery .interlude-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .interlude-art {
+      display: block;
+      width: 196px;
+      height: auto;
+      margin: 0 auto;
+    }
+    .interlude-art .il-glow { transform-box: fill-box; transform-origin: 50% 50%; animation: bulbGlowPulse 7s ease-in-out infinite; }
+    .interlude-cap {
+      margin: 18px 0 0;
+      font-size: 15.5px;
+      font-weight: 500;
+      line-height: 1.78;
+      letter-spacing: 0.02em;
+      color: #334155;
+      word-break: keep-all;
+    }
+    .interlude-quiet { background: var(--bg); height: 44px; }
+    .interlude-breath + #process.process-band { border-top: 0; }
+    #gallery { padding-top: 36px; }
+
+    @media (min-width: 760px) {
+      .calm-vignette { margin-top: 76px; }
+      .interlude-breath { padding: 46px 0 58px; }
+      .interlude-breath .interlude-hair { width: 56px; }
+      .interlude-gallery { padding: 72px 0 0; }
+      .interlude-art { width: 288px; }
+      .interlude-cap { margin-top: 24px; font-size: 17px; }
+      .interlude-quiet { height: 112px; }
+      #gallery { padding-top: 64px; }
+    }
+
     @media (max-width: 759px) {
       /* 모바일: 상단 유틸바 생략 — 히어로·하단 고정바에 같은 번호 안내가 있어 첫 화면을 더 여유롭게 */
-      .calm-vignette { margin-top: 28px; }
+      .calm-vignette { margin-top: 44px; }
       .topbar { display: none; }
       /* 좁은 화면에서는 운영 안내를 항목명 한 줄 → 값 한 줄로 쌓아 읽기 쉽게 */
       .info-rows li { flex-direction: column; gap: 2px; }
@@ -1645,7 +1703,8 @@
       .step-dog-tail,
       .calm-vignette .v-glow,
       .calm-vignette .v-cat-tail,
-      .calm-vignette .v-dog-tail { animation: none !important; }
+      .calm-vignette .v-dog-tail,
+      .interlude-art .il-glow { animation: none !important; }
       *, *::before, *::after { transition-duration: 0.01ms !important; }
     }
   </style>
@@ -1721,10 +1780,10 @@
                 <path d="M256 144 H264"/>
               </g>
               <g stroke="#0F2B46" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="204" y="204" width="60" height="60" rx="10" fill="#FFFFFF"/>
-                <rect x="222" y="222" width="6" height="16" rx="3" fill="#0F2B46"/>
-                <rect x="240" y="222" width="6" height="16" rx="3" fill="#0F2B46"/>
-                <circle cx="234" cy="250" r="3.5" fill="#0F2B46" stroke="none"/>
+                <rect x="192" y="198" width="60" height="60" rx="10" fill="#FFFFFF"/>
+                <rect x="210" y="216" width="6" height="16" rx="3" fill="#0F2B46"/>
+                <rect x="228" y="216" width="6" height="16" rx="3" fill="#0F2B46"/>
+                <circle cx="222" cy="244" r="3.5" fill="#0F2B46" stroke="none"/>
               </g>
               <g transform="rotate(-7 112 176)" stroke="#0F2B46" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="74" y="104" width="76" height="142" rx="16" fill="#FFFFFF"/>
@@ -1746,13 +1805,10 @@
               </g>
               <path d="M156 152 C186 150 204 168 214 190" stroke="#0B5E58" stroke-width="2.7" stroke-linecap="round" stroke-dasharray="2 8"/>
               <path d="M204 186 L215 192 L211 180" stroke="#0B5E58" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
-              <!-- v9 — 안전·안심: 전등 빛이 닿는 아랫자리에 조용히 쉬며 꼬리만 살랑이는 작은 고양이 -->
-              <g class="hero-cat" transform="translate(260.5 247) scale(1.06)" fill="#0F2B46">
-                <path d="M6.5 34 C4.8 30.8 5.2 26.6 7.6 23.4 C9.8 20.4 14.5 18.6 19.5 19.2 C23.8 19.8 27 22.6 28.4 27 C29.2 29.6 29.5 32 29.5 34 Z"/>
-                <circle cx="12.2" cy="12.2" r="6.6"/>
-                <path d="M6.6 9.6 L5 2.2 L11.4 6.2 Z"/>
-                <path d="M13.8 6 L18.6 1.2 L19.6 8.8 Z"/>
-                <path class="hero-cat-tail" d="M26.2 32.8 C30.6 34.2 34.2 31.4 34 26.4 C33.9 23.6 32.6 21.6 30.8 20.6" fill="none" stroke="#0F2B46" stroke-width="3.2" stroke-linecap="round"/>
+              <!-- v10 — 콘센트 오른쪽, 바닥선 위에 얌전히 앉은 고양이 (귀·머리·목·등·엉덩이·발을 하나의 매끈한 실루엣으로) -->
+              <g class="hero-cat" transform="translate(261.5 248.3) scale(0.94)" fill="#0F2B46">
+                <path d="M5.6 38 C4.1 38 3.5 36.8 4.3 35.6 C4.6 33.4 4.9 28.4 6.2 24.2 C6.6 22.6 4.4 19.6 3.7 16.8 C2.6 15.6 2.2 14 2.7 12.4 C2.9 11.5 3.2 10.7 3.5 10 L2.4 2.2 C2.3 1.4 3.1 0.9 3.8 1.4 L8 4.6 C9 4.2 10 4.1 10.9 4.3 L14.6 1.1 C15.3 0.5 16.2 0.8 16.3 1.7 L17.6 7.6 C18.8 9.8 18.9 12.2 17.9 14.2 C20.4 15.5 22.6 17.2 24.4 19.6 C28 22.2 32.6 25.4 34.4 30.2 C35.6 33 35.9 36 34.6 38 L19.5 38 C17.6 38 16.6 36.2 15.4 36.2 C14.4 36.2 13.6 38 12.2 38 Z"/>
+                <path class="hero-cat-tail" d="M31.8 36.9 C35 37.2 37.2 35.2 37 31.8 C36.9 29 35.8 26.8 34 26" fill="none" stroke="#0F2B46" stroke-width="3.2" stroke-linecap="round"/>
               </g>
             </svg>
           </div>
@@ -1941,6 +1997,9 @@
       </div>
     </section>
 
+    <!-- v10 — 숨 쉬는 여백 1: 증상 → 이용 순서 사이, 아주 옅은 짧은 헤어라인 하나만 남긴 빈 복도 -->
+    <div class="interlude interlude-breath" aria-hidden="true"><span class="interlude-hair"></span></div>
+
     <!-- 02 이용 순서 — 4컷 그림 + 방문·비용 기준 3칸 -->
     <section id="process" class="process-band" aria-labelledby="process-title">
       <div class="wrap">
@@ -2112,6 +2171,64 @@
       </div>
     </section>
 
+    <!-- v10 — 갤러리 인터루드: 이용 순서 → 시공 기록 사이, 넉넉한 여백 속 은은한 모노라인 한 점과 조용한 한 줄 -->
+    <div class="interlude interlude-gallery" aria-hidden="true">
+      <div class="interlude-inner">
+        <svg class="interlude-art" viewBox="0 0 300 136" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+  <defs>
+    <radialGradient id="ilBulbGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.62"/>
+      <stop offset="52%" stop-color="#FDE68A" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#FDE68A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ilBeam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5E7890" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#5E7890" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ilFloor" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5E7890" stop-opacity="0"/>
+      <stop offset="0.16" stop-color="#5E7890" stop-opacity="0.5"/>
+      <stop offset="0.84" stop-color="#5E7890" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#5E7890" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- 따뜻한 전구 빛 한 점 -->
+  <circle class="il-glow" cx="150" cy="58" r="44" fill="url(#ilBulbGlow)"/>
+  <!-- 천장 전등 -->
+  <g stroke="#5E7890" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M150 4 V27" opacity="0.7"/>
+    <path d="M136 52 L143.5 27 H156.5 L164 52 Z" fill="#FFFFFF" opacity="0.95"/>
+  </g>
+  <circle cx="150" cy="57.5" r="4.6" fill="#FDE68A"/>
+  <!-- 조용히 뻗은 빛줄기 -->
+  <g stroke="url(#ilBeam)" stroke-width="2" stroke-linecap="round">
+    <path d="M150 68 V128"/>
+    <path d="M143.5 69 L133 127"/>
+    <path d="M156.5 69 L167 127"/>
+    <path d="M137 68 L119 122"/>
+    <path d="M163 68 L181 122"/>
+  </g>
+  <!-- 바닥 헤어라인 -->
+  <path d="M30 129 H270" stroke="url(#ilFloor)" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- 왼쪽: 전등 쪽을 바라보며 앉은 작은 고양이 -->
+  <g transform="translate(90 103.92) scale(-0.66 0.66)" fill="none" stroke="#5E7890" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.82">
+    <path d="M5.6 38 C4.1 38 3.5 36.8 4.3 35.6 C4.6 33.4 4.9 28.4 6.2 24.2 C6.6 22.6 4.4 19.6 3.7 16.8 C2.6 15.6 2.2 14 2.7 12.4 C2.9 11.5 3.2 10.7 3.5 10 L2.4 2.2 C2.3 1.4 3.1 0.9 3.8 1.4 L8 4.6 C9 4.2 10 4.1 10.9 4.3 L14.6 1.1 C15.3 0.5 16.2 0.8 16.3 1.7 L17.6 7.6 C18.8 9.8 18.9 12.2 17.9 14.2 C20.4 15.5 22.6 17.2 24.4 19.6 C28 22.2 32.6 25.4 34.4 30.2 C35.6 33 35.9 36 34.6 38 L19.5 38 C17.6 38 16.6 36.2 15.4 36.2 C14.4 36.2 13.6 38 12.2 38 Z"/>
+  </g>
+  <path d="M69 128.3 C66.9 128.5 65.5 127.2 65.6 124.9 C65.7 123.1 66.4 121.6 67.6 121.1" fill="none" stroke="#5E7890" stroke-width="2" stroke-linecap="round" opacity="0.82"/>
+  <!-- 오른쪽: 조용히 놓인 화분 -->
+  <g stroke="#5E7890" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.85">
+    <path d="M206 108 H234"/>
+    <path d="M208 108 H232 L228.5 129 H211.5 Z" fill="#FFFFFF" fill-opacity="0.85"/>
+    <path d="M220 108 C220 100 220 92 220 84" fill="none"/>
+    <path d="M220 100 C214 100 208 96 205 90 C212 90 217 94 220 100 Z" fill="#FFFFFF" fill-opacity="0.85"/>
+    <path d="M220 94 C226 94 231 90 234 84 C227 84 222 88 220 94 Z" fill="#FFFFFF" fill-opacity="0.85"/>
+    <path d="M220 86 C218 80 220 73 224 69 C227 75 225 82 220 86 Z" fill="#FFFFFF" fill-opacity="0.85"/>
+  </g>
+        </svg>
+        <p class="interlude-cap">오늘 밤도, 집 안의 불이 편안하게 켜져 있도록.</p>
+      </div>
+    </div>
+
     <!-- 03 시공 기록 — 비포·애프터 갤러리 -->
     <section id="gallery" class="gallery" aria-labelledby="gallery-title">
       <div class="wrap">
@@ -2269,6 +2386,9 @@
       </div>
     </section>
 
+    <!-- v10 — 숨 쉬는 여백 2: 출장 안내 → 초간편 접수 폼 사이, 아무것도 놓지 않은 넉넉한 비움 -->
+    <div class="interlude interlude-quiet" aria-hidden="true"></div>
+
     <section id="contact" class="contact-band" aria-labelledby="contact-title">
       <div class="wrap">
         <div class="sec-head">
@@ -2425,12 +2545,11 @@
             <!-- 바닥 헤어라인 -->
             <path d="M78 68 H562" stroke="url(#calmGroundFade)" stroke-width="2.2" stroke-linecap="round"/>
             <!-- 왼쪽: 가족을 바라보며 앉아 있는 고양이 -->
-            <g class="v-cat" stroke="#5E7890" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.85">
-              <path d="M238 68 C236.8 64.4 237.4 60 240 56.8 C242.2 54 246.4 52.6 250.2 53.2 C254 53.8 256.6 56.4 257.4 60.2 C258 62.8 258 65.6 257.6 68 Z"/>
-              <circle cx="252.6" cy="51.8" r="5.2"/>
-              <path d="M248.6 48.6 L248.2 43.2 L252.6 46.8"/>
-              <path d="M253.8 46.6 L256.8 42.6 L258 48.4"/>
-              <path class="v-cat-tail" d="M239 66.6 C233.6 67.6 230.4 64.4 231 59.8 C231.4 57 232.8 55.2 234.6 54.2"/>
+            <g class="v-cat" opacity="0.85">
+              <g transform="translate(259.5 42.9) scale(-0.66 0.66)" fill="none" stroke="#5E7890" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5.6 38 C4.1 38 3.5 36.8 4.3 35.6 C4.6 33.4 4.9 28.4 6.2 24.2 C6.6 22.6 4.4 19.6 3.7 16.8 C2.6 15.6 2.2 14 2.7 12.4 C2.9 11.5 3.2 10.7 3.5 10 L2.4 2.2 C2.3 1.4 3.1 0.9 3.8 1.4 L8 4.6 C9 4.2 10 4.1 10.9 4.3 L14.6 1.1 C15.3 0.5 16.2 0.8 16.3 1.7 L17.6 7.6 C18.8 9.8 18.9 12.2 17.9 14.2 C20.4 15.5 22.6 17.2 24.4 19.6 C28 22.2 32.6 25.4 34.4 30.2 C35.6 33 35.9 36 34.6 38 L19.5 38 C17.6 38 16.6 36.2 15.4 36.2 C14.4 36.2 13.6 38 12.2 38 Z"/>
+              </g>
+              <path class="v-cat-tail" d="M238.2 66.6 C233.6 67.6 230.4 64.4 231 59.8 C231.4 57 232.8 55.2 234.6 54.2" fill="none" stroke="#5E7890" stroke-width="2.2" stroke-linecap="round"/>
             </g>
             <!-- 가운데: 손을 잡고 걷는 작은 가족 -->
             <g class="v-family" stroke="#5E7890" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.85">
@@ -2862,7 +2981,7 @@
         const selector = [
           '.sec-head', '.sx-card', '.check-link', '.sx-more', '.spec-list li',
           '.step', '.standards', '.std-card', '.ba-frame', '.work-frame',
-          '.mid-cta-card', '.note-card', '.info-card', '.urgent-call', '.form-card', '.calm-vignette', '.faq-item'
+          '.mid-cta-card', '.note-card', '.info-card', '.urgent-call', '.form-card', '.calm-vignette', '.interlude-art', '.faq-item'
         ].join(', ');
         const targets = Array.prototype.slice.call(document.querySelectorAll(selector));
         if (!targets.length) return;
