@@ -651,6 +651,51 @@
     .check-txt { flex: 1; font-size: 15px; font-weight: 500; color: var(--muted); line-height: 1.55; word-break: keep-all; }
     .check-txt b { color: var(--navy); font-weight: 700; }
     .check-go { font-weight: 700; color: var(--teal-ink); font-size: 15px; white-space: nowrap; }
+    /* 증상별 안내 페이지 — 박스·테두리 없는 조용한 한 줄 링크 */
+    .sx-more {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0 12px;
+      margin-top: 0;
+      font-size: 14.5px;
+      font-weight: 500;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .sx-more-label { white-space: nowrap; }
+    .sx-more-links {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      column-gap: 15px;
+      row-gap: 0;
+    }
+    .sx-more a {
+      position: relative;
+      display: inline-block;
+      padding: 5px 0;
+      font-weight: 600;
+      color: var(--teal-ink);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-decoration-color: rgba(11, 94, 88, 0.4);
+      text-underline-offset: 4px;
+      white-space: nowrap;
+      transition: color 0.14s ease, text-decoration-color 0.14s ease;
+    }
+    .sx-more a + a::before {
+      content: "·";
+      position: absolute;
+      left: -10px;
+      top: 5px;
+      color: var(--line);
+      font-weight: 400;
+      text-decoration: none;
+      pointer-events: none;
+    }
+    .sx-more a:hover,
+    .sx-more a:focus-visible { text-decoration-color: var(--teal-ink); text-decoration-thickness: 1.5px; }
 
     /* 취급 분야 */
     .services { padding: 44px 0; border-top: 1.5px solid var(--line); }
@@ -1656,6 +1701,17 @@
           <span class="check-txt"><b>차단기만 내려갔다면</b> 30초 자가진단으로 먼저 확인해 보세요</span>
           <span class="check-go">자가진단 →</span>
         </a>
+
+        <nav class="sx-more" aria-label="증상별 자세한 안내">
+          <span class="sx-more-label">원인·대처 자세히 보기</span>
+          <span class="sx-more-links">
+            <a href="/chadangi/">차단기</a>
+            <a href="/consent/">콘센트</a>
+            <a href="/jomyung/">조명</a>
+            <a href="/jeongjeon/">부분 정전</a>
+            <a href="/nujeon/">누전</a>
+          </span>
+        </nav>
       </div>
     </section>
 
