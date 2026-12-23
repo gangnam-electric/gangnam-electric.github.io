@@ -177,24 +177,29 @@
     /*
      * Look concept — 3 candidates considered:
      * 1. Steel electrical breaker box door with embossed safety warning placard (industrial gray + orange)
-     * 2. Printed residential safety inspection sheet / nameplate (crisp enamel off-white + deep navy + amber)
+     * 2. Printed residential safety inspection sheet / nameplate (crisp enamel off-white + deep navy + trust teal)
      * 3. Night-time apartment hallway lit by emergency exit lamp (dark slate + neon green)
-     * Chosen: #2 — Enamel inspection nameplate matching the shield logo (#082A4E navy + #F58A07 amber on #F5F7FA ground).
-     * Clean single-pixel rules, zero fluff, high trust for urgent household electrical repair.
+     * Chosen: #2 — Enamel inspection nameplate matching the shield logo: slate navy #16405F→#0C2944 + trust teal #0F766E on #F4F6F9 ground.
+     * Calm, steady palette (no warning orange/red) for trustworthy household electrical repair.
      */
 
     :root {
       --navy: #082A4E;
       --navy-deep: #051D36;
-      --amber: #F58A07;
-      --amber-dark: #D47300;
+      --teal: #0F766E;
+      --teal-deep: #0D645E;
+      --teal-ink: #0F4C4C;
+      --teal-tint: #E6F4F1;
+      --teal-mist: #7DE0D0;
+      --teal-light: #8FE8DB;
+      --slate-navy: #27476B;
       --bg: #F4F6F9;
       --surface: #FFFFFF;
       --ink: #111827;
       --muted: #4B5563;
       --line: #DCE2EA;
-      --ok-bg: #FFF7EB;
-      --ok-line: #F5C37F;
+      --ok-bg: #F0F8F7;
+      --ok-line: #BFE3DE;
       --radius: 14px;
       --max: 1080px;
       --font-display: "Do Hyeon", "Pretendard", sans-serif;
@@ -225,11 +230,11 @@
 
     /* Top utility bar */
     .topbar {
-      background: var(--navy-deep);
+      background: #0E2C47;
       color: #E5ECF5;
       font-size: 13px;
       padding: 7px 0;
-      border-bottom: 2px solid var(--amber);
+      border-bottom: 2px solid rgba(125, 224, 208, 0.7);
     }
     .topbar .wrap {
       display: flex;
@@ -238,7 +243,7 @@
       gap: 10px;
       flex-wrap: wrap;
     }
-    .topbar strong { color: #FFD08A; font-weight: 700; }
+    .topbar strong { color: #8FE8DB; font-weight: 700; }
 
     /* Header */
     .site-header {
@@ -290,7 +295,7 @@
       color: var(--navy);
     }
     .nav-links a { text-decoration: none; padding: 6px 2px; }
-    .nav-links a:hover { color: var(--amber-dark); }
+    .nav-links a:hover { color: var(--teal); }
     .header-call {
       display: inline-flex;
       align-items: center;
@@ -299,7 +304,7 @@
       min-height: 44px;
       padding: 0 14px;
       border-radius: 10px;
-      background: var(--navy);
+      background: var(--slate-navy);
       color: #fff;
       font-weight: 700;
       font-size: 14px;
@@ -310,7 +315,9 @@
 
     /* Hero */
     .hero {
-      background: var(--navy);
+      background:
+        radial-gradient(900px 520px at 90% -10%, rgba(45, 212, 191, 0.16) 0%, rgba(45, 212, 191, 0) 62%),
+        linear-gradient(165deg, #16405F 0%, #10314D 52%, #0C2944 100%);
       color: #fff;
       padding: 28px 0 34px;
       position: relative;
@@ -324,9 +331,9 @@
     }
     .hero-kicker {
       display: inline-block;
-      background: rgba(245, 138, 7, 0.18);
-      border: 1px solid rgba(245, 138, 7, 0.55);
-      color: #FFD08A;
+      background: rgba(125, 224, 208, 0.14);
+      border: 1px solid rgba(125, 224, 208, 0.5);
+      color: #A7F3E7;
       font-size: 13px;
       font-weight: 700;
       padding: 5px 11px;
@@ -344,7 +351,7 @@
     }
     .hero h1 em {
       font-style: normal;
-      color: #FFB04A;
+      color: #7DE0D0;
     }
     .hero-lead {
       font-size: 16px;
@@ -367,7 +374,7 @@
       color: #C7D3E3;
       word-break: keep-all;
     }
-    .hero-ai-note b { color: #FFD08A; font-weight: 700; }
+    .hero-ai-note b { color: #8FE8DB; font-weight: 700; }
     .btn {
       display: inline-flex;
       align-items: center;
@@ -385,17 +392,17 @@
     }
     .btn:active { transform: scale(0.98); }
     .btn-primary {
-      background: var(--amber);
-      color: #161616;
+      background: var(--teal);
+      color: #fff;
     }
-    .btn-primary:hover { background: #FF9A1F; }
+    .btn-primary:hover { background: #0E7C73; }
     .btn-ghost {
       background: rgba(255,255,255,0.1);
       color: #fff;
       border-color: rgba(255,255,255,0.32);
     }
     .btn-navy {
-      background: var(--navy);
+      background: var(--slate-navy);
       color: #fff;
     }
     .btn-outline {
@@ -403,24 +410,24 @@
       color: var(--navy);
       border-color: var(--line);
     }
-    /* 클릭하고 싶은 AI기사 전화 버튼 — 선명한 앰버-오렌지 (흰 글씨 대비 AA 4.5:1 이상) */
-    .btn-ai-orange {
-      background: linear-gradient(180deg, #D1440C 0%, #B02E05 100%);
+    /* 클릭하고 싶은 AI기사 전화 버튼 — 차분한 딥 틸 (흰 글씨 대비 5.47:1~7.00:1, AA+·AAA) */
+    .btn-ai-teal {
+      background: linear-gradient(180deg, #0F766E 0%, #0D645E 100%);
       color: #fff;
-      border: 1px solid #FBBF24;
-      box-shadow: 0 10px 24px rgba(234, 88, 12, 0.42), 0 0 0 1px rgba(251, 191, 36, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-      text-shadow: 0 1px 1px rgba(80, 20, 0, 0.35);
+      border: 1px solid rgba(125, 224, 208, 0.72);
+      box-shadow: 0 10px 24px rgba(6, 62, 58, 0.34), 0 0 0 1px rgba(125, 224, 208, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      text-shadow: 0 1px 1px rgba(4, 44, 41, 0.35);
       transition: transform 0.12s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease;
     }
-    .btn-ai-orange:hover {
-      background: linear-gradient(180deg, #D3460D 0%, #B83607 100%);
-      border-color: #FFD08A;
+    .btn-ai-teal:hover {
+      background: linear-gradient(180deg, #0E7C73 0%, #0C6B64 100%);
+      border-color: #A7F3E7;
       transform: translateY(-2px);
-      box-shadow: 0 15px 30px rgba(234, 88, 12, 0.58), 0 0 0 2px rgba(251, 191, 36, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      box-shadow: 0 15px 30px rgba(6, 62, 58, 0.44), 0 0 0 2px rgba(125, 224, 208, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.26);
     }
-    .btn-ai-orange:active { transform: translateY(0) scale(0.985); }
-    .btn-ai-orange:focus-visible { outline: 3px solid #FFD08A; outline-offset: 3px; }
-    .btn-ai-orange .ai-ico {
+    .btn-ai-teal:active { transform: translateY(0) scale(0.985); }
+    .btn-ai-teal:focus-visible { outline: 3px solid #99F6E4; outline-offset: 3px; }
+    .btn-ai-teal .ai-ico {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -428,13 +435,13 @@
       height: 42px;
       flex: 0 0 42px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.14);
       border: 1.5px solid rgba(255, 255, 255, 0.7);
       color: #fff;
     }
-    .btn-ai-orange .ai-txt { display: flex; flex-direction: column; line-height: 1.22; }
-    .btn-ai-orange .ai-q { font-size: 15px; font-weight: 800; color: #fff; letter-spacing: -0.01em; }
-    .btn-ai-orange .ai-go { font-size: 15px; font-weight: 700; color: #fff; }
+    .btn-ai-teal .ai-txt { display: flex; flex-direction: column; line-height: 1.22; }
+    .btn-ai-teal .ai-q { font-size: 15px; font-weight: 800; color: #fff; letter-spacing: -0.01em; }
+    .btn-ai-teal .ai-go { font-size: 15px; font-weight: 700; color: #fff; }
     .btn-ai-hero {
       flex: 1 1 100%;
       max-width: 460px;
@@ -487,7 +494,7 @@
     }
     .hero-point b {
       display: block;
-      color: #FFD08A;
+      color: #8FE8DB;
       font-size: 13px;
       margin-bottom: 2px;
     }
@@ -519,7 +526,7 @@
       display: block;
       font-size: 14.5px;
       line-height: 1.35;
-      color: #FFD08A;
+      color: #A7F3E7;
     }
     .hero-ba-cap span {
       display: block;
@@ -554,11 +561,11 @@
     .coupon-text b {
       display: block;
       font-size: 17px;
-      color: #7A3E00;
+      color: #0F4C4C;
     }
     .coupon-text span {
       font-size: 14px;
-      color: #5C3A16;
+      color: #33566B;
     }
 
     /* Sections */
@@ -601,7 +608,7 @@
     .svc-num {
       font-size: 12px;
       font-weight: 700;
-      color: var(--amber-dark);
+      color: var(--teal);
       margin-bottom: 6px;
     }
     .svc-card h3 {
@@ -688,7 +695,7 @@
       height: 34px;
       border-radius: 9px;
       background: var(--navy);
-      color: #FFD08A;
+      color: #8FE8DB;
       display: grid;
       place-items: center;
       font-weight: 800;
@@ -871,7 +878,7 @@
     }
     .faq-q .chev {
       font-size: 14px;
-      color: var(--amber-dark);
+      color: var(--teal);
       transition: transform 0.15s ease;
       flex-shrink: 0;
     }
@@ -942,7 +949,7 @@
       display: block;
       font-size: 18px;
       line-height: 1.35;
-      color: #FFD08A;
+      color: #A7F3E7;
       margin-bottom: 3px;
     }
     .urgent-call span {
@@ -951,9 +958,9 @@
     }
     .urgent-call .btn { width: 100%; }
     .urgent-call.ai-call {
-      background: linear-gradient(135deg, #0B3866 0%, #082A4E 100%);
-      border: 2px solid var(--amber);
-      box-shadow: 0 8px 20px rgba(8, 42, 78, 0.16);
+      background: linear-gradient(135deg, #16405E 0%, #10314D 100%);
+      border: 2px solid rgba(125, 224, 208, 0.45);
+      box-shadow: 0 8px 20px rgba(10, 40, 66, 0.16);
     }
     .urgent-call.call-sub {
       background: var(--ok-bg);
@@ -997,9 +1004,9 @@
     .field input:focus,
     .field select:focus,
     .field textarea:focus {
-      outline: 2px solid var(--amber);
+      outline: 2px solid var(--teal);
       outline-offset: 1px;
-      border-color: var(--amber-dark);
+      border-color: var(--teal-deep);
     }
     .form-actions {
       display: flex;
@@ -1086,7 +1093,7 @@
       transition: border-color 0.15s ease, background 0.15s ease;
     }
     .field .photo-drop:hover,
-    .field .photo-drop:focus-within { border-color: var(--amber); background: #FFFAF2; }
+    .field .photo-drop:focus-within { border-color: var(--teal); background: #F2FAF8; }
     .photo-drop input[type="file"] {
       position: absolute;
       inset: 0;
@@ -1137,7 +1144,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .photo-clear:hover { border-color: var(--amber); }
+    .photo-clear:hover { border-color: var(--teal); }
     .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
     .pf-note { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); }
     .form-sent { display: none; }
@@ -1165,9 +1172,9 @@
       flex-wrap: wrap;
       padding: 28px 30px;
       border-radius: 18px;
-      background: linear-gradient(135deg, #061F39 0%, #0B3866 100%);
-      border: 1px solid rgba(245, 138, 7, 0.45);
-      box-shadow: 0 14px 34px rgba(8, 42, 78, 0.18);
+      background: linear-gradient(135deg, #16405E 0%, #10314D 100%);
+      border: 1px solid rgba(125, 224, 208, 0.3);
+      box-shadow: 0 14px 34px rgba(10, 40, 66, 0.18);
     }
     .mid-cta-card::after {
       content: "";
@@ -1177,7 +1184,7 @@
       width: 220px;
       height: 220px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(245, 138, 7, 0.28) 0%, rgba(245, 138, 7, 0) 70%);
+      background: radial-gradient(circle, rgba(45, 212, 191, 0.2) 0%, rgba(45, 212, 191, 0) 70%);
       pointer-events: none;
     }
     .mid-cta-copy { position: relative; z-index: 1; flex: 1 1 320px; min-width: 0; }
@@ -1186,9 +1193,9 @@
       margin-bottom: 8px;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(245, 138, 7, 0.16);
-      border: 1px solid rgba(245, 138, 7, 0.55);
-      color: #FFD08A;
+      background: rgba(125, 224, 208, 0.12);
+      border: 1px solid rgba(125, 224, 208, 0.45);
+      color: #A7F3E7;
       font-size: 12.5px;
       font-weight: 700;
     }
@@ -1208,7 +1215,7 @@
       color: #D3DEEC;
       word-break: keep-all;
     }
-    .btn-amber {
+    .btn-mint {
       position: relative;
       z-index: 1;
       flex: 0 0 auto;
@@ -1218,20 +1225,20 @@
       border-radius: 14px;
       font-size: 17px;
       font-weight: 800;
-      color: #1B1203;
-      background: linear-gradient(180deg, #FFB52E 0%, #F58A07 100%);
-      border: 1px solid #FFD08A;
-      box-shadow: 0 10px 24px rgba(245, 138, 7, 0.42);
+      color: #0F4C4C;
+      background: linear-gradient(180deg, #FFFFFF 0%, #E6F4F1 100%);
+      border: 1px solid #A7DDD5;
+      box-shadow: 0 10px 24px rgba(8, 40, 60, 0.26);
       word-break: keep-all;
       transition: transform 0.12s ease, box-shadow 0.18s ease, background 0.18s ease;
     }
-    .btn-amber:hover {
-      background: linear-gradient(180deg, #FFC24A 0%, #FF9A1F 100%);
+    .btn-mint:hover {
+      background: linear-gradient(180deg, #F4FBF9 0%, #D8EFEA 100%);
       transform: translateY(-2px);
-      box-shadow: 0 14px 28px rgba(245, 138, 7, 0.55);
+      box-shadow: 0 14px 28px rgba(8, 40, 60, 0.32);
     }
-    .btn-amber:active { transform: translateY(0) scale(0.985); }
-    .btn-amber:focus-visible { outline: 3px solid #FFD08A; outline-offset: 3px; }
+    .btn-mint:active { transform: translateY(0) scale(0.985); }
+    .btn-mint:focus-visible { outline: 3px solid #99F6E4; outline-offset: 3px; }
 
     /* Sticky bottom action bar */
     .sticky-cta {
@@ -1304,7 +1311,7 @@
       .hero h1 { font-size: 44px; }
       .hero-actions .btn { flex: 0 1 auto; }
       .urgent-call .btn { width: auto; }
-      .btn-amber { width: auto; }
+      .btn-mint { width: auto; }
       .mid-cta h2 { font-size: 28px; }
       .btn-ai-hero .ai-go { font-size: 16px; }
       .service-grid { grid-template-columns: repeat(3, 1fr); }
@@ -1361,7 +1368,7 @@
             방문 안 하셔도 괜찮아요. 고장 난 차단기나 콘센트 사진 한 장만 보내주시면 원인과 예상 비용부터 안내해 드립니다. 출장 전에 비용 안내 후 진행하며, 불필요한 교체는 권하지 않아요.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-ai-orange btn-ai-hero" href="tel:07052776558">
+            <a class="btn btn-ai-teal btn-ai-hero" href="tel:07052776558">
               <span class="ai-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.71 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.35 1.85.59 2.81.71A2 2 0 0 1 22 16.92z"/></svg></span>
               <span class="ai-txt">
                 <span class="ai-q">"이거 고쳐야 하나?"</span>
@@ -1594,7 +1601,7 @@
             <h2 id="mid-cta-title">어디가 고장 났는지, 사진으로 먼저 봐드려요</h2>
             <p>고장 난 부분 사진 한 장과 계신 동네만 남겨주시면 방문 전에 원인과 예상 비용부터 안내해 드립니다.</p>
           </div>
-          <a class="btn btn-amber js-photo-cta" href="#photo-form">사진 한 장 툭, 초간편 상담</a>
+          <a class="btn btn-mint js-photo-cta" href="#photo-form">사진 한 장 툭, 초간편 상담</a>
         </div>
       </div>
     </section>
@@ -1675,7 +1682,7 @@
             <b><span class="nowrap">"이거 고쳐야 하나?"</span> <span class="nowrap">똑똑한 AI기사에게 물어보기</span></b>
             <span>24시간 언제든 AI기사가 받아요. 궁금한 증상부터 물어보셔도 괜찮아요. · 070-5277-6558</span>
           </div>
-          <a class="btn btn-ai-orange btn-ai-call" href="tel:07052776558">
+          <a class="btn btn-ai-teal btn-ai-call" href="tel:07052776558">
             <span class="ai-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.71 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.35 1.85.59 2.81.71A2 2 0 0 1 22 16.92z"/></svg></span>
             <span class="ai-txt">
               <span class="ai-q">"이거 고쳐야 하나?" · 070-5277-6558</span>
@@ -1853,7 +1860,7 @@
   </footer>
 
   <div class="sticky-cta" aria-label="상담 버튼">
-    <a class="btn btn-ai-orange btn-ai-sticky" href="tel:07052776558"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.71 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.35 1.85.59 2.81.71A2 2 0 0 1 22 16.92z"/></svg>AI기사 전화</a>
+    <a class="btn btn-ai-teal btn-ai-sticky" href="tel:07052776558"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.71 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.35 1.85.59 2.81.71A2 2 0 0 1 22 16.92z"/></svg>AI기사 전화</a>
     <a class="btn btn-navy js-photo-cta" href="#photo-form">초간편 상담</a>
   </div>
 
