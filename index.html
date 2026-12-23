@@ -37,19 +37,34 @@
         "legalName": "요정랜드 주식회사",
         "description": "강남·서초·서대문 중심 서울 전 지역 24시간 연중무휴 전기 수리. 누전차단기 수리·교체, 정전·누전 긴급 해결, 콘센트·스위치·조명 교체 및 16개 전기·설치 분야.",
         "telephone": "+82-504-0659-2476",
-        "contactPoint": {
-          "@type": "ContactPoint",
-          "telephone": "+82-504-0659-2476",
-          "contactType": "customer service",
-          "availableLanguage": ["Korean"],
-          "areaServed": "KR",
-          "hoursAvailable": {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
-            "opens": "00:00",
-            "closes": "23:59"
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "telephone": "+82-504-0659-2476",
+            "contactType": "customer service",
+            "availableLanguage": ["Korean"],
+            "areaServed": "KR",
+            "hoursAvailable": {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+              "opens": "00:00",
+              "closes": "23:59"
+            }
+          },
+          {
+            "@type": "ContactPoint",
+            "telephone": "+82-70-5277-6558",
+            "contactType": "AI phone consultation",
+            "availableLanguage": ["Korean"],
+            "areaServed": "KR",
+            "hoursAvailable": {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+              "opens": "00:00",
+              "closes": "23:59"
+            }
           }
-        },
+        ],
         "image": [
           "https://gangnam-electric.github.io/assets/ba-outlet.jpg",
           "https://gangnam-electric.github.io/assets/ba-ceiling.jpg",
@@ -126,6 +141,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "매일 24시간 연중무휴로 운영합니다. 급한 정전·누전은 낮이든 새벽이든 편하게 전화 주세요. 부재중이면 확인하는 대로 바로 전화드립니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "AI 전화 상담은 어떻게 이용하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "24시간 언제든 070-5277-6558로 전화하시면 AI 상담원이 받아 상담해 드립니다. 궁금한 증상만 편하게 물어보셔도 괜찮아요. 사진과 함께 문자로 문의하실 때는 안심번호 0504-0659-2476으로 문자를 보내주세요."
             }
           },
           {
@@ -334,8 +357,17 @@
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 20px;
+      margin-bottom: 10px;
     }
+    .hero-actions .btn { flex: 1 1 200px; }
+    .hero-ai-note {
+      margin: 0 0 20px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #C7D3E3;
+      word-break: keep-all;
+    }
+    .hero-ai-note b { color: #FFD08A; font-weight: 700; }
     .btn {
       display: inline-flex;
       align-items: center;
@@ -371,6 +403,13 @@
       color: var(--navy);
       border-color: var(--line);
     }
+    .btn-ai {
+      background: #fff;
+      color: var(--navy);
+      border-color: #FFD08A;
+      box-shadow: 0 0 0 2px rgba(245, 138, 7, 0.35);
+    }
+    .btn-ai:hover { background: #FFF4E3; }
 
     .hero-points {
       display: grid;
@@ -850,6 +889,18 @@
       color: #E2E9F2;
     }
     .urgent-call .btn { width: 100%; }
+    .urgent-call.ai-call {
+      background: linear-gradient(135deg, #0B3866 0%, #082A4E 100%);
+      border: 2px solid var(--amber);
+      box-shadow: 0 8px 20px rgba(8, 42, 78, 0.16);
+    }
+    .urgent-call.call-sub {
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-line);
+      color: var(--ink);
+    }
+    .urgent-call.call-sub b { color: var(--navy); }
+    .urgent-call.call-sub span { color: var(--muted); }
     .form-card {
       background: var(--bg);
       border: 1px solid var(--line);
@@ -943,10 +994,10 @@
       border-top: 1px solid var(--line);
       padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
-    .sticky-cta .btn { min-height: 48px; font-size: 15px; padding: 0 12px; }
+    .sticky-cta .btn { min-height: 48px; font-size: 14px; padding: 0 8px; }
 
     /* Lightbox */
     .lightbox {
@@ -1001,6 +1052,7 @@
       .hero-ba { grid-area: ba; }
       .hero-points { grid-area: points; }
       .hero h1 { font-size: 44px; }
+      .hero-actions .btn { flex: 0 1 auto; }
       .urgent-call .btn { width: auto; }
       .service-grid { grid-template-columns: repeat(3, 1fr); }
       .spec-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -1021,7 +1073,7 @@
   <div class="topbar">
     <div class="wrap">
       <span><strong>24시간 연중무휴</strong> · 서울 강남·서초·서대문 중심 전 지역 출동</span>
-      <span>안심번호 <strong>0504-0659-2476</strong></span>
+      <span>AI 상담 <strong>070-5277-6558</strong> · 안심번호 <strong>0504-0659-2476</strong></span>
     </div>
   </div>
 
@@ -1057,7 +1109,9 @@
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary js-sms" href="sms:050406592476?body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EA%B0%95%EB%82%A8%EB%88%84%EC%A0%84%EC%A0%84%EA%B8%B0%20%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%20%EB%B3%B4%EA%B3%A0%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A0%A4%EC%9A%94.%0A%0A%EC%A6%9D%EC%83%81%3A%20%0A%EB%8F%99%EB%84%A4%3A%20%28%EC%98%88%3A%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%82%BC%EC%84%B1%EB%8F%99%29%0A%ED%9D%AC%EB%A7%9D%20%EC%9D%BC%EC%A0%95%3A%20%28%EC%98%88%3A%20%EC%98%A4%EB%8A%98%20%EC%A0%80%EB%85%81%29%0A%0A%E2%80%BB%20%EC%82%AC%EC%A7%84%20%EC%B2%A8%EB%B6%80%ED%95%A9%EB%8B%88%EB%8B%A4.">문자로 사진 보내기</a>
+            <a class="btn btn-ai" href="tel:07052776558">편하게 AI 상담 전화</a>
           </div>
+          <p class="hero-ai-note">24시간 언제든 · <b>070-5277-6558</b> — 궁금한 것만 물어보셔도 괜찮아요.</p>
         </div>
 
         <div class="hero-ba" role="group" aria-label="실제 시공 비포·애프터 사진">
@@ -1318,6 +1372,7 @@
               <li><span class="k">출장 지역</span><span class="v">강남·서초·서대문 중심 서울 전 지역</span></li>
               <li><span class="k">인근 경기</span><span class="v">일정 맞으면 방문 가능</span></li>
               <li><span class="k">안심번호</span><span class="v">0504-0659-2476</span></li>
+              <li><span class="k">AI 상담 전화</span><span class="v">070-5277-6558 (24시간 언제든)</span></li>
               <li><span class="k">예약 방식</span><span class="v">사장님 확인 후 확정 (30분 단위·당일 가능)</span></li>
             </ul>
           </div>
@@ -1340,16 +1395,24 @@
     <section id="contact" class="contact-band" aria-labelledby="contact-title">
       <div class="wrap">
         <div class="sec-head">
-          <h2 id="contact-title">급한 정전·누전은 전화로 · 사진 견적은 문자로</h2>
-          <p>낮이든 새벽이든 급한 정전·누전은 아래 안심번호로 바로 전화 주세요. 사진 견적은 동네와 증상만 적어 문의서를 만들면 문자로 바로 보낼 수 있어요.</p>
+          <h2 id="contact-title">AI 전화 상담은 24시간 · 사진 견적은 문자로</h2>
+          <p>말로 물어보고 싶으실 때는 아래 <strong>AI 상담 전화 070-5277-6558</strong>로 편하게 전화 주세요. 궁금한 증상만 말씀하셔도 괜찮아요. 사진 견적은 동네와 증상만 적어 문의서를 만들면 <strong>사진 문자·안심번호 0504-0659-2476</strong>으로 문자로 보낼 수 있어요.</p>
         </div>
 
-        <div class="urgent-call">
+        <div class="urgent-call ai-call">
           <div>
-            <b>급한 정전·누전 · 24시간 연중무휴</b>
-            <span>전화 주시면 원인과 예상 비용부터 안내해 드립니다. 부재중이면 확인하는 대로 바로 전화드립니다.</span>
+            <b>AI 상담 전화 · 070-5277-6558</b>
+            <span>24시간 언제든 AI 상담원이 받아요. 궁금한 증상부터 편하게 물어보셔도 괜찮아요.</span>
           </div>
-          <a class="btn btn-primary" href="tel:050406592476">안심번호 전화 · 0504-0659-2476</a>
+          <a class="btn btn-primary" href="tel:07052776558">편하게 AI 상담 전화 · 070-5277-6558</a>
+        </div>
+
+        <div class="urgent-call call-sub">
+          <div>
+            <b>사진 문자·안심번호 · 0504-0659-2476</b>
+            <span>사진 한 장과 동네, 증상을 문자로 보내주시면 원인과 예상 비용부터 안내해 드립니다. 통화도 이 번호로 가능해요.</span>
+          </div>
+          <a class="btn btn-navy" href="tel:050406592476">안심번호 전화 · 0504-0659-2476</a>
         </div>
 
         <form id="inquiry-form" class="form-card" novalidate>
@@ -1393,7 +1456,7 @@
 
           <div class="form-actions">
             <button type="submit" class="btn btn-primary">문의서 만들기</button>
-            <a class="btn btn-navy" href="tel:050406592476">바로 전화 상담</a>
+            <a class="btn btn-navy" href="tel:050406592476">안심번호로 전화</a>
           </div>
 
           <div class="form-result" id="form-result" role="status">
@@ -1402,7 +1465,7 @@
             <div style="font-size:12.5px; color:#166534; margin-bottom:8px;">※ 아래 버튼을 누르면 문자 앱이 열리며 위 문구가 자동으로 입력돼요. 열리지 않으면 위 문구를 길게 눌러 복사해 보내주세요.</div>
             <div style="display:flex; flex-wrap:wrap; gap:8px;">
               <a class="btn btn-primary" id="result-sms" href="sms:050406592476">문자 앱으로 전송</a>
-              <a class="btn btn-outline" href="tel:050406592476">전화 상담</a>
+              <a class="btn btn-outline" href="tel:050406592476">안심번호로 전화</a>
             </div>
           </div>
         </form>
@@ -1437,6 +1500,10 @@
             <button type="button" class="faq-q">출장 전에 차단기 상태를 먼저 확인해 볼 수 있나요?<span class="chev">▼</span></button>
             <div class="faq-a">네. 홈페이지의 <a href="/check/" style="color:var(--navy);text-decoration:underline;font-weight:700;">30초 차단기 자가진단</a>에서 증상을 먼저 확인해 보시면, 단순 과부하인지 누전 점검이 필요한지 빠르게 구분하실 수 있습니다.</div>
           </div>
+          <div class="faq-item" data-open="false">
+            <button type="button" class="faq-q">AI 전화 상담은 어떻게 이용하나요?<span class="chev">▼</span></button>
+            <div class="faq-a">24시간 언제든 070-5277-6558로 전화하시면 AI 상담원이 받아 상담해 드립니다. 궁금한 증상만 편하게 물어보셔도 괜찮아요. 사진과 함께 문자로 문의하실 때는 안심번호 0504-0659-2476으로 문자를 보내주세요.</div>
+          </div>
         </div>
       </div>
     </section>
@@ -1451,7 +1518,7 @@
           <div>통신판매신고번호 2024-서울용산-0771</div>
           <div>사업장: 서울특별시 용산구 녹사평대로26길 90-5, 엘148호(이태원동)</div>
           <div>활동 거점: 서울특별시 강남구 삼성동 · 24시간 연중무휴</div>
-          <div>고객 안심번호: 0504-0659-2476</div>
+          <div>고객 안심번호: 0504-0659-2476 · AI 상담 전화: 070-5277-6558</div>
         </div>
       </div>
       <div>
@@ -1468,8 +1535,9 @@
     </div>
   </footer>
 
-  <div class="sticky-cta" aria-label="문자 상담">
-    <a class="btn btn-primary js-sms" href="sms:050406592476?body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EA%B0%95%EB%82%A8%EB%88%84%EC%A0%84%EC%A0%84%EA%B8%B0%20%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%20%EB%B3%B4%EA%B3%A0%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A0%A4%EC%9A%94.%0A%0A%EC%A6%9D%EC%83%81%3A%20%0A%EB%8F%99%EB%84%A4%3A%20%28%EC%98%88%3A%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%82%BC%EC%84%B1%EB%8F%99%29%0A%ED%9D%AC%EB%A7%9D%20%EC%9D%BC%EC%A0%95%3A%20%28%EC%98%88%3A%20%EC%98%A4%EB%8A%98%20%EC%A0%80%EB%85%81%29%0A%0A%E2%80%BB%20%EC%82%AC%EC%A7%84%20%EC%B2%A8%EB%B6%80%ED%95%A9%EB%8B%88%EB%8B%A4.">문자로 사진 보내기</a>
+  <div class="sticky-cta" aria-label="상담 버튼">
+    <a class="btn btn-primary" href="tel:07052776558">AI 상담 전화</a>
+    <a class="btn btn-navy js-sms" href="sms:050406592476?body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EA%B0%95%EB%82%A8%EB%88%84%EC%A0%84%EC%A0%84%EA%B8%B0%20%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%20%EB%B3%B4%EA%B3%A0%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A0%A4%EC%9A%94.%0A%0A%EC%A6%9D%EC%83%81%3A%20%0A%EB%8F%99%EB%84%A4%3A%20%28%EC%98%88%3A%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%82%BC%EC%84%B1%EB%8F%99%29%0A%ED%9D%AC%EB%A7%9D%20%EC%9D%BC%EC%A0%95%3A%20%28%EC%98%88%3A%20%EC%98%A4%EB%8A%98%20%EC%A0%80%EB%85%81%29%0A%0A%E2%80%BB%20%EC%82%AC%EC%A7%84%20%EC%B2%A8%EB%B6%80%ED%95%A9%EB%8B%88%EB%8B%A4.">문자로 사진 보내기</a>
   </div>
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="시공 사진 확대 보기">
