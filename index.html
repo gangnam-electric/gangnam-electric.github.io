@@ -403,45 +403,73 @@
       color: var(--navy);
       border-color: var(--line);
     }
-    .btn-ai {
-      flex-direction: column;
-      gap: 0;
-      line-height: 1.25;
-      padding: 9px 18px;
-      background: #fff;
-      color: var(--navy);
+    /* 클릭하고 싶은 AI기사 전화 버튼 — 선명한 앰버-오렌지 (흰 글씨 대비 AA 4.5:1 이상) */
+    .btn-ai-orange {
+      background: linear-gradient(180deg, #D1440C 0%, #B02E05 100%);
+      color: #fff;
+      border: 1px solid #FBBF24;
+      box-shadow: 0 10px 24px rgba(234, 88, 12, 0.42), 0 0 0 1px rgba(251, 191, 36, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      text-shadow: 0 1px 1px rgba(80, 20, 0, 0.35);
+      transition: transform 0.12s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+    .btn-ai-orange:hover {
+      background: linear-gradient(180deg, #D3460D 0%, #B83607 100%);
       border-color: #FFD08A;
-      box-shadow: 0 0 0 2px rgba(245, 138, 7, 0.35);
-      text-align: center;
+      transform: translateY(-2px);
+      box-shadow: 0 15px 30px rgba(234, 88, 12, 0.58), 0 0 0 2px rgba(251, 191, 36, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+    .btn-ai-orange:active { transform: translateY(0) scale(0.985); }
+    .btn-ai-orange:focus-visible { outline: 3px solid #FFD08A; outline-offset: 3px; }
+    .btn-ai-orange .ai-ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1.5px solid rgba(255, 255, 255, 0.7);
+      color: #fff;
+    }
+    .btn-ai-orange .ai-txt { display: flex; flex-direction: column; line-height: 1.22; }
+    .btn-ai-orange .ai-q { font-size: 15px; font-weight: 800; color: #fff; letter-spacing: -0.01em; }
+    .btn-ai-orange .ai-go { font-size: 15px; font-weight: 700; color: #fff; }
+    .btn-ai-hero {
+      flex: 1 1 100%;
+      max-width: 460px;
+      min-height: 74px;
+      padding: 13px 24px;
+      gap: 14px;
+      border-radius: 16px;
+      justify-content: flex-start;
+      text-align: left;
       word-break: keep-all;
     }
-    .btn-ai:hover { background: #FFF4E3; }
-    .btn-ai .ai-q {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--amber-dark);
-    }
-    .btn-ai .ai-go {
-      font-size: 15px;
-      font-weight: 700;
-    }
+    .hero-actions .btn-ai-hero { min-width: min(100%, 340px); }
+    .btn-ai-hero .ai-q { font-size: 21px; }
+    .btn-ai-hero .ai-go { font-size: 15.5px; margin-top: 2px; }
     .btn-ai-call {
-      flex-direction: column;
-      gap: 0;
-      line-height: 1.3;
-      padding: 9px 18px;
-      text-align: center;
+      min-height: 64px;
+      padding: 11px 16px;
+      gap: 12px;
+      border-radius: 14px;
+      justify-content: flex-start;
+      text-align: left;
       word-break: keep-all;
     }
-    .btn-ai-call .ai-q {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: rgba(22, 22, 22, 0.72);
+    .btn-ai-call .ai-ico { width: 38px; height: 38px; flex-basis: 38px; }
+    .btn-ai-call .ai-q { font-size: 16px; }
+    .btn-ai-call .ai-go { font-size: 14.5px; margin-top: 2px; }
+    .btn-ai-sticky {
+      gap: 6px;
+      min-height: 48px;
+      padding: 0 8px;
+      font-size: 14.5px;
+      border-radius: 12px;
+      white-space: nowrap;
     }
-    .btn-ai-call .ai-go {
-      font-size: 15px;
-      font-weight: 700;
-    }
+    .btn-ai-sticky svg { flex: 0 0 auto; }
     .nowrap { white-space: nowrap; }
 
     .hero-points {
@@ -1125,6 +1153,86 @@
     .form-sent b { display: block; font-size: 18px; margin-bottom: 4px; }
     .form-sent p { margin: 0; font-size: 14px; }
 
+    /* Mid-page photo CTA banner */
+    .mid-cta { padding: 44px 0; }
+    .mid-cta-card {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px 28px;
+      flex-wrap: wrap;
+      padding: 28px 30px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #061F39 0%, #0B3866 100%);
+      border: 1px solid rgba(245, 138, 7, 0.45);
+      box-shadow: 0 14px 34px rgba(8, 42, 78, 0.18);
+    }
+    .mid-cta-card::after {
+      content: "";
+      position: absolute;
+      top: -70px;
+      right: -50px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 138, 7, 0.28) 0%, rgba(245, 138, 7, 0) 70%);
+      pointer-events: none;
+    }
+    .mid-cta-copy { position: relative; z-index: 1; flex: 1 1 320px; min-width: 0; }
+    .mid-cta-kicker {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(245, 138, 7, 0.16);
+      border: 1px solid rgba(245, 138, 7, 0.55);
+      color: #FFD08A;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .mid-cta h2 {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 24px;
+      line-height: 1.3;
+      color: #fff;
+      word-break: keep-all;
+    }
+    .mid-cta p {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: #D3DEEC;
+      word-break: keep-all;
+    }
+    .btn-amber {
+      position: relative;
+      z-index: 1;
+      flex: 0 0 auto;
+      width: 100%;
+      min-height: 56px;
+      padding: 0 26px;
+      border-radius: 14px;
+      font-size: 17px;
+      font-weight: 800;
+      color: #1B1203;
+      background: linear-gradient(180deg, #FFB52E 0%, #F58A07 100%);
+      border: 1px solid #FFD08A;
+      box-shadow: 0 10px 24px rgba(245, 138, 7, 0.42);
+      word-break: keep-all;
+      transition: transform 0.12s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+    .btn-amber:hover {
+      background: linear-gradient(180deg, #FFC24A 0%, #FF9A1F 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(245, 138, 7, 0.55);
+    }
+    .btn-amber:active { transform: translateY(0) scale(0.985); }
+    .btn-amber:focus-visible { outline: 3px solid #FFD08A; outline-offset: 3px; }
+
     /* Sticky bottom action bar */
     .sticky-cta {
       position: fixed;
@@ -1196,6 +1304,9 @@
       .hero h1 { font-size: 44px; }
       .hero-actions .btn { flex: 0 1 auto; }
       .urgent-call .btn { width: auto; }
+      .btn-amber { width: auto; }
+      .mid-cta h2 { font-size: 28px; }
+      .btn-ai-hero .ai-go { font-size: 16px; }
       .service-grid { grid-template-columns: repeat(3, 1fr); }
       .spec-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .steps { grid-template-columns: repeat(4, 1fr); }
@@ -1250,10 +1361,12 @@
             방문 안 하셔도 괜찮아요. 고장 난 차단기나 콘센트 사진 한 장만 보내주시면 원인과 예상 비용부터 안내해 드립니다. 출장 전에 비용 안내 후 진행하며, 불필요한 교체는 권하지 않아요.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary js-photo-cta" href="#photo-form">사진 한 장 툭, 초간편 폼상담</a>
-            <a class="btn btn-ai" href="tel:07052776558">
-              <span class="ai-q">"이거 고쳐야 하나?"</span>
-              <span class="ai-go">똑똑한 AI기사에게 물어보기</span>
+            <a class="btn btn-ai-orange btn-ai-hero" href="tel:07052776558">
+              <span class="ai-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.71 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.35 1.85.59 2.81.71A2 2 0 0 1 22 16.92z"/></svg></span>
+              <span class="ai-txt">
+                <span class="ai-q">"이거 고쳐야 하나?"</span>
+                <span class="ai-go">똑똑한 AI기사에게 물어보기</span>
+              </span>
             </a>
           </div>
           <p class="hero-ai-note">24시간 언제든 · <b>070-5277-6558</b> — 궁금한 것만 물어보셔도 괜찮아요.</p>
@@ -1473,6 +1586,19 @@
     <section class="ge-latest" aria-labelledby="ge-latest-h"><div class="ge-wrap"><h2 id="ge-latest-h">최근 시공 일지</h2><p class="ge-sub">직접 작업한 현장을 사진과 함께 기록해요.</p><div class="ge-grid"><a class="ge-card" href="/log/bathroom-waterproof-outlet/"><img src="/img/01-bathroom-waterproof-outlet-before-after.jpg" alt="욕실 방우형 콘센트 교체 시공 사진" loading="lazy" decoding="async"><div><time datetime="2026-12-22">2026.12.22 · 콘센트·스위치</time><h3>욕실 방우형 콘센트 교체</h3><p>욕실 벽의 노후 콘센트를 떼어 내고 덮개가 있는 방우형(방수 커버) 콘센트로 새로 달았어요.</p></div></a><a class="ge-card" href="/log/ceiling-wiring-lighting/"><img src="/img/06-ceiling-exposed-wiring-before.jpg" alt="천장 노출 배선 정리와 조명 마감 시공 사진" loading="lazy" decoding="async"><div><time datetime="2026-12-22">2026.12.22 · 배선·조명</time><h3>천장 노출 배선 정리와 조명 마감</h3><p>천장에 노출돼 있던 배선을 정리하고, 천장 마감 후 조명 자리를 타공해 배선을 빼냈어요.</p></div></a><a class="ge-card" href="/log/scorched-outlet-switch/"><img src="/img/09-old-outlet-box-replacement.jpg" alt="그을린 콘센트 박스와 벽 스위치 점검 시공 사진" loading="lazy" decoding="async"><div><time datetime="2026-12-22">2026.12.22 · 콘센트·스위치</time><h3>그을린 콘센트 박스와 벽 스위치 점검</h3><p>콘센트·스위치를 떼어 박스 안쪽 배선 상태를 확인하는 작업이에요. 콘센트 박스 주변에는 그을음 흔적이 남아 있었어요.</p></div></a></div><a class="ge-more" href="/log/">시공 일지 전체 보기 →</a></div></section>
     <!-- latest:end -->
 
+    <section class="mid-cta" aria-labelledby="mid-cta-title">
+      <div class="wrap">
+        <div class="mid-cta-card">
+          <div class="mid-cta-copy">
+            <span class="mid-cta-kicker">사진 한 장이면 충분해요</span>
+            <h2 id="mid-cta-title">어디가 고장 났는지, 사진으로 먼저 봐드려요</h2>
+            <p>고장 난 부분 사진 한 장과 계신 동네만 남겨주시면 방문 전에 원인과 예상 비용부터 안내해 드립니다.</p>
+          </div>
+          <a class="btn btn-amber js-photo-cta" href="#photo-form">사진 한 장 툭, 초간편 상담</a>
+        </div>
+      </div>
+    </section>
+
     <section id="tips" aria-labelledby="tips-title">
       <div class="wrap">
         <div class="sec-head">
@@ -1540,7 +1666,7 @@
     <section id="contact" class="contact-band" aria-labelledby="contact-title">
       <div class="wrap">
         <div class="sec-head">
-          <h2 id="contact-title">사진 한 장 툭, 초간편 폼상담</h2>
+          <h2 id="contact-title">사진 한 장 툭, 초간편 상담</h2>
           <p>고장 난 차단기·콘센트·탄 자국 사진 한 장과 증상 한 줄, 연락처, 계신 동네만 남겨주시면 확인 후 원인과 예상 비용부터 안내해 드립니다. "이거 고쳐야 하나?" 싶을 때는 아래 <strong>AI기사 상담 전화 070-5277-6558</strong>로 편하게 물어보셔도 좋아요.</p>
         </div>
 
@@ -1549,9 +1675,12 @@
             <b><span class="nowrap">"이거 고쳐야 하나?"</span> <span class="nowrap">똑똑한 AI기사에게 물어보기</span></b>
             <span>24시간 언제든 AI기사가 받아요. 궁금한 증상부터 물어보셔도 괜찮아요. · 070-5277-6558</span>
           </div>
-          <a class="btn btn-primary btn-ai-call" href="tel:07052776558">
-            <span class="ai-q">"이거 고쳐야 하나?" · 070-5277-6558</span>
-            <span class="ai-go">똑똑한 AI기사에게 물어보기</span>
+          <a class="btn btn-ai-orange btn-ai-call" href="tel:07052776558">
+            <span class="ai-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.71 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.35 1.85.59 2.81.71A2 2 0 0 1 22 16.92z"/></svg></span>
+            <span class="ai-txt">
+              <span class="ai-q">"이거 고쳐야 하나?" · 070-5277-6558</span>
+              <span class="ai-go">똑똑한 AI기사에게 물어보기</span>
+            </span>
           </a>
         </div>
 
@@ -1724,8 +1853,8 @@
   </footer>
 
   <div class="sticky-cta" aria-label="상담 버튼">
-    <a class="btn btn-primary" href="tel:07052776558">AI기사 전화</a>
-    <a class="btn btn-navy js-photo-cta" href="#photo-form">초간편 폼상담</a>
+    <a class="btn btn-ai-orange btn-ai-sticky" href="tel:07052776558"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.71 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.35 1.85.59 2.81.71A2 2 0 0 1 22 16.92z"/></svg>AI기사 전화</a>
+    <a class="btn btn-navy js-photo-cta" href="#photo-form">초간편 상담</a>
   </div>
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="시공 사진 확대 보기">
