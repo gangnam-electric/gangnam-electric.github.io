@@ -1909,7 +1909,7 @@
         if (!phone) missing.push('연락처');
         if (missing.length) {
           e.preventDefault();
-          showErr(missing.join(', ') + '을(를) 넣어주세요.');
+          showErr('빠진 칸을 채워주세요: ' + missing.join(', '));
           return;
         }
         if (phone.replace(/[^0-9]/g, '').length < 8) {
