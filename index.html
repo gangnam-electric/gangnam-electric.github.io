@@ -453,16 +453,28 @@
     .hero-ai-note { margin: 0; font-size: 15px; font-weight: 600; color: #DCE6F1; }
     .hero-ai-note b { color: #A7F3E7; font-weight: 800; }
 
-    /* 전시 작품(그림) 프레임 — 흰 매트 + 얇은 헤어라인 */
-    .hero-art { margin: 0; max-width: 420px; width: 100%; justify-self: center; }
-    .art-mat {
-      background: #F0F5FA;
-      padding: 14px;
-      border-radius: 6px;
-      border: 1.5px solid rgba(255, 255, 255, 0.7);
-      box-shadow: 0 26px 60px rgba(4, 22, 40, 0.34);
+    /* 전시 작품(그림) 프레임 — 사각 매트 없이 히어로 공간에 직접 떠 있는 오픈 아트 */
+    .hero-art { position: relative; margin: 0; max-width: 440px; width: 100%; justify-self: center; }
+    .hero-art::before {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      inset: -6% -8% 14%;
+      background: radial-gradient(closest-side, rgba(125, 224, 208, 0.26) 0%, rgba(125, 224, 208, 0.08) 48%, rgba(125, 224, 208, 0) 76%);
+      border-radius: 54% 46% 58% 42% / 46% 56% 44% 54%;
+      transform: rotate(-6deg);
+      pointer-events: none;
     }
-    .art-mat svg { display: block; width: 100%; height: auto; }
+    .art-open {
+      position: relative;
+      z-index: 1;
+      background: transparent;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .art-open svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 22px 34px rgba(4, 22, 40, 0.32)); }
     .art-plate { margin-top: 14px; text-align: center; }
     .art-plate .plate-no { color: #A7F3E7; font-size: 12.5px; }
     .art-plate b {
@@ -485,9 +497,17 @@
 
     /* Sections — 넉넉한 미술관 여백 + 바탕/교차 섹션 층위 */
     section { padding: 60px 0; }
-    #symptoms { background: var(--bg); }
+    #symptoms {
+      background:
+        radial-gradient(620px 360px at 88% 4%, rgba(191, 229, 223, 0.34) 0%, rgba(191, 229, 223, 0) 68%),
+        var(--bg);
+    }
     #services { background: var(--bg-alt); }
-    #process.process-band { background: var(--bg-alt); }
+    #process.process-band {
+      background:
+        radial-gradient(560px 320px at 8% 100%, rgba(196, 220, 240, 0.32) 0%, rgba(196, 220, 240, 0) 70%),
+        var(--bg-alt);
+    }
     #gallery { background: var(--bg); }
     #tips { background: var(--bg-alt); border-top: 1.5px solid var(--line); border-bottom: 1.5px solid var(--line); }
     #area { background: var(--bg); }
@@ -519,52 +539,90 @@
     .sec-head-sm { margin-bottom: 20px; }
     .sec-head-sm h2 { font-size: 24px; }
 
-    /* 01 증상 — 그림 카드 갤러리 */
+    /* 01 증상 — 오픈 갤러리(네모 카드·매트 없이 유기적 색 번짐 위에 그림이 떠 있음) */
     .sx-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      gap: 22px 8px;
     }
     .sx-card {
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
       text-decoration: none;
-      background: var(--surface);
-      border: 1.5px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: 0 2px 10px rgba(15, 43, 70, 0.07), 0 1px 2px rgba(15, 43, 70, 0.05);
-      padding: 18px 12px 18px;
-      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      padding: 12px 4px 14px;
+      transition: transform 0.22s cubic-bezier(0.2, 0.7, 0.2, 1);
     }
-    .sx-card:hover {
-      border-color: #0B5E58;
-      box-shadow: 0 12px 26px rgba(15, 43, 70, 0.15);
-      transform: translateY(-2px);
-    }
+    .sx-card:hover { transform: translateY(-4px); }
     .sx-art {
+      position: relative;
       display: grid;
       place-items: center;
       width: 108px;
       height: 108px;
       margin-bottom: 14px;
-      padding: 7px;
-      background: #EFF6F5;
-      border: 1.5px solid var(--line);
-      border-radius: 6px;
+      padding: 0;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      isolation: isolate;
     }
-    .sx-art svg { display: block; width: 100%; height: 100%; }
+    .sx-art::before {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      z-index: -1;
+      background: radial-gradient(circle at 42% 38%, #D2EFE9 0%, #BFE5DF 50%, rgba(191, 229, 223, 0) 76%);
+      border-radius: 58% 42% 55% 45% / 47% 56% 44% 53%;
+      transform: rotate(-8deg);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      opacity: 0.9;
+    }
+    .sx-card:nth-child(2n) .sx-art::before {
+      background: radial-gradient(circle at 58% 40%, #D8EAF8 0%, #C4DCF0 52%, rgba(196, 220, 240, 0) 77%);
+      border-radius: 44% 56% 48% 52% / 58% 42% 56% 44%;
+      transform: rotate(8deg);
+    }
+    .sx-card:nth-child(3n) .sx-art::before {
+      border-radius: 52% 48% 60% 40% / 42% 55% 45% 58%;
+      transform: rotate(-3deg);
+    }
+    .sx-card:hover .sx-art::before { transform: rotate(0deg) scale(1.07); opacity: 1; }
+    .sx-art svg { display: block; width: 100%; height: 100%; overflow: visible; }
     .sx-title {
+      position: relative;
+      display: inline-block;
       font-family: var(--font-display);
       font-weight: 700;
       font-size: 20px;
       line-height: 1.3;
       color: var(--navy);
       word-break: keep-all;
+      padding-bottom: 5px;
     }
+    .sx-title::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--teal);
+      border-radius: 2px;
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.24s ease;
+    }
+    .sx-card:hover .sx-title::after,
+    .sx-card:focus-visible .sx-title::after { transform: scaleX(1); }
     .sx-line {
-      margin-top: 6px;
+      margin-top: 4px;
       font-size: 15.5px;
       font-weight: 500;
       line-height: 1.55;
@@ -572,25 +630,27 @@
       word-break: keep-all;
     }
     .check-link {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 14px;
-      margin-top: 16px;
-      padding: 14px 18px;
-      background: var(--surface);
-      border: 1.5px solid #8EC2BC;
-      border-radius: var(--radius);
-      box-shadow: 0 2px 10px rgba(15, 43, 70, 0.07);
+      gap: 8px;
+      margin-top: 26px;
+      padding: 8px 0;
+      min-height: 44px;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
       text-decoration: none;
-      color: var(--navy);
-      transition: border-color 0.14s ease, background 0.14s ease;
+      color: var(--muted);
+      transition: color 0.14s ease;
     }
-    .check-link:hover { border-color: #0B5E58; background: var(--mint-mist); }
-    .check-ico { width: 40px; height: 40px; flex: 0 0 40px; }
+    .check-link:hover .check-txt,
+    .check-link:hover .check-go { color: var(--teal-ink); text-decoration: underline; text-underline-offset: 4px; }
+    .check-ico { width: 26px; height: 26px; flex: 0 0 26px; opacity: 0.9; }
     .check-ico svg { width: 100%; height: 100%; display: block; }
-    .check-txt { flex: 1; font-size: 15.5px; font-weight: 500; color: var(--muted); line-height: 1.55; word-break: keep-all; }
-    .check-txt b { color: var(--navy); }
-    .check-go { font-weight: 800; color: var(--teal-ink); font-size: 15px; white-space: nowrap; }
+    .check-txt { flex: 1; font-size: 15px; font-weight: 500; color: var(--muted); line-height: 1.55; word-break: keep-all; }
+    .check-txt b { color: var(--navy); font-weight: 700; }
+    .check-go { font-weight: 700; color: var(--teal-ink); font-size: 15px; white-space: nowrap; }
 
     /* 취급 분야 */
     .services { padding: 44px 0; border-top: 1.5px solid var(--line); }
@@ -615,11 +675,11 @@
       word-break: keep-all;
     }
 
-    /* 02 이용 순서 — 4컷 그림 + 방문·비용 기준 3칸 */
+    /* 02 이용 순서 — 오픈 갤러리 4컷 + 방문·비용 기준 3칸(카드·프레임 없이 여백과 헤어라인만) */
     .process-band {
       background: var(--bg-alt);
-      border-top: 1.5px solid var(--line);
-      border-bottom: 1.5px solid var(--line);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
     }
     .steps {
       list-style: none;
@@ -627,34 +687,55 @@
       padding: 0;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px 10px;
+      gap: 30px 10px;
     }
     .step {
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: 4px 2px;
+      padding: 6px 4px 8px;
     }
     .step-no {
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.2em;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 38px;
+      line-height: 1;
+      letter-spacing: 0.02em;
       color: var(--teal-ink);
-      margin-bottom: 10px;
+      opacity: 0.92;
+      margin-bottom: 12px;
     }
     .step-art {
-      width: 112px;
-      height: 112px;
+      position: relative;
+      width: 108px;
+      height: 108px;
       display: grid;
       place-items: center;
-      padding: 6px;
-      background: #EFF6F5;
-      border: 1.5px solid var(--line);
-      border-radius: 6px;
+      padding: 0;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
       margin-bottom: 14px;
+      isolation: isolate;
     }
-    .step-art svg { display: block; width: 100%; height: 100%; }
+    .step-art::before {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      z-index: -1;
+      background: radial-gradient(circle at 44% 38%, #D2EFE9 0%, #BFE5DF 50%, rgba(191, 229, 223, 0) 76%);
+      border-radius: 55% 45% 52% 48% / 45% 56% 44% 55%;
+      transform: rotate(6deg);
+      opacity: 0.88;
+    }
+    .step:nth-child(2n) .step-art::before {
+      background: radial-gradient(circle at 56% 40%, #D8EAF8 0%, #C4DCF0 52%, rgba(196, 220, 240, 0) 77%);
+      border-radius: 46% 54% 50% 50% / 57% 43% 55% 45%;
+      transform: rotate(-7deg);
+    }
+    .step-art svg { display: block; width: 100%; height: 100%; overflow: visible; }
     .step-title {
       font-family: var(--font-display);
       font-weight: 700;
@@ -666,36 +747,65 @@
     .step-line { margin-top: 5px; font-size: 15.5px; font-weight: 500; line-height: 1.55; color: var(--muted); word-break: keep-all; }
 
     .standards {
-      margin-top: 40px;
-      padding: 26px 18px 22px;
-      background: #EFF6F5;
-      border: 1.5px solid #8EC2BC;
-      border-radius: 10px;
-      box-shadow: 0 4px 16px rgba(15, 43, 70, 0.07);
+      margin-top: 44px;
+      padding: 34px 0 0;
+      background: transparent;
+      border: 0;
+      border-top: 1px solid var(--line);
+      border-radius: 0;
+      box-shadow: none;
     }
     .standards-title {
-      margin: 0 0 20px;
+      margin: 0 0 22px;
       font-family: var(--font-display);
       font-weight: 400;
-      font-size: 22px;
+      font-size: 23px;
       color: var(--teal-ink);
       text-align: center;
       letter-spacing: 0.01em;
     }
-    .std-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .std-grid { display: grid; grid-template-columns: 1fr; gap: 26px; }
     .std-card {
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      background: var(--surface);
-      border: 1.5px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: 0 2px 8px rgba(15, 43, 70, 0.06);
-      padding: 18px 14px;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      padding: 4px 10px;
     }
-    .std-art { width: 78px; height: 78px; margin-bottom: 10px; }
-    .std-art svg { width: 100%; height: 100%; display: block; }
+    .std-art {
+      position: relative;
+      width: 86px;
+      height: 86px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+      isolation: isolate;
+    }
+    .std-art::before {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      z-index: -1;
+      background: radial-gradient(circle at 42% 40%, #D2EFE9 0%, #BFE5DF 50%, rgba(191, 229, 223, 0) 76%);
+      border-radius: 56% 44% 52% 48% / 46% 56% 44% 54%;
+      transform: rotate(-6deg);
+      opacity: 0.88;
+    }
+    .std-card:nth-child(2) .std-art::before {
+      background: radial-gradient(circle at 58% 40%, #D8EAF8 0%, #C4DCF0 52%, rgba(196, 220, 240, 0) 77%);
+      border-radius: 44% 56% 48% 52% / 56% 44% 56% 44%;
+      transform: rotate(8deg);
+    }
+    .std-card:nth-child(3) .std-art::before {
+      border-radius: 50% 50% 58% 42% / 42% 54% 46% 58%;
+      transform: rotate(-2deg);
+    }
+    .std-art svg { width: 100%; height: 100%; display: block; overflow: visible; }
     .std-card b {
       font-family: var(--font-display);
       font-weight: 700;
@@ -984,6 +1094,11 @@
 
     /* 초간편 사진 접수 폼 (v4 구조 유지 + 미니 아이콘) */
     #photo-form { scroll-margin-top: 72px; }
+    @keyframes mintLinkGlow {
+      0% { background-color: #D4F0EA; box-shadow: 0 0 0 3px rgba(11, 94, 88, 0.28); }
+      100% { background-color: #FFFFFF; box-shadow: 0 0 0 0 rgba(11, 94, 88, 0); }
+    }
+    #f-symptom.is-prefilled { animation: mintLinkGlow 1.05s ease-out; }
     .photo-form { margin-bottom: 14px; }
     .pf-head { margin-bottom: 14px; }
     .pf-head h3 {
@@ -1244,30 +1359,41 @@
       .hero { padding: 82px 0 92px; }
       .hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 56px; }
       .hero h1 { font-size: 50px; }
-      .hero-art { max-width: 460px; }
-      .art-mat { padding: 18px; }
+      .hero-art { max-width: 480px; }
       section { padding: 96px 0; }
       .sec-head { margin-bottom: 44px; }
       .sec-head h2 { font-size: 38px; }
       .sec-head-sm { margin-bottom: 24px; }
       .sec-head-sm h2 { font-size: 26px; }
-      .sx-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-      .sx-card { padding: 28px 20px 24px; }
-      .sx-art { width: 124px; height: 124px; margin-bottom: 18px; padding: 8px; }
+      .sx-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 20px; }
+      .sx-card { padding: 16px 16px 20px; }
+      .sx-art { width: 120px; height: 120px; margin-bottom: 16px; padding: 0; }
       .sx-title { font-size: 21px; }
       .sx-line { font-size: 15.5px; }
       .services { padding: 64px 0; }
       .spec-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
       .spec-list li { font-size: 14.5px; padding: 12px 10px; }
-      .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
-      .step-art { width: 132px; height: 132px; }
+      .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+      .step { padding: 18px 24px 10px; }
+      .step + .step::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 16%;
+        bottom: 12%;
+        width: 1px;
+        background: var(--line);
+      }
+      .step-no { font-size: 50px; margin-bottom: 14px; }
+      .step-art { width: 120px; height: 120px; margin-bottom: 16px; }
       .step-title { font-size: 21px; }
       .step-line { font-size: 15.5px; }
-      .standards { margin-top: 56px; padding: 36px 32px 30px; }
-      .standards-title { font-size: 26px; margin-bottom: 26px; }
-      .std-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-      .std-card { padding: 24px 20px; }
-      .std-art { width: 88px; height: 88px; }
+      .standards { margin-top: 54px; padding: 40px 0 0; }
+      .standards-title { font-size: 26px; margin-bottom: 28px; }
+      .std-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+      .std-card { padding: 6px 28px; }
+      .std-card + .std-card { border-left: 1px solid var(--line); }
+      .std-art { width: 92px; height: 92px; }
       .gallery { padding-bottom: 44px; }
       .ba-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
       .ba-mat { padding: 16px; }
@@ -1343,7 +1469,7 @@
         </div>
 
         <figure class="hero-art" aria-label="폰으로 고장 난 콘센트를 찍어 보내면 원인부터 봐드린다는 뜻을 담은 선 그림">
-          <div class="art-mat">
+          <div class="art-open">
             <svg viewBox="0 0 360 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
               <path d="M60 284 V150 A120 120 0 0 1 300 150 V284 Z" fill="#BFE5DF"/>
               <path d="M40 284 H320" stroke="#0F2B46" stroke-width="2.7" stroke-linecap="round" opacity="0.55"/>
@@ -1402,14 +1528,13 @@
         <div class="sec-head">
           <span class="eyebrow">01 — 증상 한눈에</span>
           <h2 id="symptoms-title">어느 증상인가요?</h2>
-          <p>그림을 누르면 원인과 대처 방법을 바로 볼 수 있어요.</p>
+          <p>그림을 누르면 바로 상담으로 이어져요.</p>
         </div>
 
         <div class="sx-grid">
-          <a class="sx-card" href="/chadangi/">
+          <a class="sx-card" href="#photo-form" data-symptom="차단기가 계속 내려가요">
             <span class="sx-art" aria-hidden="true">
               <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
-                <circle cx="60" cy="60" r="46" fill="#BFE5DF"/>
                 <g stroke="#0F2B46" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="42" y="26" width="40" height="68" rx="9" fill="#FFFFFF"/>
                   <rect x="50" y="34" width="24" height="12" rx="3" fill="#C4DCF0"/>
@@ -1425,10 +1550,9 @@
             <span class="sx-line">전열기구 켰다가 뚝</span>
           </a>
 
-          <a class="sx-card" href="/consent/">
+          <a class="sx-card" href="#photo-form" data-symptom="콘센트에서 탄 냄새나 이상이 있어요">
             <span class="sx-art" aria-hidden="true">
               <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
-                <circle cx="60" cy="60" r="46" fill="#BFE5DF"/>
                 <g stroke="#0F2B46" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="36" y="40" width="46" height="44" rx="9" fill="#FFFFFF"/>
                   <rect x="48" y="52" width="6" height="13" rx="3" fill="#0F2B46"/>
@@ -1445,10 +1569,9 @@
             <span class="sx-line">탄 냄새, 그을음, 헐거움</span>
           </a>
 
-          <a class="sx-card" href="/jomyung/">
+          <a class="sx-card" href="#photo-form" data-symptom="조명이 깜빡이거나 안 켜져요">
             <span class="sx-art" aria-hidden="true">
               <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
-                <circle cx="60" cy="60" r="46" fill="#BFE5DF"/>
                 <g stroke="#0F2B46" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M60 20 V40"/>
                   <path d="M42 64 L52 40 H68 L78 64 Z" fill="#FFFFFF"/>
@@ -1467,10 +1590,9 @@
             <span class="sx-line">깜빡이거나 안 켜지는 전등</span>
           </a>
 
-          <a class="sx-card" href="/jeongjeon/">
+          <a class="sx-card" href="#photo-form" data-symptom="집 일부만 정전이 됐어요">
             <span class="sx-art" aria-hidden="true">
               <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
-                <circle cx="60" cy="60" r="46" fill="#BFE5DF"/>
                 <g stroke="#0F2B46" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M28 60 L60 32 L92 60"/>
                   <path d="M36 58 V92 H84 V58" fill="#FFFFFF"/>
@@ -1484,10 +1606,9 @@
             <span class="sx-line">한쪽 방만 불이 꺼졌어요</span>
           </a>
 
-          <a class="sx-card" href="/nujeon/">
+          <a class="sx-card" href="#photo-form" data-symptom="누전이 의심돼요">
             <span class="sx-art" aria-hidden="true">
               <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
-                <circle cx="60" cy="60" r="46" fill="#BFE5DF"/>
                 <g stroke="#0F2B46" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M22 78 C40 78 42 56 60 56 C78 56 80 72 96 72"/>
                 </g>
@@ -1501,10 +1622,9 @@
             <span class="sx-line">계측기로 새는 선로 찾기</span>
           </a>
 
-          <a class="sx-card" href="/consent/">
+          <a class="sx-card" href="#photo-form" data-symptom="스위치가 안 눌리거나 헐거워요">
             <span class="sx-art" aria-hidden="true">
               <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
-                <circle cx="60" cy="60" r="46" fill="#BFE5DF"/>
                 <g stroke="#0F2B46" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="42" y="26" width="36" height="68" rx="8" fill="#FFFFFF"/>
                   <circle cx="60" cy="34" r="2.2" fill="#0F2B46" stroke="none"/>
@@ -1581,7 +1701,6 @@
             <span class="step-no">01</span>
             <span class="step-art" aria-hidden="true">
               <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
-                <circle cx="60" cy="60" r="46" fill="#BFE5DF"/>
                 <g stroke="#0F2B46" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="40" y="22" width="40" height="76" rx="9" fill="#FFFFFF"/>
                   <rect x="47" y="32" width="26" height="46" rx="4" fill="#C4DCF0"/>
@@ -1608,7 +1727,6 @@
             <span class="step-no">02</span>
             <span class="step-art" aria-hidden="true">
               <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
-                <circle cx="60" cy="60" r="46" fill="#BFE5DF"/>
                 <g stroke="#0F2B46" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="24" y="26" width="66" height="46" rx="12" fill="#FFFFFF"/>
                   <path d="M36 72 L30 88 L50 74 Z" fill="#FFFFFF"/>
@@ -1633,7 +1751,6 @@
             <span class="step-no">03</span>
             <span class="step-art" aria-hidden="true">
               <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
-                <circle cx="60" cy="60" r="46" fill="#BFE5DF"/>
                 <g stroke="#0F2B46" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="34" y="20" width="46" height="76" rx="7" fill="#FFFFFF"/>
                   <circle cx="57" cy="40" r="10" fill="#BFE5DF" stroke="#0B5E58"/>
@@ -1656,7 +1773,6 @@
             <span class="step-no">04</span>
             <span class="step-art" aria-hidden="true">
               <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
-                <circle cx="60" cy="60" r="46" fill="#BFE5DF"/>
                 <g stroke="#0F2B46" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M26 62 L60 32 L94 62"/>
                   <path d="M36 58 V94 H84 V58" fill="#FFFFFF"/>
@@ -1685,7 +1801,6 @@
             <div class="std-card">
               <span class="std-art" aria-hidden="true">
                 <svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
-                  <circle cx="48" cy="48" r="40" fill="#BFE5DF"/>
                   <path d="M30 62 L24 78 L42 66 Z" fill="#FFFFFF" stroke="#0F2B46" stroke-width="2.7" stroke-linejoin="round"/>
                   <rect x="18" y="22" width="60" height="44" rx="12" fill="#FFFFFF" stroke="#0F2B46" stroke-width="2.7"/>
                   <circle cx="48" cy="44" r="12" fill="#EFF6F5" stroke="#0B5E58" stroke-width="2.7"/>
@@ -1700,7 +1815,6 @@
             <div class="std-card">
               <span class="std-art" aria-hidden="true">
                 <svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
-                  <circle cx="48" cy="48" r="40" fill="#BFE5DF"/>
                   <rect x="28" y="20" width="40" height="60" rx="6" fill="#FFFFFF" stroke="#0F2B46" stroke-width="2.7"/>
                   <rect x="38" y="14" width="20" height="12" rx="3" fill="#C4DCF0" stroke="#0F2B46" stroke-width="2.7"/>
                   <circle cx="48" cy="50" r="12" fill="#EFF6F5" stroke="#0B5E58" stroke-width="2.7"/>
@@ -1715,7 +1829,6 @@
             <div class="std-card">
               <span class="std-art" aria-hidden="true">
                 <svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
-                  <circle cx="48" cy="48" r="40" fill="#BFE5DF"/>
                   <circle cx="42" cy="42" r="20" fill="#FFFFFF" stroke="#0F2B46" stroke-width="2.7"/>
                   <path d="M56 56 L72 72" stroke="#0F2B46" stroke-width="2.8" stroke-linecap="round"/>
                   <path d="M43 31 L37 42 H43 L39 52" fill="none" stroke="#0B5E58" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
@@ -2144,6 +2257,34 @@
           if (!fi) return;
           try { fi.focus({ preventScroll: true }); } catch (_) { fi.focus(); }
         }, 500);
+      });
+    });
+
+    // '어느 증상인가요?' 그림 클릭 → #photo-form으로 부드럽게 스크롤, 증상 자동 입력(1초 민트 하이라이트), 사진 칸으로 포커스
+    document.querySelectorAll('.sx-card[data-symptom]').forEach((card) => {
+      card.addEventListener('click', (e) => {
+        e.preventDefault();
+        const symptom = card.getAttribute('data-symptom') || '';
+        const symptomInput = document.getElementById('f-symptom');
+        const photoInput = document.getElementById('f-photo');
+        const form = document.getElementById('photo-form');
+        if (symptomInput && symptom) {
+          symptomInput.value = symptom;
+          symptomInput.classList.remove('is-prefilled');
+          void symptomInput.offsetWidth;
+          symptomInput.classList.add('is-prefilled');
+          window.setTimeout(() => symptomInput.classList.remove('is-prefilled'), 1100);
+        }
+        if (form) {
+          form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          try { history.replaceState(null, '', '#photo-form'); } catch (_) {}
+        } else {
+          location.hash = '#photo-form';
+        }
+        window.setTimeout(() => {
+          if (!photoInput) return;
+          try { photoInput.focus({ preventScroll: true }); } catch (_) { photoInput.focus(); }
+        }, 520);
       });
     });
 
