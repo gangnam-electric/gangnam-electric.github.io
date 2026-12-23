@@ -712,6 +712,26 @@
       font-size: 14px;
       color: var(--muted);
     }
+    /* 본문 핵심 요약(1곳) — 얇은 왼쪽 딥 틸 라인만, 배지 없이 */
+    .key-note {
+      margin-top: 18px;
+      padding: 6px 0 6px 18px;
+      border-left: 3px solid var(--teal-deep);
+    }
+    .key-note h3 {
+      margin: 0 0 4px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--teal-deep);
+      letter-spacing: 0.01em;
+    }
+    .key-note p {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: var(--navy);
+      word-break: keep-all;
+    }
 
     /* Gallery */
     .gallery-grid {
@@ -1064,6 +1084,85 @@
       color: var(--navy);
     }
     .pf-head p { margin: 0; font-size: 14.5px; color: var(--muted); word-break: keep-all; }
+    /* 필수 입력 — 얇은 틸 테두리 네모 박스 + 작은 원형 번호 + 작은 빨간 별 */
+    .pf-required {
+      margin-top: 14px;
+      padding: 14px 16px 18px;
+      background: #F8FCFB;
+      border: 1.5px solid var(--teal);
+      border-radius: 16px;
+    }
+    .pf-req-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--ok-line);
+    }
+    .pf-req-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--teal-ink);
+      letter-spacing: 0.01em;
+    }
+    .pf-req-legend {
+      font-size: 12.5px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .pf-required .field label:not(.photo-drop),
+    .pf-required .field .field-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14.5px;
+      margin-bottom: 6px;
+    }
+    .field-num {
+      display: inline-grid;
+      place-items: center;
+      width: 20px;
+      height: 20px;
+      flex: 0 0 20px;
+      border-radius: 50%;
+      background: var(--teal);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .req-star {
+      color: #DC2626;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .pf-required .photo-drop { border-color: #8CC5BE; }
+    /* 선택 입력 — 필수 박스 아래 바깥, 연한 점선 톤 */
+    .pf-optional {
+      margin-top: 12px;
+      padding: 12px 14px 14px;
+      background: #F8FAFC;
+      border: 1px dashed #C9D2DD;
+      border-radius: 12px;
+    }
+    .field .pf-opt-label { color: var(--muted); font-size: 14px; font-weight: 700; }
+    .opt-tag {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: #E8EDF2;
+      color: #64748B;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.5;
+      vertical-align: middle;
+    }
+    .pf-optional select { border-color: #D5DCE5; color: var(--muted); }
     .field .field-label {
       display: block;
       font-size: 13.5px;
@@ -1543,6 +1642,10 @@
             </div>
           </div>
         </div>
+        <div class="key-note">
+          <h3>방문·비용 기준</h3>
+          <p>방문 전에 사진으로 원인과 예상 비용을 먼저 안내드리고, 괜찮으실 때만 진행합니다. 불필요한 교체 없이 꼭 필요한 부분만 수리해요.</p>
+        </div>
       </div>
     </section>
 
@@ -1724,49 +1827,56 @@
           <div class="pf-body" id="pf-body">
             <div class="pf-head">
               <h3>초간편 접수</h3>
-              <p>사진 1장, 증상 한 줄, 연락처, 대략 동네 — 네 가지만 적으면 접수 끝이에요.</p>
+              <p>사진 1장, 증상 한 줄, 대략 동네, 연락처만 남겨주시면 접수돼요.</p>
             </div>
 
-            <div class="pf-grid">
-              <div class="field field-full">
-                <span class="field-label">고장 난 부분 사진 1장 *</span>
-                <label class="photo-drop" for="f-photo" id="photo-drop">
-                  <input id="f-photo" name="photo" type="file" accept="image/*" required />
-                  <span class="pd-icon" aria-hidden="true">📷</span>
-                  <b id="pd-title">사진 한 장 툭, 여기를 눌러 올려주세요</b>
-                  <span class="pd-sub">차단기·콘센트·탄 자국이 보이게 찍어주세요. 사진첩에서 고르셔도 돼요.</span>
-                </label>
-                <div class="photo-preview" id="photo-preview" aria-live="polite">
-                  <img id="photo-thumb" alt="선택한 사진 미리보기" />
-                  <div class="photo-meta">
-                    <b id="photo-name"></b>
-                    <span id="photo-size"></span>
+            <div class="pf-required">
+              <div class="pf-req-head">
+                <h4 class="pf-req-title">필수 입력</h4>
+                <span class="pf-req-legend"><span class="req-star" aria-hidden="true">*</span> 필수 항목</span>
+              </div>
+              <div class="pf-grid">
+                <div class="field field-full">
+                  <span class="field-label"><span class="field-num" aria-hidden="true">1</span>고장 난 부분 사진 1장 <span class="req-star" aria-hidden="true">*</span></span>
+                  <label class="photo-drop" for="f-photo" id="photo-drop">
+                    <input id="f-photo" name="photo" type="file" accept="image/*" required />
+                    <span class="pd-icon" aria-hidden="true">📷</span>
+                    <b id="pd-title">사진 한 장 툭, 여기를 눌러 올려주세요</b>
+                    <span class="pd-sub">차단기·콘센트·탄 자국이 보이게 찍어주세요. 사진첩에서 고르셔도 돼요.</span>
+                  </label>
+                  <div class="photo-preview" id="photo-preview" aria-live="polite">
+                    <img id="photo-thumb" alt="선택한 사진 미리보기" />
+                    <div class="photo-meta">
+                      <b id="photo-name"></b>
+                      <span id="photo-size"></span>
+                    </div>
+                    <button type="button" class="photo-clear" id="photo-clear">빼기</button>
                   </div>
-                  <button type="button" class="photo-clear" id="photo-clear">빼기</button>
+                </div>
+
+                <div class="field field-full">
+                  <label for="f-symptom"><span class="field-num" aria-hidden="true">2</span>증상 한 줄 <span class="req-star" aria-hidden="true">*</span></label>
+                  <input id="f-symptom" name="symptom" type="text" maxlength="120" placeholder="예: 전열기구 켰더니 차단기가 내려가고 안 올라와요" required />
+                </div>
+                <div class="field">
+                  <label for="f-area"><span class="field-num" aria-hidden="true">3</span>대략 동네 <span class="req-star" aria-hidden="true">*</span></label>
+                  <input id="f-area" name="area" type="text" placeholder="예: 강남구 삼성동, 서초구 잠원동" required />
+                </div>
+                <div class="field">
+                  <label for="f-phone"><span class="field-num" aria-hidden="true">4</span>연락처 <span class="req-star" aria-hidden="true">*</span></label>
+                  <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="예: 010-0000-0000" required />
                 </div>
               </div>
+            </div>
 
-              <div class="field field-full">
-                <label for="f-symptom">증상 한 줄 *</label>
-                <input id="f-symptom" name="symptom" type="text" maxlength="120" placeholder="예: 전열기구 켰더니 차단기가 내려가고 안 올라와요" required />
-              </div>
-              <div class="field">
-                <label for="f-area">대략 동네 *</label>
-                <input id="f-area" name="area" type="text" placeholder="예: 강남구 삼성동, 서초구 잠원동" required />
-              </div>
-              <div class="field">
-                <label for="f-phone">연락처 *</label>
-                <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="예: 010-0000-0000" required />
-              </div>
-              <div class="field field-full">
-                <label for="f-when">희망 일정 (선택)</label>
-                <select id="f-when" name="when">
-                  <option value="">상담하면서 정해요</option>
-                  <option value="지금 바로 (긴급)">지금 바로 (긴급)</option>
-                  <option value="오늘 중">오늘 중</option>
-                  <option value="내일 이후">내일 이후</option>
-                </select>
-              </div>
+            <div class="field pf-optional">
+              <label for="f-when" class="pf-opt-label">희망 일정 <span class="opt-tag">선택</span></label>
+              <select id="f-when" name="when">
+                <option value="">상담하면서 정해요</option>
+                <option value="지금 바로 (긴급)">지금 바로 (긴급)</option>
+                <option value="오늘 중">오늘 중</option>
+                <option value="내일 이후">내일 이후</option>
+              </select>
             </div>
 
             <div class="form-err" id="form-err" role="alert">사진 1장, 증상 한 줄, 대략 동네, 연락처를 모두 넣어주세요.</div>
