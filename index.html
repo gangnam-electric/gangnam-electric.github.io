@@ -1256,6 +1256,10 @@
     }
     .sticky-cta .btn { min-height: 48px; font-size: 14px; padding: 0 8px; }
 
+    /* 자동 생성되는 '최근 시공 일지' 블록(ge-latest)의 강조 링크도 신뢰 틸 톤으로 통일 (생성기 파일은 건드리지 않음) */
+    body .ge-latest .ge-more { color: var(--teal); }
+    body .ge-latest a:focus-visible { outline-color: var(--teal); }
+
     /* Lightbox */
     .lightbox {
       display: none;
