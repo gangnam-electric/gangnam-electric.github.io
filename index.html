@@ -1253,6 +1253,38 @@
       font-weight: 600;
     }
     .form-err.show { display: block; }
+    .form-sending {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: #EEF4EF;
+      border: 1.5px solid #8FB49E;
+      border-radius: 10px;
+      font-size: 15.5px;
+      line-height: 1.7;
+      color: #164230;
+    }
+    .form-sending.show { display: flex; }
+    .form-sending strong { font-weight: 800; }
+    .fs-spinner {
+      width: 22px;
+      height: 22px;
+      flex: 0 0 22px;
+      border: 3px solid #B7D2C1;
+      border-top-color: #164230;
+      border-radius: 50%;
+      animation: fsSpin 0.9s linear infinite;
+    }
+    @keyframes fsSpin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .fs-spinner { animation: none; } }
+    .form-result .fr-desc { margin: 6px 0 2px; font-size: 15px; line-height: 1.7; }
+    .form-result .fr-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .form-result .fr-hint { margin-top: 8px; font-size: 13.5px; line-height: 1.6; color: #3B4742; }
+    .pf-sink { position: absolute; width: 0; height: 0; border: 0; visibility: hidden; }
+    .pf-noscript { margin-top: 12px; padding: 12px 14px; background: #FAF1E4; border: 1px solid #E0C193; border-radius: 8px; color: #6B4A12; }
+    .btn[disabled] { opacity: 0.82; cursor: wait; transform: none; }
 
     /* 초간편 사진 접수 폼 (v4 구조 유지 + 미니 아이콘) */
     #photo-form { scroll-margin-top: 84px; }
@@ -2493,18 +2525,20 @@
           </a>
         </div>
 
-        <!-- 초간편 사진 폼상담: 접수 수신 이메일 연결 방법은 아래 form 안의 주석 참고 -->
-        <form id="photo-form" class="form-card photo-form" action="https://formsubmit.co/dlrtmxmfladhkd@gmail.com" method="POST" enctype="multipart/form-data" novalidate>
+        <!-- 초간편 사진 폼상담: 스팸 방지 익명 해시 주소 + 전송 안정성 안내 스크립트(아래 form 안의 주석 참고) -->
+        <form id="photo-form" class="form-card photo-form" action="https://formsubmit.co/cdecb81394c2db2874b9dba04094f1b1" method="POST" enctype="multipart/form-data" novalidate>
           <!--
-            [접수 연결 상태 — 2026-12-24 수신 이메일 연결·FormSubmit 활성화 완료]
-            1) action 주소가 강남누전전기 업무용 수신 이메일로 연결되어 있습니다. 이 주소로 접수 메일이 옵니다.
-               (공개 저장소·공개 페이지에 이메일이 보이므로, 스팸이 늘면 아래 2)의 임의 문자열 주소로 바꿔 주세요.)
-            2) FormSubmit 인증 메일과 함께 받은 임의 문자열을 action에 넣으면 페이지에 이메일 주소를 보이지 않아도 됩니다.
-               예: action="https://formsubmit.co/abcd1234efgh5678" (이메일이 보이는 주소 대신 사용)
-            3) action에 '수신 이메일 연결 전' 자리표시자(__FORM_RECEIVER_EMAIL__)가 남아 있는 동안에는 실제 전송 대신,
-               문자(0504-0659-2476)에 내용을 이어서 보내는 예비 접수 버튼이 뜹니다.
+            [접수 연결 상태 — 2026-12-24 스팸 방지 주소 전환 · 전송 안정성 강화]
+            1) action은 FormSubmit가 발급한 익명 해시 주소입니다. 페이지에 수신 이메일을 노출하지 않습니다.
+               (이전 자리표시자(__FORM_RECEIVER_EMAIL__)와 이메일이 보이던 주소는 모두 정리했습니다.)
+            2) 파일 첨부는 FormSubmit의 AJAX(fetch) 경로에서 누락되는 것을 시험으로 확인했으므로,
+               브라우저 기본 multipart POST(숨은 iframe 대상, JS 없으면 일반 제출)를 그대로 씁니다. 사진은 원본 그대로 첨부됩니다.
+            3) 전송 중에는 버튼을 잠그고 "사진을 안전하게 보내는 중이에요…" 안내를 보여줍니다. 12초가 지나도 응답이 없으면
+               차분한 안내로 바꾸고, 28초 타임아웃·오류 시에는 입력값을 그대로 둔 채 AI기사 전화(070-5277-6558)·
+               안심번호 문자(0504-0659-2476, 입력 내용 자동 채움)·다시 보내기 버튼을 보여줍니다.
             4) 스팸이 늘면 아래 _captcha 값을 false → true 로 바꾸면 reCAPTCHA가 켜집니다.
             5) 사진은 1장·10MB까지(FormSubmit 한도). 2.5MB가 넘는 사진은 브라우저에서 긴 변 1600px JPEG로 줄여서 올립니다.
+            6) 숨김 _honey 허니팟 필드가 봇 스팸을 조용히 걸러냅니다(사람에게는 보이지 않음).
           -->
           <input type="hidden" name="_subject" value="[강남누전전기] 초간편 폼상담 접수 — 사진 첨부" />
           <input type="hidden" name="_template" value="table" />
@@ -2578,19 +2612,31 @@
               <button type="submit" class="btn btn-primary" id="pf-submit">사진 올리고 접수하기</button>
               <a class="btn btn-outline" href="tel:050406592476">안심번호로 전화</a>
             </div>
+
+            <div class="form-sending" id="form-sending" role="status" aria-live="polite">
+              <span class="fs-spinner" aria-hidden="true"></span>
+              <span id="form-sending-text"><strong>사진을 안전하게 보내는 중이에요…</strong> 잠시만 기다려 주세요. 접수 서버가 붐빌 때는 최대 수십 초 걸릴 수 있어요.</span>
+            </div>
+
+            <noscript>
+              <p class="pf-note pf-noscript">사진을 보내면 접수 서버의 응답까지 최대 수십 초 걸릴 수 있어요. 창을 닫지 마시고 잠시만 기다려 주세요. 급하시면 AI기사 070-5277-6558 또는 안심번호 0504-0659-2476으로 연락 주세요.</p>
+            </noscript>
+
             <p class="pf-note">보내주신 사진과 연락처는 상담과 방문 안내에만 사용합니다.</p>
 
-            <div class="form-result" id="form-result" role="status">
-              <b>내용이 준비됐어요. 문자로 이어서 보내주세요.</b>
-              아래 내용을 문자 앱으로 넘겨드릴게요. 열린 문자 앱에 <strong>사진 한 장</strong>을 함께 첨부해 보내주시면 돼요.
+            <div class="form-result" id="form-result" role="status" aria-live="polite">
+              <b>접수 서버 응답이 지연되고 있어요. 아래 버튼으로 바로 연결하실 수 있어요</b>
+              <div class="fr-desc">입력하신 내용은 그대로 남아 있어요. 안심번호 문자를 누르면 아래 내용이 문자 앱에 자동으로 채워지고, 열린 문자 앱에 <strong>사진 한 장</strong>을 함께 첨부해 보내주시면 돼요.</div>
               <pre id="result-preview" style="user-select:text; -webkit-user-select:text;"></pre>
-              <div style="font-size:13.5px; color:#164230; margin-bottom:8px;">※ 아래 버튼을 누르면 문자 앱이 열리며 위 내용이 자동으로 입력돼요. 열리지 않으면 위 내용을 길게 눌러 복사해 보내주세요.</div>
-              <div style="display:flex; flex-wrap:wrap; gap:8px;">
-                <a class="btn btn-primary" id="result-sms" href="sms:050406592476">문자로 이어서 보내기</a>
-                <a class="btn btn-outline" href="tel:050406592476">안심번호로 전화</a>
+              <div class="fr-actions">
+                <a class="btn btn-primary" id="result-ai-call" href="tel:07052776558">AI기사 전화 · 070-5277-6558</a>
+                <a class="btn btn-outline" id="result-sms" href="sms:050406592476">안심번호 문자 · 0504-0659-2476</a>
+                <button type="button" class="btn btn-outline" id="result-retry">다시 보내기</button>
               </div>
+              <div class="fr-hint">※ 다시 보내기는 방금 입력한 사진과 내용을 그대로 한 번 더 전송해요. 열리지 않으면 위 내용을 길게 눌러 복사해 보내주세요.</div>
             </div>
           </div>
+          <iframe class="pf-sink" id="pf-sink" name="pf-sink" title="접수 전송 결과" tabindex="-1" aria-hidden="true"></iframe>
         </form>
 
         <div class="urgent-call call-sub">
@@ -2865,10 +2911,25 @@
       const pResText = document.getElementById('result-preview');
       const pSms = document.getElementById('result-sms');
       const pSubmit = document.getElementById('pf-submit');
+      const pSending = document.getElementById('form-sending');
+      const pSendingText = document.getElementById('form-sending-text');
+      const pSink = document.getElementById('pf-sink');
+      const pRetry = document.getElementById('result-retry');
       const MAX_BYTES = 10 * 1024 * 1024;   // FormSubmit 첨부 한도(전체 10MB)
       const SHRINK_OVER = 2.5 * 1024 * 1024; // 이보다 큰 사진은 가볍게 줄여요
+      const SEND_SLOW_MS = 12000;    // 12초: 아직 보내는 중이면 차분한 "조금 늦어지고 있어요" 안내
+      const SEND_TIMEOUT_MS = 28000; // 28초: 응답이 없으면 대안 안내(문자·AI기사 전화·다시 보내기)
+      const SEND_LABEL = '사진을 안전하게 보내는 중이에요…';
+      const SEND_NOTE_INITIAL = '<strong>사진을 안전하게 보내는 중이에요…</strong> 잠시만 기다려 주세요. 접수 서버가 붐빌 때는 최대 수십 초 걸릴 수 있어요.';
+      const SEND_NOTE_SLOW = '<strong>사진을 안전하게 보내는 중이에요…</strong> 접수 서버 응답이 조금 늦어지고 있어요. 창을 닫지 마시고 조금만 더 기다려 주세요.';
       let thumbUrl = null;
       let pickSeq = 0;
+      let sending = false;   // 지금 전송 중(중복 제출 방지)
+      let submitted = false; // iframe 응답은 늦게라도 계속 지켜봐 성공을 잡기 위한 표시
+      let slowTimer = null;
+      let timeoutTimer = null;
+      // JS가 있으면 숨은 iframe으로 브라우저 기본 multipart POST를 보낸다(사진 첨부 유지 + 페이지 유지)
+      if (pSink) { try { pForm.setAttribute('target', 'pf-sink'); } catch (_) {} }
 
       const isImg = (f) => /^image\//.test(f.type) || /\.(jpe?g|png|gif|webp|heic|heif|bmp)$/i.test(f.name || '');
       const fmtSize = (bytes) => bytes >= 1048576
@@ -2961,68 +3022,169 @@
         try { fileInput.focus({ preventScroll: true }); } catch (_) { fileInput.focus(); }
       });
 
-      pForm.addEventListener('submit', (e) => {
+      const stopSendTimers = () => {
+        if (slowTimer) { clearTimeout(slowTimer); slowTimer = null; }
+        if (timeoutTimer) { clearTimeout(timeoutTimer); timeoutTimer = null; }
+      };
+
+      // 지연·실패 시: 입력값(사진·증상·동네·연락처·일정)은 건드리지 않고 대안 안내 박스를 띄운다
+      const showFallback = () => {
+        stopSendTimers();
         const file = (fileInput.files && fileInput.files[0]) || null;
         const symptom = document.getElementById('f-symptom').value.trim();
         const area = document.getElementById('f-area').value.trim();
         const phone = document.getElementById('f-phone').value.trim();
         const when = document.getElementById('f-when').value.trim();
+        const msg = [
+          '안녕하세요, 강남누전전기 홈페이지 보고 문의드립니다.',
+          '',
+          '• 증상: ' + symptom,
+          '• 대략 동네: ' + area,
+          '• 연락처: ' + phone,
+          when ? '• 희망 일정: ' + when : null,
+          '• 사진: ' + ((file && file.name) || '사진 1장') + ' (문자에 함께 첨부)',
+          '',
+          '※ 열린 문자 앱에 사진 한 장을 함께 첨부해 주세요.'
+        ].filter((v) => v !== null).join('\n');
+        pResText.textContent = msg;
+        pSms.href = 'sms:050406592476' + smsSep + encodeURIComponent(msg);
+        pSending.classList.remove('show');
+        pSubmit.disabled = false;
+        pSubmit.textContent = '사진 올리고 접수하기';
+        pForm.removeAttribute('aria-busy');
+        pRes.classList.add('show');
+        try { pRes.scrollIntoView({ block: 'nearest' }); } catch (_) {}
+      };
+
+      const markSent = () => {
+        stopSendTimers();
+        sending = false;
+        submitted = false;
+        pSending.classList.remove('show');
+        pRes.classList.remove('show');
+        pForm.removeAttribute('aria-busy');
+        pSubmit.disabled = true;
+        pSubmit.textContent = '접수 완료';
+        pForm.classList.add('is-sent');
+        try { history.replaceState(null, '', location.pathname + '#photo-form'); } catch (_) {}
+        try { pForm.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (_) {}
+        try { if (pSink) pSink.src = 'about:blank'; } catch (_) {}
+      };
+      // 숨은 iframe 안에서 _next(?sent=1) 페이지가 열리면 자기 주소를 곧바로 정리하기 전에 부모의 감사 화면을 켜도록 연결
+      window.__pfMarkSent = markSent;
+
+      const startSending = () => {
+        stopSendTimers();
+        sending = true;
+        submitted = true;
+        pErr.classList.remove('show');
+        pRes.classList.remove('show');
+        pSendingText.innerHTML = SEND_NOTE_INITIAL;
+        pSending.classList.add('show');
+        pSubmit.disabled = true;
+        pSubmit.textContent = SEND_LABEL;
+        pForm.setAttribute('aria-busy', 'true');
+        slowTimer = window.setTimeout(() => {
+          if (!sending) return;
+          pSendingText.innerHTML = SEND_NOTE_SLOW;
+        }, SEND_SLOW_MS);
+        timeoutTimer = window.setTimeout(() => {
+          if (!sending) return;
+          // 타임아웃: 입력값은 그대로 두고 대안 안내. 늦게라도 성공 응답이 오면 iframe load 핸들러가 감사 화면으로 바꾼다.
+          sending = false;
+          showFallback();
+        }, SEND_TIMEOUT_MS);
+      };
+
+      // 숨은 iframe에 결과가 돌아오면: 같은 주소의 _next(?sent=1)면 성공, 다른 페이지(오류·차단)면 대안 안내
+      if (pSink) {
+        pSink.addEventListener('load', () => {
+          if (!submitted) return;
+          let href = '';
+          let search = '';
+          try {
+            href = pSink.contentWindow.location.href;
+            search = pSink.contentWindow.location.search;
+          } catch (_) {
+            href = '';
+          }
+          if (href && href.indexOf('about:blank') === 0) return;
+          if (href && href.indexOf(location.origin) === 0 && /[?&]sent=1(&|$)/.test(search)) {
+            markSent();
+            try { pSink.src = 'about:blank'; } catch (_) {}
+            return;
+          }
+          // 같은 주소가 아니거나 오류 페이지(읽을 수 없음) → 대안 안내
+          if (sending || submitted) {
+            sending = false;
+            showFallback();
+          }
+        });
+      }
+
+      pForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (sending || pForm.classList.contains('is-sent')) return; // 중복 제출 방지
+        const file = (fileInput.files && fileInput.files[0]) || null;
+        const symptom = document.getElementById('f-symptom').value.trim();
+        const area = document.getElementById('f-area').value.trim();
+        const phone = document.getElementById('f-phone').value.trim();
         const missing = [];
         if (!file) missing.push('사진 1장');
         if (!symptom) missing.push('증상 한 줄');
         if (!area) missing.push('대략 동네');
         if (!phone) missing.push('연락처');
         if (missing.length) {
-          e.preventDefault();
           showErr('빠진 칸을 채워주세요: ' + missing.join(', '));
           return;
         }
         if (phone.replace(/[^0-9]/g, '').length < 8) {
-          e.preventDefault();
           showErr('연락처를 다시 한번 확인해 주세요.');
           return;
         }
         if (file.size > MAX_BYTES) {
-          e.preventDefault();
           showErr('사진이 10MB를 넘어요. 조금 작게 찍거나 휴대폰 화면을 캡처해서 올려주세요.');
           return;
         }
-        pErr.classList.remove('show');
 
-        // 수신 이메일(__FORM_RECEIVER_EMAIL__)이 아직 연결 전이면 → 문자로 이어 보내기
-        if (pForm.getAttribute('action').includes('__FORM_RECEIVER_EMAIL__')) {
-          e.preventDefault();
-          const msg = [
-            '안녕하세요, 강남누전전기 홈페이지 보고 문의드립니다.',
-            '',
-            '• 증상: ' + symptom,
-            '• 대략 동네: ' + area,
-            '• 연락처: ' + phone,
-            when ? '• 희망 일정: ' + when : null,
-            '• 사진: ' + (file.name || '사진 1장') + ' (문자에 함께 첨부)',
-            '',
-            '※ 열린 문자 앱에 사진 한 장을 함께 첨부해 주세요.'
-          ].filter((v) => v !== null).join('\n');
-          pResText.textContent = msg;
-          pSms.href = 'sms:050406592476' + smsSep + encodeURIComponent(msg);
-          pRes.classList.add('show');
-          try { pRes.scrollIntoView({ block: 'nearest' }); } catch (_) {}
-          return;
+        // 실제 접수: FormSubmit로 사진·내용이 브라우저 기본 multipart POST로 전송돼요(사진 누락 없음).
+        startSending();
+        try {
+          pForm.submit();
+        } catch (_) {
+          sending = false;
+          showFallback();
         }
-
-        // 실제 접수: FormSubmit로 사진·내용이 multipart 전송돼요.
-        pSubmit.disabled = true;
-        pSubmit.textContent = '사진 올리는 중…';
       });
 
-      window.addEventListener('pageshow', () => {
+      if (pRetry) {
+        pRetry.addEventListener('click', () => {
+          if (sending) return;
+          if (typeof pForm.requestSubmit === 'function') pForm.requestSubmit();
+          else pSubmit.click();
+        });
+      }
+
+      window.addEventListener('pageshow', (ev) => {
+        if (ev.persisted && submitted) {
+          // 뒤로 가기로 돌아온 경우(일반 제출로 넘어갔다 실패 페이지에서 돌아옴 등) → 대안 안내
+          sending = false;
+          showFallback();
+          return;
+        }
+        if (sending) return;
         pSubmit.disabled = false;
         pSubmit.textContent = '사진 올리고 접수하기';
       });
 
-      // 접수 후 FormSubmit가 _next(?sent=1#photo-form)로 돌려보내면 감사 화면 표시
+      // 접수 후 FormSubmit가 _next(?sent=1#photo-form)로 돌려보내면 감사 화면 표시 (JS 없이 일반 제출된 경우 포함)
       if (new URLSearchParams(location.search).get('sent') === '1') {
-        pForm.classList.add('is-sent');
+        if (window.parent && window.parent !== window) {
+          // 숨은 iframe 안에서 돌아온 경우: 부모 페이지의 감사 화면을 바로 켠다
+          try { if (typeof window.parent.__pfMarkSent === 'function') window.parent.__pfMarkSent(); } catch (_) {}
+        } else {
+          pForm.classList.add('is-sent');
+        }
         try { history.replaceState(null, '', location.pathname + '#photo-form'); } catch (_) {}
       }
     }
