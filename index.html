@@ -2494,19 +2494,17 @@
         </div>
 
         <!-- 초간편 사진 폼상담: 접수 수신 이메일 연결 방법은 아래 form 안의 주석 참고 -->
-        <form id="photo-form" class="form-card photo-form" action="https://formsubmit.co/__FORM_RECEIVER_EMAIL__" method="POST" enctype="multipart/form-data" novalidate>
+        <form id="photo-form" class="form-card photo-form" action="https://formsubmit.co/dlrtmxmfladhkd@gmail.com" method="POST" enctype="multipart/form-data" novalidate>
           <!--
-            [접수 연결 방법 — 배포 전 action 1줄 교체]
-            1) 아래 action의 __FORM_RECEIVER_EMAIL__ 자리에 강남누전전기 업무용 수신 이메일을 넣습니다.
-               (공개 저장소이므로 개인 이메일·개인 전화번호는 여기에 적지 않습니다.)
-            2) 그 주소로 첫 접수가 들어오면 FormSubmit가 보낸 확인 메일의 Activate 버튼을 한 번 누르면 접수가 시작됩니다.
-               ※ 인증 전 첫 접수는 메일 본문만 전달되고 사진 첨부는 보관되지 않으니, 인증 후 사진으로 한 번 시험 접수해 주세요.
-            3) 인증 메일과 함께 FormSubmit가 준 임의 문자열을 action에 넣으면 페이지에 이메일 주소를 보이지 않아도 됩니다.
+            [접수 연결 상태 — 2026-12-24 수신 이메일 연결·FormSubmit 활성화 완료]
+            1) action 주소가 강남누전전기 업무용 수신 이메일로 연결되어 있습니다. 이 주소로 접수 메일이 옵니다.
+               (공개 저장소·공개 페이지에 이메일이 보이므로, 스팸이 늘면 아래 2)의 임의 문자열 주소로 바꿔 주세요.)
+            2) FormSubmit 인증 메일과 함께 받은 임의 문자열을 action에 넣으면 페이지에 이메일 주소를 보이지 않아도 됩니다.
                예: action="https://formsubmit.co/abcd1234efgh5678" (이메일이 보이는 주소 대신 사용)
-            4) __FORM_RECEIVER_EMAIL__ 이 그대로인 동안에는 실제 전송 대신,
+            3) action에 '수신 이메일 연결 전' 자리표시자(__FORM_RECEIVER_EMAIL__)가 남아 있는 동안에는 실제 전송 대신,
                문자(0504-0659-2476)에 내용을 이어서 보내는 예비 접수 버튼이 뜹니다.
-            5) 스팸이 늘면 아래 _captcha 값을 false → true 로 바꾸면 reCAPTCHA가 켜집니다.
-            6) 사진은 1장·10MB까지(FormSubmit 한도). 2.5MB가 넘는 사진은 브라우저에서 긴 변 1600px JPEG로 줄여서 올립니다.
+            4) 스팸이 늘면 아래 _captcha 값을 false → true 로 바꾸면 reCAPTCHA가 켜집니다.
+            5) 사진은 1장·10MB까지(FormSubmit 한도). 2.5MB가 넘는 사진은 브라우저에서 긴 변 1600px JPEG로 줄여서 올립니다.
           -->
           <input type="hidden" name="_subject" value="[강남누전전기] 초간편 폼상담 접수 — 사진 첨부" />
           <input type="hidden" name="_template" value="table" />
