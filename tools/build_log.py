@@ -10,6 +10,8 @@ from urllib.parse import quote
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'https://gangnam-electric.github.io/'
 TEL, TELD = '050406592476', '0504-0659-2476'
+# 2026-12-25 사장님 지시: 페이지 이동 링크는 모두 새 창으로 (tel: · sms: · #앵커에는 붙이지 않음)
+TB = ' target="_blank" rel="noopener noreferrer"'
 E = html.escape
 NAV = [('nujeon','누전'),('chadangi','차단기'),('jeongjeon','정전'),('consent','콘센트'),('jomyung','조명'),('check','자가진단'),('log','시공 일지')]
 RELATED = {'nujeon':'누전 수리 안내','chadangi':'누전차단기 교체 안내','jeongjeon':'정전 긴급 대처','consent':'콘센트·스위치 교체 안내'}
@@ -46,7 +48,7 @@ def head(title, desc, url, img, up, ld):
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="logo" href="{up}"><img src="{up}assets/logo.png" alt="강남누전전기 로고">강남누전전기</a><nav class="nav" aria-label="안내">{''.join(f'<a href="{up}{s}/"{" aria-current=\"page\"" if s=="log" else ""}>{n}</a>' for s,n in NAV)}</nav><a class="tcall" href="tel:{TEL}">☎ {TELD}</a></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="{up}"{TB}><img src="{up}assets/logo.png" alt="강남누전전기 로고">강남누전전기</a><nav class="nav" aria-label="안내">{''.join(f'<a href="{up}{s}/"{" aria-current=\"page\"" if s=="log" else ""}{TB}>{n}</a>' for s,n in NAV)}</nav><a class="tcall" href="tel:{TEL}">☎ {TELD}</a></div></header>
 '''
 
 def foot(S):
@@ -84,15 +86,15 @@ def entry_page(e):
     for f in figs:
         parts.append(f'<figure><img src="../../img/{f[0]}" alt="강남누전전기 시공 일지 - {E(e["title"])}: {E(f[1])}" loading="lazy" decoding="async"><figcaption>{E(f[1])}</figcaption></figure>')
     rel = e.get('related')
-    rel_html = f'<p style="margin-top:28px"><a class="btn" style="border:2px solid var(--g);color:var(--g)" href="../../{rel}/">{E(RELATED.get(rel,"증상별 안내"))} 보기</a></p>' if rel else ''
+    rel_html = f'<p style="margin-top:28px"><a class="btn" style="border:2px solid var(--g);color:var(--g)" href="../../{rel}/"{TB}>{E(RELATED.get(rel,"증상별 안내"))} 보기</a></p>' if rel else ''
     return head(title, meta_desc(e), url, e['photos'][0][0], '../../', ld) + f'''<section class="hero"><div class="wrap">
-<div class="crumb"><a href="../../">강남누전전기 홈</a> › <a href="../">시공 일지</a></div>
+<div class="crumb"><a href="../../"{TB}>강남누전전기 홈</a> › <a href="../"{TB}>시공 일지</a></div>
 <span class="tag">{E(e["category"])}</span>
 <h1 style="margin-top:10px">{E(e["title"])}</h1><p>{E(e["summary"])}</p>
 <p class="meta" style="color:var(--lime)"><time datetime="{e["date"]}">{e["date"].replace("-",".")}</time> 기록{(" · " + E(e["area"])) if e.get("area") else ""}</p>{('<p style="color:#fff"><strong>증상</strong> · ' + E(e["symptom"]) + '</p>') if e.get("symptom") else ""}
 </div></section>
 <section><div class="wrap art">{"".join(parts)}{rel_html}
-<p style="margin-top:28px"><a href="../">← 시공 일지 전체 보기</a></p></div></section>
+<p style="margin-top:28px"><a href="../"{TB}>← 시공 일지 전체 보기</a></p></div></section>
 ''' + foot(S)
 
 def index_page(entries):
@@ -100,9 +102,9 @@ def index_page(entries):
     ld = {"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"강남누전전기 시공 일지","url":url,
           "hasPart":[{"@type":"Article","headline":e['title'],"url":f'{BASE}log/{e["slug"]}/',"datePublished":e['date']} for e in entries]},
           crumb(("강남누전전기",BASE),("시공 일지",url))]}
-    cards = ''.join(f'''<a class="logcard" href="{e["slug"]}/"><img src="../img/{e["photos"][0][0]}" alt="{E(e["title"])} 시공 사진" loading="lazy" decoding="async"><div><time datetime="{e["date"]}">{e["date"].replace("-",".")}</time> · {E(e["category"])}<h3>{E(e["title"])}</h3><p>{E(e["summary"])}</p></div></a>''' for e in entries)
+    cards = ''.join(f'''<a class="logcard" href="{e["slug"]}/"{TB}><img src="../img/{e["photos"][0][0]}" alt="{E(e["title"])} 시공 사진" loading="lazy" decoding="async"><div><time datetime="{e["date"]}">{e["date"].replace("-",".")}</time> · {E(e["category"])}<h3>{E(e["title"])}</h3><p>{E(e["summary"])}</p></div></a>''' for e in entries)
     return head('시공 일지 | 강남누전전기 실제 현장 기록', '강남누전전기가 직접 작업한 누전·차단기·콘센트·배선 현장을 사진과 함께 기록합니다. 비슷한 증상이 있다면 참고해 보세요.', url, entries[0]['photos'][0][0], '../', ld) + f'''<section class="hero"><div class="wrap">
-<div class="crumb"><a href="../">강남누전전기 홈</a> › 시공 일지</div>
+<div class="crumb"><a href="../"{TB}>강남누전전기 홈</a> › 시공 일지</div>
 <h1>시공 일지</h1><p>직접 작업한 현장을 사진과 함께 기록해요. 어떤 증상이었고 어떻게 고쳤는지, 비슷한 고민이 있는 분께 참고가 되도록 남깁니다.</p>
 </div></section>
 <section><div class="wrap"><div class="loglist">{cards}</div></div></section>
@@ -120,11 +122,11 @@ def latest_fragment(entries, n=3):
            ".ge-latest h3{margin:4px 0 6px;font-size:18px;color:#082A4E}.ge-latest .ge-card p{margin:0;font-size:14px;color:#4B5563}"
            ".ge-latest .ge-more{display:inline-block;margin-top:18px;font-weight:700;color:#F58A07;text-decoration:none}"
            ".ge-latest a:focus-visible{outline:3px solid #F58A07;outline-offset:2px}")
-    cards = ''.join(f'<a class="ge-card" href="/log/{e["slug"]}/"><img src="/img/{e["photos"][0][0]}" alt="{E(e["title"])} 시공 사진" loading="lazy" decoding="async"><div><time datetime="{e["date"]}">{e["date"].replace("-",".")} · {E(e["category"])}</time><h3>{E(e["title"])}</h3><p>{E(e["summary"])}</p></div></a>' for e in entries[:n])
+    cards = ''.join(f'<a class="ge-card" href="/log/{e["slug"]}/"{TB}><img src="/img/{e["photos"][0][0]}" alt="{E(e["title"])} 시공 사진" loading="lazy" decoding="async"><div><time datetime="{e["date"]}">{e["date"].replace("-",".")} · {E(e["category"])}</time><h3>{E(e["title"])}</h3><p>{E(e["summary"])}</p></div></a>' for e in entries[:n])
     return (f'<!-- latest:start (tools/build_log.py 자동 생성, 직접 수정 금지) -->\n<style>{css}</style>\n'
             f'<section class="ge-latest" aria-labelledby="ge-latest-h"><div class="ge-wrap"><h2 id="ge-latest-h">최근 시공 일지</h2>'
             f'<p class="ge-sub">직접 작업한 현장을 사진과 함께 기록해요.</p><div class="ge-grid">{cards}</div>'
-            f'<a class="ge-more" href="/log/">시공 일지 전체 보기 →</a></div></section>\n<!-- latest:end -->\n')
+            f'<a class="ge-more" href="/log/"{TB}>시공 일지 전체 보기 →</a></div></section>\n<!-- latest:end -->\n')
 
 def update_sitemap(entries):
     p = os.path.join(ROOT, 'sitemap.xml')
