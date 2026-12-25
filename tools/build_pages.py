@@ -3,6 +3,8 @@ import json, html, os
 from urllib.parse import quote
 BASE='https://gangnam-electric.github.io/'
 TEL='050406592476'; TELD='0504-0659-2476'
+# 2026-12-25 사장님 지시: 페이지 이동 링크는 모두 새 창으로 (tel: · sms: · #앵커에는 붙이지 않음)
+TB=' target="_blank" rel="noopener noreferrer"'
 def sms(service):
     b=f"""안녕하세요, 강남누전전기 홈페이지 보고 {service} 문의드려요.
 
@@ -91,8 +93,8 @@ def page(p):
         {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in p['faq']]},
         {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"강남누전전기","item":BASE},{"@type":"ListItem","position":2,"name":p['svc'],"item":url}]}]
     S=sms(p['svc'])
-    nav=''.join(f'<a href="../{s}/"{" aria-current=\"page\"" if s==p["slug"] else ""}>{n}</a>' for s,n in NAV)
-    others=''.join(f'<a href="../{s}/">{n} 안내</a>' for s,n in NAV if s not in (p['slug'],'check','log'))
+    nav=''.join(f'<a href="../{s}/"{" aria-current=\"page\"" if s==p["slug"] else ""}{TB}>{n}</a>' for s,n in NAV)
+    others=''.join(f'<a href="../{s}/"{TB}>{n} 안내</a>' for s,n in NAV if s not in (p['slug'],'check','log'))
     return f'''<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -113,9 +115,9 @@ def page(p):
 {''.join('<script type="application/ld+json">'+json.dumps(x,ensure_ascii=False)+'</script>' for x in ld)}
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="logo" href="../"><img src="../assets/logo.png" alt="강남누전전기 로고">강남누전전기</a><nav class="nav" aria-label="증상별 안내">{nav}</nav><a class="tcall" href="tel:{TEL}">☎ {TELD}</a></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="../"{TB}><img src="../assets/logo.png" alt="강남누전전기 로고">강남누전전기</a><nav class="nav" aria-label="증상별 안내">{nav}</nav><a class="tcall" href="tel:{TEL}">☎ {TELD}</a></div></header>
 <section class="hero"><div class="wrap">
-<div class="crumb"><a href="../">강남누전전기 홈</a> › {E(p['svc'])}</div>
+<div class="crumb"><a href="../"{TB}>강남누전전기 홈</a> › {E(p['svc'])}</div>
 <h1>{E(p['h1'])}</h1><p>{E(p['lead'])}</p>
 <div class="cta"><a class="btn p" href="tel:{TEL}">전화 {TELD}</a><a class="btn s" href="{S}">문자로 사진 보내기</a></div>
 </div></section>
@@ -131,7 +133,7 @@ def page(p):
 </div></div></section>
 <section style="background:var(--card)"><div class="wrap faq"><h2>자주 묻는 질문</h2>
 {''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q,a in p['faq'])}
-<h3 style="margin-top:32px">다른 증상 안내</h3><div class="more">{others}<a href="../check/">차단기 자가진단</a></div>
+<h3 style="margin-top:32px">다른 증상 안내</h3><div class="more">{others}<a href="../check/"{TB}>차단기 자가진단</a></div>
 </div></section>
 <section class="band"><div class="wrap"><h2>사진 한 장이면 예상 비용부터 알려드려요</h2><p>강남·서초·서대문 중심 서울 전 지역 · 24시간 연중무휴</p>
 <div class="cta"><a class="btn p" href="tel:{TEL}">전화하기</a><a class="btn s" href="{S}">문자로 문의하기</a></div></div></section>
