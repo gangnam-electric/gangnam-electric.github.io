@@ -7,12 +7,23 @@
     <description>합선·누전·차단기·콘센트·조명, 고장 났을 때 먼저 읽어 보는 강남누전전기 가이드입니다.</description>
     <language>ko</language>
     <copyright>© 2026 강남누전전기 (요정랜드 주식회사)</copyright>
-    <lastBuildDate>Fri, 25 Dec 2026 09:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 09:00:00 +0900</lastBuildDate>
     <image>
       <url>https://gangnam-electric.github.io/assets/logo.png</url>
       <title>강남누전전기 전기 수리 가이드</title>
       <link>https://gangnam-electric.github.io/guide/</link>
     </image>
+    <item>
+      <title>겨울 전열기구, 멀티탭에 몰아 꽂기 전에 확인하세요</title>
+      <link>https://gangnam-electric.github.io/guide/winter-heating-appliances/</link>
+      <guid isPermaLink="true">https://gangnam-electric.github.io/guide/winter-heating-appliances/</guid>
+      <pubDate>Sat, 26 Dec 2026 09:00:00 +0900</pubDate>
+      <category>겨울 전기 안전</category>
+      <dc:creator>강남누전전기</dc:creator>
+      <description><![CDATA[<p>겨울이 되면 전기히터, 전기장판, 온풍기를 꺼내 쓰는 날이 늘어요. 그런데 한 콘센트에 몰아 꽂았다가 두꺼비집이 “뚝” 내려가거나 콘센트가 뜨거워지는 일이 생기죠.</p>
+<p>겨울 전열기구가 콘센트에 부담을 주는 이유, 사용을 멈춰야 하는 신호(119·한전 123), 안전하게 쓰는 방법, 콘센트가 변색됐을 때 확인할 점을 담았습니다.</p>
+<p><a href="https://gangnam-electric.github.io/guide/winter-heating-appliances/">전체 글 읽기 →</a></p>]]></description>
+    </item>
     <item>
       <title>합선이 났다면, 다시 켜기 전에 먼저 할 일</title>
       <link>https://gangnam-electric.github.io/guide/hapsun-first-step/</link>

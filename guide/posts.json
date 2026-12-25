@@ -1,5 +1,18 @@
 [
   {
+    "slug": "winter-heating-appliances",
+    "date": "2026-12-26",
+    "category": "겨울 전기 안전",
+    "keyword": "겨울 전열기구",
+    "title": "겨울 전열기구, 멀티탭에 몰아 꽂기 전에 확인하세요",
+    "summary": "전기히터·전기장판을 켜다 차단기가 내려가거나 콘센트가 뜨거워졌다면 과부하를 먼저 생각해요. 몰아 꽂지 않고 쓰는 방법과 119·한전 123에 연락할 기준을 정리했어요.",
+    "readingMinutes": 5,
+    "image": "img/09-old-outlet-box-replacement.jpg",
+    "imageAlt": "콘센트를 떼어 낸 박스 주변 벽의 그을음 흔적",
+    "url": "https://gangnam-electric.github.io/guide/winter-heating-appliances/",
+    "related": ["consent", "chadangi", "nujeon", "check", "log"]
+  },
+  {
     "slug": "hapsun-first-step",
     "date": "2026-12-25",
     "category": "전기 안전",
