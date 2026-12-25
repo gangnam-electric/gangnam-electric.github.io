@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>강남누전전기 전기 수리 가이드</title>
+    <link>https://gangnam-electric.github.io/guide/</link>
+    <atom:link href="https://gangnam-electric.github.io/guide/rss.xml" rel="self" type="application/rss+xml"/>
+    <description>합선·누전·차단기·콘센트·조명, 고장 났을 때 먼저 읽어 보는 강남누전전기 가이드입니다.</description>
+    <language>ko</language>
+    <copyright>© 2026 강남누전전기 (요정랜드 주식회사)</copyright>
+    <lastBuildDate>Fri, 25 Dec 2026 09:00:00 +0900</lastBuildDate>
+    <image>
+      <url>https://gangnam-electric.github.io/assets/logo.png</url>
+      <title>강남누전전기 전기 수리 가이드</title>
+      <link>https://gangnam-electric.github.io/guide/</link>
+    </image>
+    <item>
+      <title>합선이 났다면, 다시 켜기 전에 먼저 할 일</title>
+      <link>https://gangnam-electric.github.io/guide/hapsun-first-step/</link>
+      <guid isPermaLink="true">https://gangnam-electric.github.io/guide/hapsun-first-step/</guid>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
+      <category>전기 안전</category>
+      <dc:creator>강남누전전기</dc:creator>
+      <description><![CDATA[<p>콘센트에서 “퍽” 소리가 나거나 탄 냄새가 났다면, 전기가 지나갈 길이 아닌 곳으로 흐르고 있다는 신호일 수 있어요. 다시 켜기 전에 무엇부터 해야 하는지 순서대로 정리했어요.</p>
+<p>합선이 났을 때 보이는 신호, 다시 켜기 전에 할 일, 합선과 누전의 차이, 사진 한 장으로 먼저 확인하는 방법을 담았습니다.</p>
+<p><a href="https://gangnam-electric.github.io/guide/hapsun-first-step/">전체 글 읽기 →</a></p>]]></description>
+    </item>
+    <item>
+      <title>강남 누전수리, 사진 한 장으로 먼저 확인하세요</title>
+      <link>https://gangnam-electric.github.io/guide/gangnam-nujeon-repair/</link>
+      <guid isPermaLink="true">https://gangnam-electric.github.io/guide/gangnam-nujeon-repair/</guid>
+      <pubDate>Fri, 25 Dec 2026 09:10:00 +0900</pubDate>
+      <category>누전 수리</category>
+      <dc:creator>강남누전전기</dc:creator>
+      <description><![CDATA[<p>차단기가 자꾸 내려가거나 콘센트를 만졌을 때 찌릿한 느낌이 들었다면, 누전을 먼저 확인해 보는 게 좋아요. 강남 누전수리를 찾기 전에 사진 한 장으로 먼저 확인할 수 있는 것들을 정리했어요.</p>
+<p>누전이 의심되는 증상, 안전 수칙(119·한전 123), 사진 찍는 방법, 강남누전전기 누전 수리 진행 순서를 담았습니다.</p>
+<p><a href="https://gangnam-electric.github.io/guide/gangnam-nujeon-repair/">전체 글 읽기 →</a></p>]]></description>
+    </item>
+  </channel>
+</rss>

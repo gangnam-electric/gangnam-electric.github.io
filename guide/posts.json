@@ -1,0 +1,28 @@
+[
+  {
+    "slug": "hapsun-first-step",
+    "date": "2026-12-25",
+    "category": "전기 안전",
+    "keyword": "합선",
+    "title": "합선이 났다면, 다시 켜기 전에 먼저 할 일",
+    "summary": "탄 냄새나 그을음이 보이면 다시 켜지 말고, 먼저 해야 할 일을 순서대로 정리했어요. 119·한전 123에 연락할 때도 알려드려요.",
+    "readingMinutes": 5,
+    "image": "img/09-old-outlet-box-replacement.jpg",
+    "imageAlt": "콘센트를 떼어 낸 박스 주변 벽의 그을음 흔적",
+    "url": "https://gangnam-electric.github.io/guide/hapsun-first-step/",
+    "related": ["nujeon", "consent", "chadangi", "check"]
+  },
+  {
+    "slug": "gangnam-nujeon-repair",
+    "date": "2026-12-25",
+    "category": "누전 수리",
+    "keyword": "강남누전수리",
+    "title": "강남 누전수리, 사진 한 장으로 먼저 확인하세요",
+    "summary": "차단기가 자꾸 내려가거나 찌릿한 느낌이 들 때, 출장 전에 사진으로 확인하면 좋은 것들을 정리했어요.",
+    "readingMinutes": 4,
+    "image": "img/06-ceiling-exposed-wiring-before.jpg",
+    "imageAlt": "천장에 노출돼 있던 배선 점검 전 현장",
+    "url": "https://gangnam-electric.github.io/guide/gangnam-nujeon-repair/",
+    "related": ["nujeon", "chadangi", "consent", "check"]
+  }
+]

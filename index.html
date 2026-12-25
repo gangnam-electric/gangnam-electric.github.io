@@ -1795,6 +1795,11 @@
       .hero-grid { grid-template-columns: 1fr; gap: 44px; }
       .hero h1 { font-size: 38px; }
     }
+    @media (min-width: 1024px) and (max-width: 1199px) {
+      /* 1024~1199px: 메뉴 7개(가이드 포함)가 한 줄에 들어가도록 간격만 살짝 좁힘 */
+      .nav-links { gap: 16px; font-size: 15px; }
+      .nav-links a { white-space: nowrap; }
+    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .scroll-progress { display: none; }
@@ -1841,6 +1846,7 @@
         <a href="#process">이용 순서</a>
         <a href="#gallery">시공 갤러리</a>
         <a href="/log/">시공 일지</a>
+        <a href="/guide/">가이드</a>
         <a href="#photo-form">초간편 상담</a>
         <a href="#faq">자주 묻는 질문</a>
       </nav>
