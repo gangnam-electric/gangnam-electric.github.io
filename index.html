@@ -1849,6 +1849,281 @@
       /* 좁은 데스크톱(1024~1080px): v14에서 넓힌 히어로 간격(96px) 때문에 제목이 3줄로 꺾이지 않도록 간격만 이전 값 유지 */
       .hero-grid { gap: 64px; }
     }
+    /* v17 — 비포·애프터 '손으로 밀어 비교' 커튼 슬라이더 + 한 문장 현장 기록·스탬프 */
+    .ba-slider { cursor: default; }
+    .ba-slider .ba-mat { padding: 12px; }
+    .gallery-top .ba-slider:hover .ba-mat { transform: none; }
+    .ba-stage {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      border-radius: 4px;
+      overflow: hidden;
+      background: #E6EAEF;
+      --cut: 50%;
+      isolation: isolate;
+    }
+    .ba-pane { position: absolute; inset: 0; overflow: hidden; }
+    .ba-pane img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      aspect-ratio: auto;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 0;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .ba-pane-after { clip-path: inset(0 0 0 var(--cut)); z-index: 2; }
+    /* 기존 비교 사진(좌: 시공 전 / 우: 시공 후)에서 반쪽씩만 정확히 잘라 보여주는 크롭 — 없는 사진 합성 없음 */
+    .ba-pane-crop img { width: 218.18%; height: auto; top: -41.9%; }
+    .ba-pane-crop.ba-pane-before img { left: 0; right: auto; }
+    .ba-pane-crop.ba-pane-after img { left: auto; right: 0; }
+    .ba-tag {
+      position: absolute;
+      top: 12px;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1;
+      box-shadow: 0 2px 8px rgba(23, 32, 43, 0.18);
+      pointer-events: none;
+    }
+    .ba-tag-before { left: 12px; background: rgba(255, 255, 255, 0.94); color: #22364F; border: 1px solid #C9D3DE; }
+    .ba-tag-after { right: 12px; background: #22364F; color: #FFFFFF; border: 1px solid #22364F; }
+    .ba-curtain {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--cut);
+      width: 2px;
+      margin-left: -1px;
+      background: #FFFFFF;
+      box-shadow: 0 0 0 1px rgba(34, 54, 79, 0.16), 0 0 16px rgba(23, 32, 43, 0.28);
+      z-index: 4;
+      pointer-events: none;
+    }
+    .ba-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 46px;
+      height: 46px;
+      margin: -23px 0 0 -23px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 1.5px solid #C9D3DE;
+      box-shadow: 0 8px 20px rgba(34, 54, 79, 0.28);
+      display: grid;
+      place-items: center;
+      color: #22364F;
+    }
+    .ba-knob svg { display: block; width: 22px; height: 22px; }
+    .ba-range {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      -webkit-appearance: none;
+      appearance: none;
+      cursor: ew-resize;
+      touch-action: pan-y;
+    }
+    .ba-range::-webkit-slider-runnable-track { height: 100%; background: transparent; border: 0; }
+    .ba-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 1px; height: 100%; background: transparent; border: 0; box-shadow: none; }
+    .ba-range::-moz-range-track { height: 100%; background: transparent; border: 0; }
+    .ba-range::-moz-range-thumb { width: 1px; height: 100%; background: transparent; border: 0; border-radius: 0; }
+    .ba-range:focus-visible { outline: 3px solid #22364F; outline-offset: 2px; }
+    .ba-hint {
+      display: inline-flex;
+      align-items: center;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #22364F;
+    }
+    .plate-story {
+      margin: 12px auto 0;
+      max-width: 32em;
+      font-size: 16.5px;
+      font-weight: 500;
+      line-height: 1.78;
+      color: #46515E;
+      word-break: keep-all;
+    }
+    .plate-meta, .work-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 0;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid #DCE2E9;
+      background: #FFFFFF;
+      color: #46515E;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    .stamp svg { width: 13px; height: 13px; flex: none; }
+    .plate-full {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 32px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid #C9D3DE;
+      background: #F6F5F3;
+      color: #22364F;
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .plate-full:hover { background: #FFFFFF; border-color: #22364F; }
+    .plate-full:focus-visible { outline: 3px solid #22364F; outline-offset: 2px; }
+    .plate-full svg { width: 14px; height: 14px; }
+    .work-cap .work-story {
+      display: block;
+      margin-top: 8px;
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.7;
+      color: #46515E;
+      word-break: keep-all;
+    }
+    /* 시공 사진 카드: 두 열의 날짜·분류 스탬프가 같은 높이에 놓이도록 아래로 정렬 */
+    .work-frame { display: flex; flex-direction: column; }
+    .work-cap { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; }
+    .work-cap .work-meta { margin-top: auto; padding-top: 14px; }
+
+    /* v17 — #tips 저장용 4줄 요약 카드 (노르딕 스톤 #FFFFFF + #C9D3DE + #22364F) */
+    .save-card {
+      margin-top: 28px;
+      background: #FFFFFF;
+      border: 1.5px solid #C9D3DE;
+      border-radius: 16px;
+      padding: 22px 18px 18px;
+      box-shadow: 0 6px 20px rgba(34, 54, 79, 0.07);
+    }
+    .save-kicker {
+      display: inline-block;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #22364F;
+      background: #EEF2F6;
+      border-radius: 999px;
+      padding: 5px 12px;
+      margin-bottom: 10px;
+    }
+    .save-head h3 {
+      margin: 0 0 14px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 21px;
+      line-height: 1.42;
+      letter-spacing: 0.01em;
+      color: #17202B;
+      word-break: keep-all;
+    }
+    .save-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .save-list li {
+      display: grid;
+      grid-template-columns: 30px minmax(0, 1fr);
+      align-items: start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid #E3E8ED;
+      border-radius: 12px;
+      background: #FAFBFC;
+    }
+    .save-no {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #22364F;
+      color: #FFFFFF;
+      font-size: 14.5px;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .save-list p { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.58; color: #17202B; word-break: keep-all; }
+    .save-list p b { font-weight: 800; color: #22364F; }
+    .save-foot { margin: 12px 0 0; font-size: 14px; font-weight: 600; line-height: 1.6; color: #46515E; word-break: keep-all; }
+    .save-actions { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 16px; }
+    .save-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 0 18px;
+      border-radius: 12px;
+      font: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .save-btn svg { width: 18px; height: 18px; flex: none; }
+    .save-btn-primary { background: #22364F; color: #FFFFFF; border: 1.5px solid #22364F; box-shadow: 0 8px 18px rgba(34, 54, 79, 0.22); }
+    .save-btn-primary:hover { background: #182838; border-color: #182838; }
+    .save-btn-ghost { background: #FFFFFF; color: #22364F; border: 1.5px solid #C9D3DE; }
+    .save-btn-ghost:hover { border-color: #22364F; background: #F6F5F3; }
+    .save-btn:active { transform: translateY(1px) scale(0.99); }
+    .save-btn:focus-visible { outline: 3px solid #22364F; outline-offset: 2px; }
+    .save-toast {
+      min-height: 20px;
+      margin-top: 8px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 800;
+      color: #22364F;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .save-toast.is-on { opacity: 1; transform: none; }
+    @media (min-width: 560px) {
+      .save-actions { grid-template-columns: 1fr 1fr; }
+    }
+    @media (min-width: 760px) {
+      .save-card { margin-top: 40px; padding: 40px 44px 34px; }
+      .save-head h3 { font-size: 26px; margin-bottom: 24px; }
+      .save-list { grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+      .save-list li { padding: 12px 14px; }
+      .save-list p { font-size: 16.5px; }
+      .save-foot { margin-top: 18px; font-size: 14.5px; }
+      .save-actions { margin-top: 24px; max-width: 560px; gap: 10px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .scroll-progress { display: none; }
@@ -2002,27 +2277,63 @@
         <div class="sec-head">
           <span class="eyebrow">시공 기록</span>
           <h2 id="gallery-title">실제 시공 — 비포 · 애프터</h2>
-          <p>직접 작업한 현장 사진이에요. 사진을 누르면 크게 볼 수 있어요.</p>
+          <p>직접 작업한 현장 사진이에요. 사진을 좌우로 밀면 시공 전·후를 바로 비교할 수 있어요.</p>
         </div>
 
         <div class="ba-grid">
-          <figure class="ba-frame" data-full="assets/ba-outlet.jpg" data-cap="욕실 방우형 콘센트 교체 — 노후 콘센트 탈거 · 방수 커버 신설" role="button" tabindex="0">
+          <!-- v17 — 커튼 슬라이더: 기존 비교 사진(좌: 시공 전 / 우: 시공 후)을 반쪽씩 크롭해 밀어서 비교 -->
+          <figure class="ba-frame ba-slider">
             <div class="ba-mat">
-              <img src="assets/ba-outlet.jpg" alt="욕실 노후 콘센트를 탈거하고 방우형 방수 커버 콘센트로 교체한 비포·애프터 비교 사진" loading="lazy" decoding="async" />
+              <div class="ba-stage" style="--cut: 50%;">
+                <div class="ba-pane ba-pane-before ba-pane-crop">
+                  <img src="assets/ba-outlet.jpg" alt="욕실 벽의 누렇게 변색되고 테두리가 깨진 노후 콘센트 (시공 전)" loading="lazy" decoding="async" />
+                  <span class="ba-tag ba-tag-before" aria-hidden="true">시공 전</span>
+                </div>
+                <div class="ba-pane ba-pane-after ba-pane-crop">
+                  <img src="assets/ba-outlet.jpg" alt="덮개가 있는 방우형 콘센트로 새로 교체한 욕실 벽 (시공 후)" loading="lazy" decoding="async" />
+                  <span class="ba-tag ba-tag-after" aria-hidden="true">시공 후</span>
+                </div>
+                <div class="ba-curtain" aria-hidden="true"><span class="ba-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 7 L4 12 L9 17" /><path d="M15 7 L20 12 L15 17" /></svg></span></div>
+                <input class="ba-range" type="range" min="0" max="100" step="1" value="50" aria-label="욕실 방우형 콘센트 교체 — 시공 전과 후를 좌우로 밀어서 비교" aria-valuetext="시공 전 50%, 시공 후 50%" />
+              </div>
             </div>
             <figcaption class="plate">
               <b class="plate-title">욕실 방우형 콘센트 교체</b>
-              <span class="plate-line">노후 콘센트 탈거 · 방수 커버 신설</span>
+              <p class="plate-story">욕실 벽에서 누렇게 변색되고 테두리가 깨진 콘센트를 떼어 내고, 덮개가 있는 방우형 콘센트로 새로 달았어요.</p>
+              <div class="plate-meta">
+                <span class="stamp"><time datetime="2026-12-22">2026.12.22</time></span>
+                <span class="stamp">콘센트·스위치</span>
+                <span class="ba-hint" aria-hidden="true">← 밀어서 비교 →</span>
+                <button type="button" class="plate-full" data-full="assets/ba-outlet.jpg" data-cap="욕실 방우형 콘센트 교체 — 노후 콘센트 탈거 · 방수 커버 신설">크게 보기</button>
+              </div>
             </figcaption>
           </figure>
 
-          <figure class="ba-frame" data-full="assets/ba-ceiling.jpg" data-cap="천장 배선·조명 마감 시공 — 노출 배선 정리 · 천장 타공 및 배선 인출" role="button" tabindex="0">
+          <!-- v17 — 커튼 슬라이더: 시공 전·후를 따로 찍은 실제 현장 사진(일지 사진)을 밀어서 비교 -->
+          <figure class="ba-frame ba-slider">
             <div class="ba-mat">
-              <img src="assets/ba-ceiling.jpg" alt="콘크리트 천장 노출 배선을 정리하고 천장 타공 및 조명 배선 인출을 마친 비포·애프터 비교 사진" loading="lazy" decoding="async" />
+              <div class="ba-stage" style="--cut: 50%;">
+                <div class="ba-pane ba-pane-before">
+                  <img src="img/06-ceiling-exposed-wiring-before.jpg" alt="마감 전 콘크리트 천장에 얽혀 있던 노출 배선과 배관 (시공 전)" loading="lazy" decoding="async" />
+                  <span class="ba-tag ba-tag-before" aria-hidden="true">시공 전</span>
+                </div>
+                <div class="ba-pane ba-pane-after">
+                  <img src="img/07-ceiling-light-wiring-after.jpg" alt="천장 마감 후 조명 자리로 배선을 빼내 전구를 달아 불이 들어온 모습 (시공 후)" loading="lazy" decoding="async" />
+                  <span class="ba-tag ba-tag-after" aria-hidden="true">시공 후</span>
+                </div>
+                <div class="ba-curtain" aria-hidden="true"><span class="ba-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 7 L4 12 L9 17" /><path d="M15 7 L20 12 L15 17" /></svg></span></div>
+                <input class="ba-range" type="range" min="0" max="100" step="1" value="50" aria-label="천장 배선·조명 마감 시공 — 시공 전과 후를 좌우로 밀어서 비교" aria-valuetext="시공 전 50%, 시공 후 50%" />
+              </div>
             </div>
             <figcaption class="plate">
               <b class="plate-title">천장 배선·조명 마감 시공</b>
-              <span class="plate-line">노출 배선 정리 · 천장 타공 및 배선 인출</span>
+              <p class="plate-story">마감 전 콘크리트 천장에 얽혀 있던 노출 배선을 정리하고, 천장을 마감한 뒤 조명 자리를 타공해 배선을 빼냈어요.</p>
+              <div class="plate-meta">
+                <span class="stamp"><time datetime="2026-12-22">2026.12.22</time></span>
+                <span class="stamp">배선·조명</span>
+                <span class="ba-hint" aria-hidden="true">← 밀어서 비교 →</span>
+                <button type="button" class="plate-full" data-full="assets/ba-ceiling.jpg" data-cap="천장 배선·조명 마감 시공 — 노출 배선 정리 · 천장 타공 및 배선 인출">크게 보기</button>
+              </div>
             </figcaption>
           </figure>
         </div>
@@ -2032,28 +2343,56 @@
             <div class="work-mat">
               <img src="assets/hero-meter.jpg" alt="강남누전전기 작업자가 멀티미터 계측기로 벽면 콘센트 전압·누전을 점검하는 실제 현장 모습" loading="lazy" decoding="async" />
             </div>
-            <figcaption class="work-cap"><b>계측기 정밀 점검</b><span>작업 전 전압·누전부터 확인</span></figcaption>
+            <figcaption class="work-cap">
+              <b>계측기 정밀 점검</b>
+              <span class="work-story">작업 전에 계측기로 콘센트의 전압과 누전 여부부터 측정해요.</span>
+              <div class="work-meta">
+                <span class="stamp"><time datetime="2026-12-16">2026.12.16</time></span>
+                <span class="stamp">계측 점검</span>
+              </div>
+            </figcaption>
           </figure>
 
           <figure class="work-frame" data-full="assets/work-bath-outlet.jpg" data-cap="욕실 변기·수도 옆 타일 벽 방우형 콘센트 설치 완료" role="button" tabindex="0">
             <div class="work-mat">
               <img src="assets/work-bath-outlet.jpg" alt="욕실 변기·수도 옆 방우형 콘센트 설치 완료 사진" loading="lazy" decoding="async" />
             </div>
-            <figcaption class="work-cap"><b>방우형 콘센트 설치</b><span>욕실 타일 벽 마감</span></figcaption>
+            <figcaption class="work-cap">
+              <b>방우형 콘센트 설치</b>
+              <span class="work-story">세탁기·비데 호스가 지나가는 욕실 타일 벽에 방우형 콘센트를 새로 달았어요.</span>
+              <div class="work-meta">
+                <span class="stamp"><time datetime="2026-12-22">2026.12.22</time></span>
+                <span class="stamp">콘센트·스위치</span>
+              </div>
+            </figcaption>
           </figure>
 
           <figure class="work-frame" data-full="assets/work-switch.jpg" data-cap="벽면 스위치 매립함 해체 및 배선 상태 점검" role="button" tabindex="0">
             <div class="work-mat">
               <img src="assets/work-switch.jpg" alt="벽면 스위치 매립함과 내부 전선 점검 모습" loading="lazy" decoding="async" />
             </div>
-            <figcaption class="work-cap"><b>스위치 배선 점검</b><span>매립함 해체 후 내부 확인</span></figcaption>
+            <figcaption class="work-cap">
+              <b>스위치 배선 점검</b>
+              <span class="work-story">콘센트 박스 주변 벽의 그을음 흔적을 확인하고, 벽 스위치를 떼어 안쪽 배선 상태를 살폈어요.</span>
+              <div class="work-meta">
+                <span class="stamp"><time datetime="2026-12-22">2026.12.22</time></span>
+                <span class="stamp">콘센트·스위치</span>
+              </div>
+            </figcaption>
           </figure>
 
           <figure class="work-frame" data-full="assets/work-ceiling-worker.jpg" data-cap="천장 배선 및 조명 설치 현장 작업" role="button" tabindex="0">
             <div class="work-mat">
               <img src="assets/work-ceiling-worker.jpg" alt="천장 배선과 조명을 마감 작업 중인 작업자" loading="lazy" decoding="async" />
             </div>
-            <figcaption class="work-cap"><b>천장 조명 작업</b><span>천장 배선·조명 마감 현장</span></figcaption>
+            <figcaption class="work-cap">
+              <b>천장 조명 작업</b>
+              <span class="work-story">천장 마감 후 조명 자리로 배선을 빼내고, 전구를 달아 불이 들어오는 것까지 확인했어요.</span>
+              <div class="work-meta">
+                <span class="stamp"><time datetime="2026-12-22">2026.12.22</time></span>
+                <span class="stamp">배선·조명</span>
+              </div>
+            </figcaption>
           </figure>
         </div>
       </div>
@@ -2491,6 +2830,32 @@
             </ol>
           </div>
         </div>
+
+        <!-- v17 — 4줄 저장 요약 카드 + 가족에게 보내기 / 저장·복사 -->
+        <div class="save-card" role="region" aria-labelledby="save-card-title">
+          <div class="save-head">
+            <span class="save-kicker">저장용 요약</span>
+            <h3 id="save-card-title">차단기가 내려갔을 때, 이 4가지만 확인하세요</h3>
+          </div>
+          <ol class="save-list">
+            <li><span class="save-no" aria-hidden="true">1</span><p>전열기구·온수매트 플러그를 <b>하나씩 뽑아요.</b></p></li>
+            <li><span class="save-no" aria-hidden="true">2</span><p>다른 방 플러그도 <b>같이 뽑아봐요.</b></p></li>
+            <li><span class="save-no" aria-hidden="true">3</span><p>그래도 안 되면 <b>억지로 올리지 말고</b> 차단기를 내려둬요.</p></li>
+            <li><span class="save-no" aria-hidden="true">4</span><p>탄 냄새·그을음·뜨거운 곳이 있으면 <b>다시 켜지 말고</b> 연락해요.</p></li>
+          </ol>
+          <p class="save-foot">연기나 불이 보이면 119에 먼저 신고하세요. · 강남누전전기 · gangnam-electric.github.io</p>
+          <div class="save-actions">
+            <button type="button" class="save-btn save-btn-primary" id="save-share">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12" /><path d="M8 7l4-4 4 4" /><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7" /></svg>
+              가족에게 보내기
+            </button>
+            <button type="button" class="save-btn save-btn-ghost" id="save-copy">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a1 1 0 0 1 1-1h10" /></svg>
+              저장·복사
+            </button>
+          </div>
+          <p class="save-toast" id="save-toast" role="status" aria-live="polite"></p>
+        </div>
       </div>
     </section>
 
@@ -2819,6 +3184,88 @@
     lbClose.addEventListener('click', closeLb);
     lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLb(); });
+
+    // v17 — 비포·애프터 '손으로 밀어 비교' 커튼 슬라이더 (터치·마우스·키보드 range 하나로 동작)
+    document.querySelectorAll('.ba-slider').forEach((fig) => {
+      const stage = fig.querySelector('.ba-stage');
+      const range = fig.querySelector('.ba-range');
+      if (!stage || !range) return;
+      const apply = () => {
+        const v = Math.max(0, Math.min(100, Number(range.value) || 0));
+        stage.style.setProperty('--cut', v + '%');
+        range.setAttribute('aria-valuetext', '시공 전 ' + v + '%, 시공 후 ' + (100 - v) + '%');
+      };
+      range.addEventListener('input', apply);
+      range.addEventListener('change', apply);
+      apply();
+    });
+
+    // v17 — 4줄 저장 요약 카드: '가족에게 보내기'(공유 시트 → 미지원 시 복사) · '저장·복사'
+    (function () {
+      const shareBtn = document.getElementById('save-share');
+      const copyBtn = document.getElementById('save-copy');
+      const toast = document.getElementById('save-toast');
+      if (!shareBtn || !copyBtn || !toast) return;
+      const SHARE_TITLE = '차단기가 내려갔을 때, 이 4가지만 확인하세요 — 강남누전전기';
+      const SHARE_BODY = [
+        '차단기가 내려갔을 때, 이 4가지만 확인하세요.',
+        '',
+        '1. 전열기구·온수매트 플러그를 하나씩 뽑아요.',
+        '2. 다른 방 플러그도 같이 뽑아봐요.',
+        '3. 그래도 안 되면 억지로 올리지 말고 차단기를 내려둬요.',
+        '4. 탄 냄새·그을음·뜨거운 곳이 있으면 다시 켜지 말고 연락해요.',
+        '',
+        '연기나 불이 보이면 119에 먼저 신고하세요.',
+        '24시간 AI기사 상담 070-5277-6558'
+      ].join('\n');
+      const SHARE_URL = 'https://gangnam-electric.github.io/';
+      let toastTimer = 0;
+      const showToast = (msg) => {
+        toast.textContent = msg;
+        toast.classList.add('is-on');
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => toast.classList.remove('is-on'), 2400);
+      };
+      const copyText = async () => {
+        const full = SHARE_BODY + '\n' + SHARE_URL;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(full);
+            return true;
+          }
+        } catch (_) {}
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = full;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-1000px';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, ta.value.length);
+          const ok = document.execCommand('copy');
+          ta.remove();
+          return ok;
+        } catch (_) { return false; }
+      };
+      const copyAndToast = async () => {
+        const ok = await copyText();
+        showToast(ok ? '복사했어요' : '복사가 안 됐어요. 화면을 길게 눌러 복사해 주세요.');
+      };
+      shareBtn.addEventListener('click', async () => {
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: SHARE_TITLE, text: SHARE_BODY, url: SHARE_URL });
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+        await copyAndToast();
+      });
+      copyBtn.addEventListener('click', copyAndToast);
+    })();
 
     // 초간편 폼상담: 사진 고르기·미리보기, 접수(FormSubmit) 또는 문자 예비 전송
     const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
@@ -3216,7 +3663,7 @@
         const selector = [
           '.sec-head', '.sx-card', '.check-link', '.sx-more',
           '.step', '.standards', '.std-card', '.ba-frame', '.work-frame',
-          '.mid-cta-card', '.note-card', '.info-card', '.form-card', '.calm-vignette', '.interlude-art', '.faq-item'
+          '.mid-cta-card', '.note-card', '.save-card', '.info-card', '.form-card', '.calm-vignette', '.interlude-art', '.faq-item'
         ].join(', ');
         const targets = Array.prototype.slice.call(document.querySelectorAll(selector));
         if (!targets.length) return;
