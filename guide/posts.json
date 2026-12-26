@@ -1,5 +1,18 @@
 [
   {
+    "slug": "electric-shock-prevention",
+    "date": "2026-12-27",
+    "category": "전기 안전",
+    "keyword": "감전 예방",
+    "title": "감전 예방, 젖은 손으로 플러그를 만지기 전에 확인하세요",
+    "summary": "젖은 손으로 플러그를 만지거나 물이 튀는 곳의 콘센트를 그대로 쓰면 감전 위험이 커져요. 감전 예방을 위해 평소에 확인할 것과 119·한전 123에 연락할 기준, 욕실 방우형 콘센트 교체 사례를 정리했어요.",
+    "readingMinutes": 5,
+    "image": "img/01-bathroom-waterproof-outlet-before-after.jpg",
+    "imageAlt": "변색·파손된 욕실 콘센트를 덮개 있는 방우형 콘센트로 교체한 작업 전후",
+    "url": "https://gangnam-electric.github.io/guide/electric-shock-prevention/",
+    "related": ["consent", "chadangi", "nujeon", "check", "log"]
+  },
+  {
     "slug": "winter-heating-appliances",
     "date": "2026-12-26",
     "category": "겨울 전기 안전",
