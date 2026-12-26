@@ -1162,7 +1162,7 @@
     }
     .area-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 1fr);
       gap: 10px;
       margin: 0;
     }
@@ -1173,7 +1173,6 @@
       border-radius: 12px;
       background: #FAFBFC;
     }
-    .area-cell.area-wide { grid-column: 1 / -1; }
     .area-cell dt {
       margin: 0 0 4px;
       font-size: 13.5px;
@@ -1675,8 +1674,7 @@
       #area { padding: 92px 0 104px; }
       .area-card { padding: 28px 30px 26px; }
       .area-title { font-size: 24px; margin-bottom: 20px; }
-      .area-grid { grid-template-columns: 0.78fr 0.78fr 1.28fr 1.36fr; gap: 12px; }
-      .area-cell.area-wide { grid-column: auto; }
+      .area-grid { grid-template-columns: 0.74fr 1.44fr 1.32fr; gap: 12px; }
       .area-cell { padding: 14px 18px; }
       .area-cell dd { font-size: 17px; }
       .pf-grid { grid-template-columns: 1fr 1fr; gap: 22px; }
@@ -3121,7 +3119,7 @@
       </div>
     </section>
 
-    <!-- v18 — 출장 지역 · 운영 안내: 맨 아래(푸터 바로 위)로 이동하고 2×2 컴팩트 요약 카드로 축약 -->
+    <!-- v18 — 출장 지역 · 운영 안내: 맨 아래(푸터 바로 위)로 이동, 활동 거점 셀 제거 후 3셀 컴팩트 요약 카드 -->
     <section id="area" aria-labelledby="area-title">
       <div class="wrap">
         <div class="area-card">
@@ -3132,14 +3130,10 @@
               <dd>24시간·연중무휴</dd>
             </div>
             <div class="area-cell">
-              <dt>활동 거점</dt>
-              <dd>강남구 삼성동</dd>
-            </div>
-            <div class="area-cell area-wide">
               <dt>출장 지역</dt>
               <dd>강남·서초·서대문 중심 서울 전 지역 <span class="area-note">(인근 경기 협의)</span></dd>
             </div>
-            <div class="area-cell area-wide">
+            <div class="area-cell">
               <dt>연락처</dt>
               <dd><span class="area-nowrap"><a href="tel:050406592476">0504-0659-2476</a><span class="area-sep">·</span></span> <span class="area-nowrap">AI기사 <a href="tel:07052776558">070-5277-6558</a></span></dd>
             </div>
