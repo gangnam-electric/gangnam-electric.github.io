@@ -1137,7 +1137,7 @@
       border: 1.5px solid var(--stone-line);
       border-radius: 16px;
       box-shadow: 0 6px 20px rgba(34, 54, 79, 0.07);
-      padding: 22px 18px 20px;
+      padding: 22px 18px 18px;
     }
     .area-title {
       display: flex;
@@ -1188,58 +1188,53 @@
       color: var(--stone-ink);
       word-break: keep-all;
     }
-    /* v18 후속 — #area 카드 하단: 번호 없이 상담으로 이어지는 가벼운 한 줄 링크(딥 네이비 + 얇은 구분점, hover 밑줄) */
+    /* v18 후속 — #area 카드 하단: 의미 없는 화살표 없이 50:50 대칭 2열 + 중앙 세로 헤어라인 1개, 미술관 캡션처럼 한 덩어리(딥 네이비, hover에만 차분한 오렌지 밑줄) */
     .area-links {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      gap: 0 28px;
-      margin: 14px 4px 0;
-      padding: 0;
-      font-size: 15.5px;
-      font-weight: 700;
+      column-gap: 14px;
+      text-align: center;
+      margin: 18px 0 0;
+      padding: 16px 0 0;
+      border-top: 1px solid #EEF1F4;
+      font-size: 14.5px;
+      font-weight: 600;
       line-height: 1.5;
-      letter-spacing: 0.01em;
+      letter-spacing: -0.01em;
       color: var(--stone-navy);
+    }
+    .area-links-sep {
+      display: block;
+      width: 1px;
+      height: 14px;
+      background: #DCE2E8;
+      border-radius: 1px;
     }
     .area-links a {
       position: relative;
       display: inline-block;
-      padding: 7px 0;
+      justify-self: center;
+      padding: 6px 4px;
       color: var(--stone-navy);
       text-decoration: underline;
       text-decoration-thickness: 1px;
       text-decoration-color: transparent;
       text-underline-offset: 5px;
       white-space: nowrap;
-      transition: text-decoration-color 0.14s ease, color 0.14s ease;
-    }
-    .area-links a::after {
-      content: "→";
-      display: inline-block;
-      margin-left: 6px;
-      font-weight: 600;
-      transition: transform 0.16s ease;
-    }
-    .area-links a + a::before {
-      content: "·";
-      position: absolute;
-      left: -16px;
-      top: 7px;
-      color: var(--stone-line);
-      font-weight: 400;
-      text-decoration: none;
-      pointer-events: none;
+      transition: color 0.16s ease, text-decoration-color 0.16s ease;
     }
     .area-links a:hover,
     .area-links a:focus-visible {
       color: var(--stone-navy-deep);
-      text-decoration-color: var(--stone-navy);
-      text-decoration-thickness: 1.5px;
+      text-decoration-color: var(--stone-accent);
+      text-decoration-thickness: 1px;
     }
-    .area-links a:hover::after,
-    .area-links a:focus-visible::after { transform: translateX(3px); }
     .area-links a:focus-visible { outline: 3px solid var(--stone-navy); outline-offset: 2px; border-radius: 4px; }
+    /* 아주 좁은 폰(360px 이하): 2열 대칭을 깨지 않고 한 줄에 들어가도록 간격·글자만 미세 조정 */
+    @media (max-width: 360px) {
+      .area-links { column-gap: 8px; font-size: 13.5px; }
+    }
 
     /* Contact band & forms */
     .contact-band {
@@ -1712,12 +1707,12 @@
       .btn-mint { width: auto; }
       .note-card { grid-template-columns: 1.55fr 1fr; gap: 40px; padding: 40px 36px; }
       #area { padding: 92px 0 104px; }
-      .area-card { padding: 28px 30px 26px; }
+      .area-card { padding: 28px 30px 22px; }
       .area-title { font-size: 24px; margin-bottom: 20px; }
       .area-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
       .area-cell { padding: 14px 18px; }
       .area-cell dd { font-size: 17px; }
-      .area-links { margin: 18px 6px 0; gap: 0 32px; font-size: 16px; }
+      .area-links { margin: 20px 0 0; padding-top: 18px; column-gap: 22px; font-size: 15px; }
       .pf-grid { grid-template-columns: 1fr 1fr; gap: 22px; }
       .pf-grid .field-full { grid-column: 1 / -1; }
       .form-card { padding: 40px; }
@@ -3160,7 +3155,7 @@
       </div>
     </section>
 
-    <!-- v18 — 출장 지역 · 운영 안내: 맨 아래(푸터 바로 위)로 이동, 활동 거점·연락처 셀 제거 후 2셀 컴팩트 요약 카드 + 카드 하단 가벼운 상담 링크 한 줄 -->
+    <!-- v18 — 출장 지역 · 운영 안내: 맨 아래(푸터 바로 위)로 이동, 활동 거점·연락처 셀 제거 후 2셀 컴팩트 요약 카드 + 카드 하단 50:50 대칭 상담 캡션(중앙 헤어라인 구분선, 화살표 없음) -->
     <section id="area" aria-labelledby="area-title">
       <div class="wrap">
         <div class="area-card">
@@ -3177,6 +3172,7 @@
           </dl>
           <p class="area-links">
             <a href="tel:07052776558">AI기사 전화 상담</a>
+            <span class="area-links-sep" aria-hidden="true"></span>
             <a href="#photo-form">초간편 상담</a>
           </p>
         </div>
