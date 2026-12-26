@@ -185,6 +185,8 @@
      *   그림: 선 #1B3B2E(딥 포레스트)·#2E6B52(세이지)·#24302B(웜 차콜) + 채움 #DCE8E1(라이트 세이지)·#EAE4D7(웜 샌드)·#FFFDF9
      * v14(미술관 여백): 장식 번호·라벨(그림 plate 번호·시공 plate 번호·섹션 번호 접두사) 제거, 섹션·인터루드·매트·그리드 간격 확대,
      *   이용 순서 01~04는 큰 숫자 → 작은 세이지 인덱스로 낮춤, 폼 번호 원은 옅은 외곽선으로. 글자 크기·자간·행간(타이포)은 그대로.
+     * v18(여백 정리): 전등 인터루드 위·아래 가로선 프레임 제거 + 작품 여백 확대(배경은 인접 섹션과 이어지는 그라데이션),
+     *   '최근 시공 일지' 메인에서 숨김(hidden 속성, <!-- latest --> 마커·자동 생성 블록은 그대로), 출장 지역·운영 안내는 맨 아래 푸터 위로 이동해 2×2 컴팩트 요약 카드로 축약.
      * v8(가독성·생동감): 제목 Pretendard Bold/ExtraBold 통일, 본문 17px(모바일 16px)·행간 1.82·자간 0.02em,
      *   스크롤 진행 헤어라인·스크롤 등장(reveal)·은은한 숨쉬는 모션(floatGentle·blobDrift·sheen·heroBreath).
      */
@@ -569,7 +571,7 @@
     }
     #gallery { background: var(--bg); }
     #tips { background: var(--bg-alt); border-top: 1.5px solid var(--line); border-bottom: 1.5px solid var(--line); }
-    #area { background: var(--bg); }
+    #area { background: var(--bg); padding: 64px 0 76px; }
     #contact.contact-band { background: var(--bg-alt); }
     #faq { background: var(--bg); }
     .sec-head { margin-bottom: 52px; }
@@ -817,7 +819,7 @@
     .process-band {
       background: var(--bg-alt);
       border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
+      border-bottom: 0; /* v18: 아래 전등 인터루드와의 가로선 프레임 제거 */
     }
     .steps {
       list-style: none;
@@ -1021,6 +1023,8 @@
 
     /* 자동 생성되는 '최근 시공 일지' 블록(ge-latest)을 페이지 톤에 맞춤 (블록 내용은 건드리지 않음) */
     body .ge-latest { background: var(--bg-alt); border-top: 1.5px solid var(--line); border-bottom: 1.5px solid var(--line); padding: 92px 0; }
+    /* v18: 사장님 지시로 메인에서 '최근 시공 일지' 블록 숨김 — 자동 생성 블록은 hidden 속성으로만 감춤(마커·내용 보존) */
+    body .ge-latest[hidden] { display: none !important; }
     body .ge-latest .ge-wrap { max-width: var(--max); padding: 0 20px; }
     body .ge-latest h2 { margin: 0 0 14px; font-family: var(--font-display); font-weight: 800; font-size: 29px; line-height: 1.42; letter-spacing: 0.01em; color: var(--ink); }
     body .ge-latest .ge-sub { margin: 0 0 36px; font-size: 17px; font-weight: 500; line-height: 1.8; color: var(--muted); }
@@ -1127,37 +1131,110 @@
     .note-side li { margin-bottom: 10px; }
     .note-side li:last-child { margin-bottom: 0; }
 
-    /* 출장 지역 · 운영 안내 */
-    .info-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
-    .info-card {
-      background: var(--surface);
-      border: 1.5px solid var(--line);
-      border-radius: 12px;
-      box-shadow: 0 2px 12px rgba(27, 59, 46, 0.07);
-      padding: 28px 24px;
+    /* v18 — 출장 지역 · 운영 안내: 맨 아래(푸터 위) 컴팩트 요약 카드 (노르딕 스톤 #FFFFFF·#C9D3DE·#22364F) */
+    .area-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--stone-line);
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(34, 54, 79, 0.07);
+      padding: 22px 18px 18px;
     }
-    .info-card h3 {
+    .area-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       margin: 0 0 16px;
       font-family: var(--font-display);
       font-weight: 800;
-      font-size: 23px;
-      line-height: 1.42;
+      font-size: 21px;
+      line-height: 1.4;
       letter-spacing: 0.01em;
-      color: var(--ink);
+      color: var(--stone-ink);
+      word-break: keep-all;
     }
-    .info-rows { margin: 0; padding: 0; list-style: none; }
-    .info-rows li {
-      display: flex;
-      justify-content: space-between;
-      gap: 18px;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--line);
-      font-size: 16.5px;
-      line-height: 1.7;
+    .area-title::before {
+      content: "";
+      width: 5px;
+      height: 20px;
+      flex: 0 0 5px;
+      border-radius: 999px;
+      background: var(--stone-accent);
     }
-    .info-rows li:last-child { border-bottom: none; }
-    .info-rows .k { color: var(--muted); flex-shrink: 0; }
-    .info-rows .v { color: var(--ink); font-weight: 700; text-align: right; }
+    .area-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+      margin: 0;
+    }
+    .area-cell {
+      margin: 0;
+      padding: 12px 14px;
+      border: 1px solid #E3E8ED;
+      border-radius: 12px;
+      background: #FAFBFC;
+    }
+    .area-cell dt {
+      margin: 0 0 4px;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--stone-muted);
+    }
+    .area-cell dd {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.5;
+      color: var(--stone-ink);
+      word-break: keep-all;
+    }
+    /* v18 후속 — #area 카드 하단: 의미 없는 화살표 없이 50:50 대칭 2열 + 중앙 세로 헤어라인 1개, 미술관 캡션처럼 한 덩어리(딥 네이비, hover에만 차분한 오렌지 밑줄) */
+    .area-links {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      column-gap: 14px;
+      text-align: center;
+      margin: 18px 0 0;
+      padding: 16px 0 0;
+      border-top: 1px solid #EEF1F4;
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      color: var(--stone-navy);
+    }
+    .area-links-sep {
+      display: block;
+      width: 1px;
+      height: 14px;
+      background: #DCE2E8;
+      border-radius: 1px;
+    }
+    .area-links a {
+      position: relative;
+      display: inline-block;
+      justify-self: center;
+      padding: 6px 4px;
+      color: var(--stone-navy);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-decoration-color: transparent;
+      text-underline-offset: 5px;
+      white-space: nowrap;
+      transition: color 0.16s ease, text-decoration-color 0.16s ease;
+    }
+    .area-links a:hover,
+    .area-links a:focus-visible {
+      color: var(--stone-navy-deep);
+      text-decoration-color: var(--stone-accent);
+      text-decoration-thickness: 1px;
+    }
+    .area-links a:focus-visible { outline: 3px solid var(--stone-navy); outline-offset: 2px; border-radius: 4px; }
+    /* 아주 좁은 폰(360px 이하): 2열 대칭을 깨지 않고 한 줄에 들어가도록 간격·글자만 미세 조정 */
+    @media (max-width: 360px) {
+      .area-links { column-gap: 8px; font-size: 13.5px; }
+    }
 
     /* Contact band & forms */
     .contact-band {
@@ -1165,6 +1242,8 @@
       border-top: 1.5px solid var(--line);
       border-bottom: 1.5px solid var(--line);
     }
+    /* v18: #tips와 #contact 사이 빈 인터루드 제거(출장 안내를 맨 아래로 옮김) — 같은 교차 배경이 이어지므로 #tips 아래 선 하나만 남김 */
+    #tips + .contact-band { border-top: 0; }
     /* (v16) #contact의 큰 AI기사 카드·안심번호 박스는 중복이라 삭제 — 히어로·하단 고정 바·푸터에 같은 안내가 있음 */
 
     .form-card {
@@ -1627,8 +1706,13 @@
       .mid-cta h2 { font-size: 30px; }
       .btn-mint { width: auto; }
       .note-card { grid-template-columns: 1.55fr 1fr; gap: 40px; padding: 40px 36px; }
-      .info-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
-      .info-card { padding: 34px 30px; }
+      #area { padding: 92px 0 104px; }
+      .area-card { padding: 28px 30px 22px; }
+      .area-title { font-size: 24px; margin-bottom: 20px; }
+      .area-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .area-cell { padding: 14px 18px; }
+      .area-cell dd { font-size: 17px; }
+      .area-links { margin: 20px 0 0; padding-top: 18px; column-gap: 22px; font-size: 15px; }
       .pf-grid { grid-template-columns: 1fr 1fr; gap: 22px; }
       .pf-grid .field-full { grid-column: 1 / -1; }
       .form-card { padding: 40px; }
@@ -1735,7 +1819,8 @@
     /* v10 — 미술관 복도 같은 '섹션 사이 숨 쉬는 여백(인터루드)',
        그림으로 꽉 채우지 않고 비움 ↔ 은은한 한 줄의 리듬으로 눈이 쉬어 가게 */
     .interlude-breath {
-      background: var(--bg-alt);
+      /* v18: 앞 섹션(--bg)에서 뒷 섹션(--bg-alt)으로 딱 끊기지 않고 스며드는 배경 */
+      background: linear-gradient(180deg, var(--bg) 0%, var(--bg-alt) 100%);
       padding: 44px 0 52px;
       display: flex;
       align-items: center;
@@ -1750,8 +1835,11 @@
       opacity: 0.8;
     }
     .interlude-gallery {
-      background: var(--bg);
-      padding: 80px 0 0;
+      /* v18: 위·아래 가로선 프레임 제거 — 앞 섹션(--bg-alt)의 은은한 빛 번짐을 이어받아 --bg로 스며들고, 아래 mid-cta(--bg)와 자연스럽게 연결 */
+      background:
+        radial-gradient(560px 320px at 8% 0%, rgba(234, 228, 215, 0.65) 0%, rgba(234, 228, 215, 0) 70%),
+        linear-gradient(180deg, var(--bg-alt) 0%, var(--bg) 62%, var(--bg) 100%);
+      padding: 104px 0 116px;
       text-align: center;
     }
     .interlude-gallery .interlude-inner {
@@ -1767,7 +1855,7 @@
     }
     .interlude-art .il-glow { transform-box: fill-box; transform-origin: 50% 50%; animation: bulbGlowPulse 7s ease-in-out infinite; }
     .interlude-cap {
-      margin: 30px auto 0;
+      margin: 42px auto 0;
       max-width: 26em;
       font-size: 15.5px;
       font-weight: 500;
@@ -1776,7 +1864,6 @@
       color: var(--muted);
       word-break: keep-all;
     }
-    .interlude-quiet { background: var(--bg); height: 56px; }
     .interlude-breath + #process.process-band { border-top: 0; }
     #gallery { padding-top: 96px; }
 
@@ -1804,10 +1891,9 @@
       .calm-vignette { margin-top: 112px; }
       .interlude-breath { padding: 72px 0 88px; }
       .interlude-breath .interlude-hair { width: 56px; }
-      .interlude-gallery { padding: 128px 0 0; }
+      .interlude-gallery { padding: 152px 0 168px; }
       .interlude-art { width: 288px; }
-      .interlude-cap { margin-top: 36px; font-size: 17px; }
-      .interlude-quiet { height: 128px; }
+      .interlude-cap { margin-top: 52px; font-size: 17px; }
       #gallery { padding-top: 128px; }
     }
 
@@ -1817,9 +1903,6 @@
       .topbar { display: none; }
       .hero-trust-inner { flex-direction: column; row-gap: 6px; }
       .hero-trust-inner span + span { border-left: 0; }
-      /* 좁은 화면에서는 운영 안내를 항목명 한 줄 → 값 한 줄로 쌓아 읽기 쉽게 */
-      .info-rows li { flex-direction: column; gap: 2px; }
-      .info-rows .v { text-align: left; }
     }
     @media (max-width: 420px) {
       /* 좁은 폰(360px 등): 헤더 한 줄이 넘치지 않게 브랜드 부제만 접고 버튼을 다듬음 */
@@ -2778,9 +2861,10 @@
       </div>
     </div>
 
+<!-- v18(2026-12-26) 사장님 지시: 메인에서 '최근 시공 일지' 블록은 보이지 않게 숨김 — 아래 section의 hidden 속성 유지(마커·내용은 그대로, /log/는 별도) -->
 <!-- latest:start (tools/build_log.py 자동 생성, 직접 수정 금지) -->
     <style>.ge-latest{padding:56px 0;background:#F4F6F9}.ge-latest .ge-wrap{max-width:1100px;margin:0 auto;padding:0 20px}.ge-latest h2{margin:0 0 6px;color:#082A4E}.ge-latest .ge-sub{margin:0 0 20px;color:#4B5563}.ge-latest .ge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}.ge-latest .ge-card{display:block;background:#fff;border-radius:14px;overflow:hidden;text-decoration:none;color:#111827;box-shadow:0 1px 3px rgba(8,42,78,.08)}.ge-latest .ge-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.ge-latest .ge-card div{padding:14px 16px}.ge-latest time{font-size:13px;color:#4B5563}.ge-latest h3{margin:4px 0 6px;font-size:18px;color:#082A4E}.ge-latest .ge-card p{margin:0;font-size:14px;color:#4B5563}.ge-latest .ge-more{display:inline-block;margin-top:18px;font-weight:700;color:#F58A07;text-decoration:none}.ge-latest a:focus-visible{outline:3px solid #F58A07;outline-offset:2px}</style>
-    <section class="ge-latest" aria-labelledby="ge-latest-h"><div class="ge-wrap"><h2 id="ge-latest-h">최근 시공 일지</h2><p class="ge-sub">직접 작업한 현장을 사진과 함께 기록해요.</p><div class="ge-grid"><a class="ge-card" href="/log/bathroom-waterproof-outlet/"><img src="/img/01-bathroom-waterproof-outlet-before-after.jpg" alt="욕실 방우형 콘센트 교체 시공 사진" loading="lazy" decoding="async"><div><time datetime="2026-12-22">2026.12.22 · 콘센트·스위치</time><h3>욕실 방우형 콘센트 교체</h3><p>욕실 벽의 노후 콘센트를 떼어 내고 덮개가 있는 방우형(방수 커버) 콘센트로 새로 달았어요.</p></div></a><a class="ge-card" href="/log/ceiling-wiring-lighting/"><img src="/img/06-ceiling-exposed-wiring-before.jpg" alt="천장 노출 배선 정리와 조명 마감 시공 사진" loading="lazy" decoding="async"><div><time datetime="2026-12-22">2026.12.22 · 배선·조명</time><h3>천장 노출 배선 정리와 조명 마감</h3><p>천장에 노출돼 있던 배선을 정리하고, 천장 마감 후 조명 자리를 타공해 배선을 빼냈어요.</p></div></a><a class="ge-card" href="/log/scorched-outlet-switch/"><img src="/img/09-old-outlet-box-replacement.jpg" alt="그을린 콘센트 박스와 벽 스위치 점검 시공 사진" loading="lazy" decoding="async"><div><time datetime="2026-12-22">2026.12.22 · 콘센트·스위치</time><h3>그을린 콘센트 박스와 벽 스위치 점검</h3><p>콘센트·스위치를 떼어 박스 안쪽 배선 상태를 확인하는 작업이에요. 콘센트 박스 주변에는 그을음 흔적이 남아 있었어요.</p></div></a></div><a class="ge-more" href="/log/">시공 일지 전체 보기 →</a></div></section>
+    <section class="ge-latest" hidden aria-labelledby="ge-latest-h"><div class="ge-wrap"><h2 id="ge-latest-h">최근 시공 일지</h2><p class="ge-sub">직접 작업한 현장을 사진과 함께 기록해요.</p><div class="ge-grid"><a class="ge-card" href="/log/bathroom-waterproof-outlet/"><img src="/img/01-bathroom-waterproof-outlet-before-after.jpg" alt="욕실 방우형 콘센트 교체 시공 사진" loading="lazy" decoding="async"><div><time datetime="2026-12-22">2026.12.22 · 콘센트·스위치</time><h3>욕실 방우형 콘센트 교체</h3><p>욕실 벽의 노후 콘센트를 떼어 내고 덮개가 있는 방우형(방수 커버) 콘센트로 새로 달았어요.</p></div></a><a class="ge-card" href="/log/ceiling-wiring-lighting/"><img src="/img/06-ceiling-exposed-wiring-before.jpg" alt="천장 노출 배선 정리와 조명 마감 시공 사진" loading="lazy" decoding="async"><div><time datetime="2026-12-22">2026.12.22 · 배선·조명</time><h3>천장 노출 배선 정리와 조명 마감</h3><p>천장에 노출돼 있던 배선을 정리하고, 천장 마감 후 조명 자리를 타공해 배선을 빼냈어요.</p></div></a><a class="ge-card" href="/log/scorched-outlet-switch/"><img src="/img/09-old-outlet-box-replacement.jpg" alt="그을린 콘센트 박스와 벽 스위치 점검 시공 사진" loading="lazy" decoding="async"><div><time datetime="2026-12-22">2026.12.22 · 콘센트·스위치</time><h3>그을린 콘센트 박스와 벽 스위치 점검</h3><p>콘센트·스위치를 떼어 박스 안쪽 배선 상태를 확인하는 작업이에요. 콘센트 박스 주변에는 그을음 흔적이 남아 있었어요.</p></div></a></div><a class="ge-more" href="/log/">시공 일지 전체 보기 →</a></div></section>
     <!-- latest:end -->
 
     <!-- 중간 배너 -->
@@ -2859,46 +2943,7 @@
       </div>
     </section>
 
-    <section id="area" aria-labelledby="area-title">
-      <div class="wrap">
-        <div class="sec-head">
-          <span class="eyebrow">출장 안내</span>
-          <h2 id="area-title">출장 지역 · 운영 안내</h2>
-          <p>강남·서초·서대문 중심으로 서울 전 지역에 출장합니다.</p>
-        </div>
-
-        <div class="info-grid">
-          <div class="info-card">
-            <h3>운영 및 상담 안내</h3>
-            <ul class="info-rows">
-              <li><span class="k">운영시간</span><span class="v">매일 00:00 – 24:00 (24시간·연중무휴)</span></li>
-              <li><span class="k">활동 거점</span><span class="v">서울특별시 강남구 삼성동</span></li>
-              <li><span class="k">출장 지역</span><span class="v">강남·서초·서대문 중심 서울 전 지역</span></li>
-              <li><span class="k">인근 경기</span><span class="v">일정 맞으면 방문 가능</span></li>
-              <li><span class="k">안심번호</span><span class="v">0504-0659-2476</span></li>
-              <li><span class="k">AI기사 상담 전화</span><span class="v">070-5277-6558 (24시간 언제든)</span></li>
-              <li><span class="k">예약 방식</span><span class="v">사장님 확인 후 확정 (30분 단위·당일 가능)</span></li>
-            </ul>
-          </div>
-
-          <div class="info-card">
-            <h3>사업자 인증 정보</h3>
-            <ul class="info-rows">
-              <li><span class="k">상호명</span><span class="v">요정랜드 주식회사</span></li>
-              <li><span class="k">대표자명</span><span class="v">황충범</span></li>
-              <li><span class="k">사업자등록번호</span><span class="v">396-88-02722</span></li>
-              <li><span class="k">통신판매신고</span><span class="v">2024-서울용산-0771</span></li>
-              <li><span class="k">사업장 소재지</span><span class="v">서울특별시 용산구 녹사평대로26길 90-5</span></li>
-              <li><span class="k">인증 상태</span><span class="v">사업자 등록 확인 완료</span></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- v10 — 숨 쉬는 여백 2: 출장 안내 → 초간편 접수 폼 사이, 아무것도 놓지 않은 넉넉한 비움 -->
-    <div class="interlude interlude-quiet" aria-hidden="true"></div>
-
+    <!-- v18 — 출장 안내(#area)는 맨 아래 푸터 위로 이동. #tips와 #contact 사이의 빈 인터루드와 겹친 두 가로선은 제거 -->
     <section id="contact" class="contact-band" aria-labelledby="contact-title">
       <div class="wrap">
         <!-- 초간편 사진 폼상담: 스팸 방지 익명 해시 주소 + 전송 안정성 안내 스크립트(아래 form 안의 주석 참고) -->
@@ -3106,6 +3151,30 @@
             <button type="button" class="faq-q">AI기사 전화 상담은 어떻게 이용하나요?<span class="chev">▼</span></button>
             <div class="faq-a">24시간 언제든 070-5277-6558로 전화하시면 똑똑한 AI기사가 받아 상담해 드립니다. "이거 고쳐야 하나?" 싶을 때 궁금한 증상부터 편하게 물어보셔도 괜찮아요. 사진과 함께 문의하실 때는 홈페이지 초간편 폼상담에 사진 한 장을 올려주시면 돼요.</div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- v18 — 출장 지역 · 운영 안내: 맨 아래(푸터 바로 위)로 이동, 활동 거점·연락처 셀 제거 후 2셀 컴팩트 요약 카드 + 카드 하단 50:50 대칭 상담 캡션(중앙 헤어라인 구분선, 화살표 없음) -->
+    <section id="area" aria-labelledby="area-title">
+      <div class="wrap">
+        <div class="area-card">
+          <h2 id="area-title" class="area-title">출장 지역 · 운영 안내</h2>
+          <dl class="area-grid">
+            <div class="area-cell">
+              <dt>운영시간</dt>
+              <dd>24시간·연중무휴</dd>
+            </div>
+            <div class="area-cell">
+              <dt>출장 지역</dt>
+              <dd>강남·서울, 경기 지역</dd>
+            </div>
+          </dl>
+          <p class="area-links">
+            <a href="tel:07052776558">AI기사 전화 상담</a>
+            <span class="area-links-sep" aria-hidden="true"></span>
+            <a href="#photo-form">초간편 상담</a>
+          </p>
         </div>
       </div>
     </section>
@@ -3663,7 +3732,7 @@
         const selector = [
           '.sec-head', '.sx-card', '.check-link', '.sx-more',
           '.step', '.standards', '.std-card', '.ba-frame', '.work-frame',
-          '.mid-cta-card', '.note-card', '.save-card', '.info-card', '.form-card', '.calm-vignette', '.interlude-art', '.faq-item'
+          '.mid-cta-card', '.note-card', '.save-card', '.area-card', '.form-card', '.calm-vignette', '.interlude-art', '.faq-item'
         ].join(', ');
         const targets = Array.prototype.slice.call(document.querySelectorAll(selector));
         if (!targets.length) return;
