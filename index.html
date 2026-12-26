@@ -490,8 +490,9 @@
     }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 0; }
 
-    /* 히어로 아래 담백한 신뢰 한 줄 (배지 없이 헤어라인 요약) */
-    .hero-trust { background: #F6F5F3; border-bottom: 1px solid #DCE2E9; }
+    /* 히어로 아래 담백한 신뢰 한 줄 (배지 없이 담백한 한 줄 요약) */
+    /* v20 — 히어로 끝 색(#E6EAEF)에서 신뢰 바·시공 기록 바탕(#F6F5F3)으로 끊김 없이 스며들게 */
+    .hero-trust { background: linear-gradient(180deg, #E6EAEF 0%, #F6F5F3 72%, #F6F5F3 100%); }
     .hero-trust-inner {
       display: flex;
       flex-wrap: wrap;
@@ -559,9 +560,10 @@
 
     /* Sections — 넉넉한 미술관 여백 + 바탕/교차 섹션 층위 */
     section { padding: 92px 0; }
+    /* v20 — 증상 섹션의 연한 초록 번짐이 섹션 맨 위에서 갑자기 시작하지 않도록 아래로 내려 부드럽게 깔리게 함 */
     #symptoms {
       background:
-        radial-gradient(620px 360px at 88% 4%, rgba(213, 228, 219, 0.6) 0%, rgba(213, 228, 219, 0) 68%),
+        radial-gradient(620px 360px at 88% 360px, rgba(213, 228, 219, 0.6) 0%, rgba(213, 228, 219, 0) 68%),
         var(--bg);
     }
     #process.process-band {
@@ -570,10 +572,12 @@
         var(--bg-alt);
     }
     #gallery { background: var(--bg); }
-    #tips { background: var(--bg-alt); border-top: 1.5px solid var(--line); border-bottom: 1.5px solid var(--line); }
+    /* v20 — 앞 mid-cta(--bg)에서 --bg-alt로 끊김 없이 스며들고, 아래 #contact와 같은 바탕이 이어짐(경계선 제거) */
+    #tips { background: linear-gradient(180deg, var(--bg) 0%, var(--bg-alt) 240px, var(--bg-alt) 100%); }
     #area { background: var(--bg); padding: 64px 0 76px; }
     #contact.contact-band { background: var(--bg-alt); }
-    #faq { background: var(--bg); }
+    /* v20 — 앞 #contact(--bg-alt)에서 --bg로 부드럽게 스며들며 #area와 이어짐 */
+    #faq { background: linear-gradient(180deg, var(--bg-alt) 0%, var(--bg) 240px, var(--bg) 100%); }
     .sec-head { margin-bottom: 52px; }
     .eyebrow {
       display: inline-flex;
@@ -1237,13 +1241,8 @@
     }
 
     /* Contact band & forms */
-    .contact-band {
-      background: var(--bg-alt);
-      border-top: 1.5px solid var(--line);
-      border-bottom: 1.5px solid var(--line);
-    }
-    /* v18: #tips와 #contact 사이 빈 인터루드 제거(출장 안내를 맨 아래로 옮김) — 같은 교차 배경이 이어지므로 #tips 아래 선 하나만 남김 */
-    #tips + .contact-band { border-top: 0; }
+    .contact-band { background: var(--bg-alt); }
+    /* v20: #tips·#contact는 같은 바탕이 이어지고, 아래 #faq는 그라데이션으로 스며들어 섹션 경계선 제거 */
     /* (v16) #contact의 큰 AI기사 카드·안심번호 박스는 중복이라 삭제 — 히어로·하단 고정 바·푸터에 같은 안내가 있음 */
 
     .form-card {
@@ -1868,7 +1867,11 @@
     #gallery { padding-top: 96px; }
 
     /* v16 — 최상단으로 끌어올린 '실제 시공 — 비포·애프터': 08 노르딕 스톤 톤 */
-    #gallery.gallery-top { background: #F6F5F3; padding-bottom: 0; }
+    /* v20 — 시공 사진 태그(pill) 아래로 여백을 열고, 섹션 끝 색을 다음 #symptoms 바탕(--bg)으로 이어 잘림 없이 스며들게 */
+    #gallery.gallery-top {
+      background: linear-gradient(180deg, #F6F5F3 0%, #F6F5F3 calc(100% - 200px), var(--bg) 100%);
+      padding-bottom: 72px;
+    }
     .gallery-top .eyebrow { color: var(--stone-navy); }
     .gallery-top .eyebrow::before { background: var(--stone-accent); }
     .gallery-top .sec-head h2 { color: var(--stone-ink); }
@@ -1895,6 +1898,7 @@
       .interlude-art { width: 288px; }
       .interlude-cap { margin-top: 52px; font-size: 17px; }
       #gallery { padding-top: 128px; }
+      #gallery.gallery-top { padding-bottom: 108px; }
     }
 
     @media (max-width: 759px) {
@@ -2104,25 +2108,14 @@
     .work-cap { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; }
     .work-cap .work-meta { margin-top: auto; padding-top: 14px; }
 
-    /* v17 — #tips 저장용 4줄 요약 카드 (노르딕 스톤 #FFFFFF + #C9D3DE + #22364F) */
+    /* v17 — #tips 4줄 확인 카드 (노르딕 스톤 #FFFFFF + #C9D3DE + #22364F) · v20: 상단 배지 제거, 패딩 균형 조정 */
     .save-card {
       margin-top: 28px;
       background: #FFFFFF;
       border: 1.5px solid #C9D3DE;
       border-radius: 16px;
-      padding: 22px 18px 18px;
+      padding: 28px 18px 22px;
       box-shadow: 0 6px 20px rgba(34, 54, 79, 0.07);
-    }
-    .save-kicker {
-      display: inline-block;
-      font-size: 13.5px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      color: #22364F;
-      background: #EEF2F6;
-      border-radius: 999px;
-      padding: 5px 12px;
-      margin-bottom: 10px;
     }
     .save-head h3 {
       margin: 0 0 14px;
@@ -2182,9 +2175,11 @@
     .save-btn-ghost:hover { border-color: #22364F; background: #F6F5F3; }
     .save-btn:active { transform: translateY(1px) scale(0.99); }
     .save-btn:focus-visible { outline: 3px solid #22364F; outline-offset: 2px; }
+    /* v20 — 안내 문구가 없을 때는 자리를 비워 카드 아래 여백이 과하게 남지 않게 */
     .save-toast {
-      min-height: 20px;
-      margin-top: 8px;
+      height: 0;
+      margin: 0;
+      overflow: hidden;
       text-align: center;
       font-size: 15px;
       font-weight: 800;
@@ -2193,12 +2188,12 @@
       transform: translateY(4px);
       transition: opacity 0.2s ease, transform 0.2s ease;
     }
-    .save-toast.is-on { opacity: 1; transform: none; }
+    .save-toast.is-on { height: auto; margin-top: 12px; opacity: 1; transform: none; }
     @media (min-width: 560px) {
       .save-actions { grid-template-columns: 1fr 1fr; }
     }
     @media (min-width: 760px) {
-      .save-card { margin-top: 40px; padding: 40px 44px 34px; }
+      .save-card { margin-top: 40px; padding: 44px 44px 36px; }
       .save-head h3 { font-size: 26px; margin-bottom: 24px; }
       .save-list { grid-template-columns: 1fr 1fr; gap: 12px 16px; }
       .save-list li { padding: 12px 14px; }
@@ -2911,10 +2906,9 @@
           </div>
         </div>
 
-        <!-- v17 — 4줄 저장 요약 카드 + 가족에게 보내기 / 저장·복사 -->
+        <!-- v20 — 4줄 확인 카드(상단 배지 삭제) + 가족에게 보내기 / 내용 복사 -->
         <div class="save-card" role="region" aria-labelledby="save-card-title">
           <div class="save-head">
-            <span class="save-kicker">저장용 요약</span>
             <h3 id="save-card-title">차단기가 내려갔을 때, 이 4가지만 확인하세요</h3>
           </div>
           <ol class="save-list">
@@ -2931,7 +2925,7 @@
             </button>
             <button type="button" class="save-btn save-btn-ghost" id="save-copy">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a1 1 0 0 1 1-1h10" /></svg>
-              저장·복사
+              내용 복사
             </button>
           </div>
           <p class="save-toast" id="save-toast" role="status" aria-live="polite"></p>
@@ -3265,7 +3259,7 @@
       apply();
     });
 
-    // v17 — 4줄 저장 요약 카드: '가족에게 보내기'(공유 시트 → 미지원 시 복사) · '저장·복사'
+    // v17 — 4줄 확인 카드: '가족에게 보내기'(공유 시트 → 미지원 시 복사) · '내용 복사'
     (function () {
       const shareBtn = document.getElementById('save-share');
       const copyBtn = document.getElementById('save-copy');
@@ -3289,7 +3283,10 @@
         toast.textContent = msg;
         toast.classList.add('is-on');
         window.clearTimeout(toastTimer);
-        toastTimer = window.setTimeout(() => toast.classList.remove('is-on'), 2400);
+        toastTimer = window.setTimeout(() => {
+          toast.classList.remove('is-on');
+          window.setTimeout(() => { if (!toast.classList.contains('is-on')) toast.textContent = ''; }, 220);
+        }, 2400);
       };
       const copyText = async () => {
         const full = SHARE_BODY + '\n' + SHARE_URL;
