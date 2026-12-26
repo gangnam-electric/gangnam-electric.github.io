@@ -1188,16 +1188,58 @@
       color: var(--stone-ink);
       word-break: keep-all;
     }
-    .area-cell dd a {
+    /* v18 후속 — #area 카드 하단: 번호 없이 상담으로 이어지는 가벼운 한 줄 링크(딥 네이비 + 얇은 구분점, hover 밑줄) */
+    .area-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0 28px;
+      margin: 14px 4px 0;
+      padding: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.5;
+      letter-spacing: 0.01em;
       color: var(--stone-navy);
-      font-weight: 800;
-      text-decoration: underline;
-      text-decoration-color: var(--stone-line);
-      text-underline-offset: 3px;
     }
-    .area-cell dd a:hover { text-decoration-color: var(--stone-navy); }
-    .area-cell dd a:focus-visible { outline: 3px solid var(--stone-navy); outline-offset: 2px; border-radius: 4px; }
-    .area-nowrap { white-space: nowrap; }
+    .area-links a {
+      position: relative;
+      display: inline-block;
+      padding: 7px 0;
+      color: var(--stone-navy);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-decoration-color: transparent;
+      text-underline-offset: 5px;
+      white-space: nowrap;
+      transition: text-decoration-color 0.14s ease, color 0.14s ease;
+    }
+    .area-links a::after {
+      content: "→";
+      display: inline-block;
+      margin-left: 6px;
+      font-weight: 600;
+      transition: transform 0.16s ease;
+    }
+    .area-links a + a::before {
+      content: "·";
+      position: absolute;
+      left: -16px;
+      top: 7px;
+      color: var(--stone-line);
+      font-weight: 400;
+      text-decoration: none;
+      pointer-events: none;
+    }
+    .area-links a:hover,
+    .area-links a:focus-visible {
+      color: var(--stone-navy-deep);
+      text-decoration-color: var(--stone-navy);
+      text-decoration-thickness: 1.5px;
+    }
+    .area-links a:hover::after,
+    .area-links a:focus-visible::after { transform: translateX(3px); }
+    .area-links a:focus-visible { outline: 3px solid var(--stone-navy); outline-offset: 2px; border-radius: 4px; }
 
     /* Contact band & forms */
     .contact-band {
@@ -1672,9 +1714,10 @@
       #area { padding: 92px 0 104px; }
       .area-card { padding: 28px 30px 26px; }
       .area-title { font-size: 24px; margin-bottom: 20px; }
-      .area-grid { grid-template-columns: 0.74fr 1.44fr 1.32fr; gap: 12px; }
+      .area-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
       .area-cell { padding: 14px 18px; }
       .area-cell dd { font-size: 17px; }
+      .area-links { margin: 18px 6px 0; gap: 0 32px; font-size: 16px; }
       .pf-grid { grid-template-columns: 1fr 1fr; gap: 22px; }
       .pf-grid .field-full { grid-column: 1 / -1; }
       .form-card { padding: 40px; }
@@ -3117,7 +3160,7 @@
       </div>
     </section>
 
-    <!-- v18 — 출장 지역 · 운영 안내: 맨 아래(푸터 바로 위)로 이동, 활동 거점 셀 제거 후 3셀 컴팩트 요약 카드 -->
+    <!-- v18 — 출장 지역 · 운영 안내: 맨 아래(푸터 바로 위)로 이동, 활동 거점·연락처 셀 제거 후 2셀 컴팩트 요약 카드 + 카드 하단 가벼운 상담 링크 한 줄 -->
     <section id="area" aria-labelledby="area-title">
       <div class="wrap">
         <div class="area-card">
@@ -3131,11 +3174,11 @@
               <dt>출장 지역</dt>
               <dd>강남·서울, 경기 지역</dd>
             </div>
-            <div class="area-cell">
-              <dt>연락처</dt>
-              <dd><span class="area-nowrap">똑똑한 AI기사 <a href="tel:07052776558">070-5277-6558</a></span></dd>
-            </div>
           </dl>
+          <p class="area-links">
+            <a href="tel:07052776558">AI기사 전화 상담</a>
+            <a href="#photo-form">초간편 상담</a>
+          </p>
         </div>
       </div>
     </section>
