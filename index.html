@@ -321,7 +321,7 @@
     }
     .nav-links {
       display: none;
-      gap: 30px;
+      gap: 46px;
       font-size: 16px;
       font-weight: 600;
       color: #17202B;
@@ -1924,8 +1924,8 @@
       .hero h1 { font-size: 38px; }
     }
     @media (min-width: 1024px) and (max-width: 1199px) {
-      /* 1024~1199px: 메뉴 7개(가이드 포함)가 한 줄에 들어가도록 간격만 살짝 좁힘 */
-      .nav-links { gap: 16px; font-size: 15px; }
+      /* v19: 메뉴를 3개로 줄여 좁은 데스크톱에서도 여백을 조금만 좁힘 */
+      .nav-links { gap: 36px; }
       .nav-links a { white-space: nowrap; }
     }
     @media (min-width: 1024px) and (max-width: 1080px) {
@@ -2249,12 +2249,8 @@
         </span>
       </a>
       <nav class="nav-links" aria-label="주요 메뉴">
-        <a href="#symptoms">증상</a>
-        <a href="#process">이용 순서</a>
-        <a href="#gallery">시공 갤러리</a>
-        <a href="/log/">시공 일지</a>
+        <a href="#gallery">시공 사례</a>
         <a href="/guide/">가이드</a>
-        <a href="#photo-form">초간편 상담</a>
         <a href="#faq">자주 묻는 질문</a>
       </nav>
       <a class="header-call js-photo-cta" href="#photo-form">초간편 상담</a>
