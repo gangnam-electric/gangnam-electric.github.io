@@ -9,15 +9,11 @@ import json, html, os, re
 from urllib.parse import quote
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'https://gangnam-electric.github.io/'
-TEL, TELD = '050406592476', '0504-0659-2476'
+TEL, TELD = '07052776558', '070-5277-6558'
+FORM = 'https://gangnam-electric.github.io/#photo-form'
 E = html.escape
 NAV = [('nujeon','누전'),('chadangi','차단기'),('jeongjeon','정전'),('consent','콘센트'),('jomyung','조명'),('check','자가진단'),('log','시공 일지')]
 RELATED = {'nujeon':'누전 수리 안내','chadangi':'누전차단기 교체 안내','jeongjeon':'정전 긴급 대처','consent':'콘센트·스위치 교체 안내'}
-
-def sms(what=None):
-    seen = f"\n(시공 일지 '{what}' 보고 연락드려요)" if what else "\n(시공 일지 보고 연락드려요)"
-    b = f"안녕하세요, 강남누전전기 홈페이지 보고 문의드려요.{seen}\n\n증상: \n동네: (예: 강남구 삼성동)\n희망 일정: (예: 오늘 저녁)\n\n※ 사진 첨부합니다."
-    return 'sms:' + TEL + '?&amp;body=' + quote(b)
 
 def head(title, desc, url, img, up, ld):
     return f'''<!DOCTYPE html>
@@ -49,11 +45,11 @@ def head(title, desc, url, img, up, ld):
 <header class="top"><div class="wrap"><a class="logo" href="{up}"><img src="{up}assets/logo.png" alt="강남누전전기 로고">강남누전전기</a><nav class="nav" aria-label="안내">{''.join(f'<a href="{up}{s}/"{" aria-current=\"page\"" if s=="log" else ""}>{n}</a>' for s,n in NAV)}</nav><a class="tcall" href="tel:{TEL}">☎ {TELD}</a></div></header>
 '''
 
-def foot(S):
+def foot():
     return f'''<section class="band"><div class="wrap"><h2>비슷한 증상이면 사진 한 장 보내주세요</h2><p>출장 전에 원인과 예상 비용부터 알려드려요 · 24시간 연중무휴</p>
-<div class="cta"><a class="btn p" href="tel:{TEL}">전화하기</a><a class="btn s" href="{S}">문자로 문의하기</a></div></div></section>
-<footer><div class="wrap"><strong>강남누전전기</strong> · 서울 강남구 삼성동 · 24시간 연중무휴 · 전화·문자 {TELD}</div></footer>
-<div class="bar"><a class="btn p" href="tel:{TEL}">☎ 전화하기</a><a class="btn s" href="{S}">✉ 문자 문의</a></div>
+<div class="cta"><a class="btn p" href="tel:{TEL}">AI기사 전화 {TELD}</a><a class="btn s" href="{FORM}">사진 한 장 남기기</a></div></div></section>
+<footer><div class="wrap"><strong>강남누전전기</strong> · 서울 강남구 삼성동 · 24시간 연중무휴 · AI기사 전화 {TELD}</div></footer>
+<div class="bar"><a class="btn p" href="tel:{TEL}">☎ AI기사 전화</a><a class="btn s" href="{FORM}">사진 남기기</a></div>
 </body>
 </html>'''
 
@@ -63,7 +59,7 @@ def crumb(*items):
 def meta_desc(e):
     # 화면 요약(summary)은 그대로 두고, 검색 결과용 설명만 확인된 사실(요약·동네·연락 방법)로 보강
     area = f" ({e['area']})" if e.get('area') else ""
-    return f"{e['summary']}{area} 강남누전전기가 직접 작업한 {e['category']} 현장 기록이에요. 비슷한 증상이면 사진과 함께 문자 주세요."
+    return f"{e['summary']}{area} 강남누전전기가 직접 작업한 {e['category']} 현장 기록이에요. 비슷한 증상이면 사진 한 장을 홈페이지 폼으로 남기거나 AI기사 070-5277-6558로 전화해 주세요."
 
 def entry_page(e):
     url = f'{BASE}log/{e["slug"]}/'
@@ -74,7 +70,6 @@ def entry_page(e):
           "publisher":{"@type":"Organization","name":"강남누전전기","logo":{"@type":"ImageObject","url":BASE+'assets/logo.png'}},
           "mainEntityOfPage":url}
     ld = {"@context":"https://schema.org","@graph":[art, crumb(("강남누전전기",BASE),("시공 일지",BASE+"log/"),(e['title'],url))]}
-    S = sms(e['title'])
     figs = iter(e['photos'])
     parts = []
     for i,(h,t) in enumerate(e['body']):
@@ -93,7 +88,7 @@ def entry_page(e):
 </div></section>
 <section><div class="wrap art">{"".join(parts)}{rel_html}
 <p style="margin-top:28px"><a href="../">← 시공 일지 전체 보기</a></p></div></section>
-''' + foot(S)
+''' + foot()
 
 def index_page(entries):
     url = BASE + 'log/'
@@ -106,7 +101,7 @@ def index_page(entries):
 <h1>시공 일지</h1><p>직접 작업한 현장을 사진과 함께 기록해요. 어떤 증상이었고 어떻게 고쳤는지, 비슷한 고민이 있는 분께 참고가 되도록 남깁니다.</p>
 </div></section>
 <section><div class="wrap"><div class="loglist">{cards}</div></div></section>
-''' + foot(sms())
+''' + foot()
 
 def latest_fragment(entries, n=3):
     """메인 index.html에 붙일 '최신 시공 일지' 조각. 메인AI가 <!-- latest:start -->~<!-- latest:end --> 사이에 통째로 붙여 넣음.
