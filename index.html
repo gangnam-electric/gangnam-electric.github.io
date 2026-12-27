@@ -36,25 +36,13 @@
         "name": "강남누전전기",
         "legalName": "요정랜드 주식회사",
         "description": "강남·서초·서대문 중심 서울 전 지역 24시간 연중무휴 전기 수리. 누전차단기 수리·교체, 정전·누전 긴급 해결, 콘센트·스위치·조명 교체 및 16개 전기·설치 분야.",
-        "telephone": "+82-504-0659-2476",
+        "telephone": "+82-70-5277-6558",
         "contactPoint": [
           {
             "@type": "ContactPoint",
-            "telephone": "+82-504-0659-2476",
-            "contactType": "customer service",
-            "availableLanguage": ["Korean"],
-            "areaServed": "KR",
-            "hoursAvailable": {
-              "@type": "OpeningHoursSpecification",
-              "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
-              "opens": "00:00",
-              "closes": "23:59"
-            }
-          },
-          {
-            "@type": "ContactPoint",
             "telephone": "+82-70-5277-6558",
-            "contactType": "AI phone consultation",
+            "contactType": "customer service",
+            "name": "똑똑한 AI기사 전화 상담",
             "availableLanguage": ["Korean"],
             "areaServed": "KR",
             "hoursAvailable": {
@@ -1243,7 +1231,7 @@
     /* Contact band & forms */
     .contact-band { background: var(--bg-alt); }
     /* v20: #tips·#contact는 같은 바탕이 이어지고, 아래 #faq는 그라데이션으로 스며들어 섹션 경계선 제거 */
-    /* (v16) #contact의 큰 AI기사 카드·안심번호 박스는 중복이라 삭제 — 히어로·하단 고정 바·푸터에 같은 안내가 있음 */
+    /* (v16) #contact의 큰 AI기사 카드·전화 안내 박스는 중복이라 삭제 — 히어로·하단 고정 바·푸터에 같은 안내가 있음 */
 
     .form-card {
       background: var(--surface);
@@ -1356,7 +1344,7 @@
     #f-symptom.is-prefilled { animation: mintLinkGlow 1.1s ease-out; }
     .photo-form { margin-bottom: 18px; }
     /* v16 — 초심플 접수 폼: 08 노르딕 스톤 흰 카드 하나 + 짧은 제목 한 줄
-       (초간편 접수 제목·부연 설명·필수 입력 헤더·번호 원·미니 아이콘·안심번호 박스 제거, 필드·name·전송 로직은 그대로) */
+       (초간편 접수 제목·부연 설명·필수 입력 헤더·번호 원·미니 아이콘·전화 안내 박스 제거, 필드·name·전송 로직은 그대로) */
     #photo-form.form-card {
       margin-bottom: 0;
       padding: 24px 18px 22px;
@@ -2230,7 +2218,7 @@
   <div class="topbar">
     <div class="wrap">
       <span><strong>24시간 연중무휴</strong> · 서울 강남·서초·서대문 중심 전 지역 출동</span>
-      <span>AI기사 상담 <strong>070-5277-6558</strong> · 안심번호 <strong>0504-0659-2476</strong></span>
+      <span>AI기사 상담 <strong>070-5277-6558</strong></span>
     </div>
   </div>
 
@@ -2946,7 +2934,7 @@
                브라우저 기본 multipart POST(숨은 iframe 대상, JS 없으면 일반 제출)를 그대로 씁니다. 사진은 원본 그대로 첨부됩니다.
             3) 전송 중에는 버튼을 잠그고 "사진을 안전하게 보내는 중이에요…" 안내를 보여줍니다. 12초가 지나도 응답이 없으면
                차분한 안내로 바꾸고, 28초 타임아웃·오류 시에는 입력값을 그대로 둔 채 AI기사 전화(070-5277-6558)·
-               안심번호 문자(0504-0659-2476, 입력 내용 자동 채움)·다시 보내기 버튼을 보여줍니다.
+               다시 보내기 버튼과 입력 요약을 보여줍니다.
             4) 스팸이 늘면 아래 _captcha 값을 false → true 로 바꾸면 reCAPTCHA가 켜집니다.
             5) 사진은 1장·10MB까지(FormSubmit 한도). 2.5MB가 넘는 사진은 브라우저에서 긴 변 1600px JPEG로 줄여서 올립니다.
             6) 숨김 _honey 허니팟 필드가 봇 스팸을 조용히 걸러냅니다(사람에게는 보이지 않음).
@@ -2959,7 +2947,7 @@
 
           <div class="form-sent" id="form-sent" role="status">
             <b>접수되었어요!</b>
-            <p>사진과 내용을 확인한 뒤 바로 연락드릴게요. 급하시면 안심번호 0504-0659-2476 또는 AI기사 070-5277-6558로 전화 주세요.</p>
+            <p>사진과 내용을 확인한 뒤 바로 연락드릴게요. 급하시면 <a href="tel:07052776558" style="color:#164230;font-weight:700;text-decoration:underline;text-underline-offset:2px;">AI기사 070-5277-6558</a>로 전화 주세요.</p>
           </div>
 
           <div class="pf-body" id="pf-body">
@@ -3020,21 +3008,20 @@
             </div>
 
             <noscript>
-              <p class="pf-note pf-noscript">사진을 보내면 접수 서버의 응답까지 최대 수십 초 걸릴 수 있어요. 창을 닫지 마시고 잠시만 기다려 주세요. 급하시면 AI기사 070-5277-6558 또는 안심번호 0504-0659-2476으로 연락 주세요.</p>
+              <p class="pf-note pf-noscript">사진을 보내면 접수 서버의 응답까지 최대 수십 초 걸릴 수 있어요. 창을 닫지 마시고 잠시만 기다려 주세요. 급하시면 AI기사 070-5277-6558로 전화 주세요.</p>
             </noscript>
 
             <p class="pf-note">보내주신 사진과 연락처는 상담과 방문 안내에만 사용합니다.</p>
 
             <div class="form-result" id="form-result" role="status" aria-live="polite">
               <b>접수 서버 응답이 지연되고 있어요. 아래 버튼으로 바로 연결하실 수 있어요</b>
-              <div class="fr-desc">입력하신 내용은 그대로 남아 있어요. 안심번호 문자를 누르면 아래 내용이 문자 앱에 자동으로 채워지고, 열린 문자 앱에 <strong>사진 한 장</strong>을 함께 첨부해 보내주시면 돼요.</div>
+              <div class="fr-desc">입력하신 내용은 그대로 남아 있어요. <strong>AI기사 전화</strong>로 바로 연결해 상담하시거나, 잠시 후 <strong>다시 보내기</strong>로 사진 접수를 한 번 더 시도해 주세요.</div>
               <pre id="result-preview" style="user-select:text; -webkit-user-select:text;"></pre>
               <div class="fr-actions">
                 <a class="btn btn-primary" id="result-ai-call" href="tel:07052776558">AI기사 전화 · 070-5277-6558</a>
-                <a class="btn btn-outline" id="result-sms" href="sms:050406592476">안심번호 문자 · 0504-0659-2476</a>
                 <button type="button" class="btn btn-outline" id="result-retry">다시 보내기</button>
               </div>
-              <div class="fr-hint">※ 다시 보내기는 방금 입력한 사진과 내용을 그대로 한 번 더 전송해요. 열리지 않으면 위 내용을 길게 눌러 복사해 보내주세요.</div>
+              <div class="fr-hint">※ 다시 보내기는 방금 입력한 사진과 내용을 그대로 한 번 더 전송해요. AI기사 전화로 연결되면 위 내용을 그대로 말씀하셔도 돼요.</div>
             </div>
           </div>
           <iframe class="pf-sink" id="pf-sink" name="pf-sink" title="접수 전송 결과" tabindex="-1" aria-hidden="true"></iframe>
@@ -3179,12 +3166,12 @@
           <div>통신판매신고번호 2024-서울용산-0771</div>
           <div>사업장: 서울특별시 용산구 녹사평대로26길 90-5, 엘148호(이태원동)</div>
           <div>활동 거점: 서울특별시 강남구 삼성동 · 24시간 연중무휴</div>
-          <div>고객 안심번호: 0504-0659-2476 · AI기사 상담 전화: 070-5277-6558</div>
+          <div>AI기사 상담 전화: 070-5277-6558</div>
         </div>
       </div>
       <div>
         <div style="margin-bottom:10px;">
-          <a class="btn btn-primary" href="tel:050406592476" style="width:100%;">24시 안심번호 전화 · 0504-0659-2476</a>
+          <a class="btn btn-primary" href="tel:07052776558" style="width:100%;">24시 AI기사 전화 · 070-5277-6558</a>
         </div>
         <div class="footer-tags">
           #강남전기수리 #누전차단기 #정전수리 #콘센트교체 #서대문전기수리 #24시전기
@@ -3329,9 +3316,7 @@
       copyBtn.addEventListener('click', copyAndToast);
     })();
 
-    // 초간편 폼상담: 사진 고르기·미리보기, 접수(FormSubmit) 또는 문자 예비 전송
-    const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-    const smsSep = isIOS ? '&body=' : '?body=';
+    // 초간편 폼상담: 사진 고르기·미리보기, 접수(FormSubmit), 지연·실패 시 AI기사 전화·다시 보내기 안내
 
     // 히어로·상단·하단 고정 바의 '초간편 폼상담' → 폼으로 스크롤한 뒤 사진 칸에 포커스
     document.querySelectorAll('.js-photo-cta').forEach((el) => {
@@ -3411,7 +3396,6 @@
       const pErr = document.getElementById('form-err');
       const pRes = document.getElementById('form-result');
       const pResText = document.getElementById('result-preview');
-      const pSms = document.getElementById('result-sms');
       const pSubmit = document.getElementById('pf-submit');
       const pSending = document.getElementById('form-sending');
       const pSendingText = document.getElementById('form-sending-text');
@@ -3420,7 +3404,7 @@
       const MAX_BYTES = 10 * 1024 * 1024;   // FormSubmit 첨부 한도(전체 10MB)
       const SHRINK_OVER = 2.5 * 1024 * 1024; // 이보다 큰 사진은 가볍게 줄여요
       const SEND_SLOW_MS = 12000;    // 12초: 아직 보내는 중이면 차분한 "조금 늦어지고 있어요" 안내
-      const SEND_TIMEOUT_MS = 28000; // 28초: 응답이 없으면 대안 안내(문자·AI기사 전화·다시 보내기)
+      const SEND_TIMEOUT_MS = 28000; // 28초: 응답이 없으면 대안 안내(AI기사 전화·다시 보내기)
       const SEND_LABEL = '사진을 안전하게 보내는 중이에요…';
       const SEND_NOTE_INITIAL = '<strong>사진을 안전하게 보내는 중이에요…</strong> 잠시만 기다려 주세요. 접수 서버가 붐빌 때는 최대 수십 초 걸릴 수 있어요.';
       const SEND_NOTE_SLOW = '<strong>사진을 안전하게 보내는 중이에요…</strong> 접수 서버 응답이 조금 늦어지고 있어요. 창을 닫지 마시고 조금만 더 기다려 주세요.';
@@ -3544,12 +3528,9 @@
           '• 대략 동네: ' + area,
           '• 연락처: ' + phone,
           when ? '• 희망 일정: ' + when : null,
-          '• 사진: ' + ((file && file.name) || '사진 1장') + ' (문자에 함께 첨부)',
-          '',
-          '※ 열린 문자 앱에 사진 한 장을 함께 첨부해 주세요.'
+          '• 사진: ' + ((file && file.name) || '사진 1장')
         ].filter((v) => v !== null).join('\n');
         pResText.textContent = msg;
-        pSms.href = 'sms:050406592476' + smsSep + encodeURIComponent(msg);
         pSending.classList.remove('show');
         pSubmit.disabled = false;
         pSubmit.textContent = '사진 올리고 접수하기';
