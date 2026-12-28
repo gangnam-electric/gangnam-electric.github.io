@@ -1,5 +1,18 @@
 [
   {
+    "slug": "winter-condensation-outlet",
+    "date": "2026-12-29",
+    "category": "겨울 전기 안전",
+    "keyword": "겨울 결로",
+    "title": "겨울 결로, 창가 콘센트에 물방울이 맺히면 확인하세요",
+    "summary": "겨울에는 실내외 온도 차가 커서 창문과 외벽, 창가 콘센트 주변에 물방울이 맺히기 쉬워요. 결로가 콘센트·벽 스위치 같은 전기설비에 어떤 영향을 주는지, 멈춰야 할 신호와 대처 순서, 습기를 줄이는 방법을 정리했어요.",
+    "readingMinutes": 5,
+    "image": "img/09-old-outlet-box-replacement.jpg",
+    "imageAlt": "콘센트를 떼어 낸 박스 주변 벽의 그을음 흔적",
+    "url": "https://gangnam-electric.github.io/guide/winter-condensation-outlet/",
+    "related": ["winter-heating-appliances", "electric-shock-prevention", "electricity-rate-freeze-2027", "nujeon", "chadangi", "check", "log"]
+  },
+  {
     "slug": "electricity-rate-freeze-2027",
     "date": "2026-12-28",
     "category": "전기 정보",
