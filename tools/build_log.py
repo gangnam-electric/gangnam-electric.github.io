@@ -9,7 +9,7 @@ import json, html, os, re
 from urllib.parse import quote
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'https://gangnam-electric.github.io/'
-TEL, TELD = '07052776558', '070-5277-6558'
+TEL, TELD = '07052780328', '070-5278-0328'
 FORM = 'https://gangnam-electric.github.io/#photo-form'
 E = html.escape
 NAV = [('nujeon','누전'),('chadangi','차단기'),('jeongjeon','정전'),('consent','콘센트'),('jomyung','조명'),('check','자가진단'),('log','시공 일지')]
@@ -59,7 +59,7 @@ def crumb(*items):
 def meta_desc(e):
     # 화면 요약(summary)은 그대로 두고, 검색 결과용 설명만 확인된 사실(요약·동네·연락 방법)로 보강
     area = f" ({e['area']})" if e.get('area') else ""
-    return f"{e['summary']}{area} 강남누전전기가 직접 작업한 {e['category']} 현장 기록이에요. 비슷한 증상이면 사진 한 장을 홈페이지 폼으로 남기거나 AI기사 070-5277-6558로 전화해 주세요."
+    return f"{e['summary']}{area} 강남누전전기가 직접 작업한 {e['category']} 현장 기록이에요. 비슷한 증상이면 사진 한 장을 홈페이지 폼으로 남기거나 AI기사 070-5278-0328로 전화해 주세요."
 
 def entry_page(e):
     url = f'{BASE}log/{e["slug"]}/'
