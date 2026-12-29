@@ -3,6 +3,8 @@ import json, html, os
 from urllib.parse import quote
 BASE='https://gangnam-electric.github.io/'
 TEL='07052780328'; TELD='070-5278-0328'
+# 2026-12-25 사장님 지시: 페이지 이동 링크는 모두 새 창으로 (tel: · #앵커 제외)
+TB=' target="_blank" rel="noopener noreferrer"'
 FORM='../#photo-form'
 E=html.escape
 PAGES=[
@@ -82,8 +84,8 @@ def page(p):
     ld=[{"@context":"https://schema.org","@type":"Service","name":p['svc'],"serviceType":p['svc'],"areaServed":["서울 강남구","서울 서초구","서울 서대문구","서울특별시"],"provider":{"@type":"Electrician","name":"강남누전전기","telephone":"+82-70-5278-0328","url":BASE,"address":{"@type":"PostalAddress","addressLocality":"강남구 삼성동","addressRegion":"서울특별시","addressCountry":"KR"}},"url":url},
         {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in p['faq']]},
         {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"강남누전전기","item":BASE},{"@type":"ListItem","position":2,"name":p['svc'],"item":url}]}]
-    nav=''.join(f'<a href="../{s}/"{" aria-current=\"page\"" if s==p["slug"] else ""}>{n}</a>' for s,n in NAV)
-    others=''.join(f'<a href="../{s}/">{n} 안내</a>' for s,n in NAV if s not in (p['slug'],'check','log'))
+    nav=''.join(f'<a href="../{s}/"{TB}{" aria-current=\"page\"" if s==p["slug"] else ""}>{n}</a>' for s,n in NAV)
+    others=''.join(f'<a href="../{s}/"{TB}>{n} 안내</a>' for s,n in NAV if s not in (p['slug'],'check','log'))
     return f'''<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -104,11 +106,11 @@ def page(p):
 {''.join('<script type="application/ld+json">'+json.dumps(x,ensure_ascii=False)+'</script>' for x in ld)}
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="logo" href="../"><img src="../assets/logo.png" alt="강남누전전기 로고">강남누전전기</a><nav class="nav" aria-label="증상별 안내">{nav}</nav><a class="tcall" href="tel:{TEL}">☎ {TELD}</a></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="../"{TB}><img src="../assets/logo.png" alt="강남누전전기 로고">강남누전전기</a><nav class="nav" aria-label="증상별 안내">{nav}</nav><a class="tcall" href="tel:{TEL}">☎ {TELD}</a></div></header>
 <section class="hero"><div class="wrap">
-<div class="crumb"><a href="../">강남누전전기 홈</a> › {E(p['svc'])}</div>
+<div class="crumb"><a href="../"{TB}>강남누전전기 홈</a> › {E(p['svc'])}</div>
 <h1>{E(p['h1'])}</h1><p>{E(p['lead'])}</p>
-<div class="cta"><a class="btn p" href="tel:{TEL}">AI기사 전화 {TELD}</a><a class="btn s" href="{FORM}">사진 한 장 남기기</a></div>
+<div class="cta"><a class="btn p" href="tel:{TEL}">AI기사 전화 {TELD}</a><a class="btn s" href="{FORM}"{TB}>사진 한 장 남기기</a></div>
 </div></section>
 <section><div class="wrap"><h2>이런 증상이면 {E(p['svc'])} 점검이 필요해요</h2><div class="grid">
 {''.join(f'<article class="card"><h3>{E(t)}</h3><p>{E(d)}</p></article>' for t,d in p['sym'])}
@@ -122,12 +124,12 @@ def page(p):
 </div></div></section>
 <section style="background:var(--card)"><div class="wrap faq"><h2>자주 묻는 질문</h2>
 {''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q,a in p['faq'])}
-<h3 style="margin-top:32px">다른 증상 안내</h3><div class="more">{others}<a href="../check/">차단기 자가진단</a></div>
+<h3 style="margin-top:32px">다른 증상 안내</h3><div class="more">{others}<a href="../check/"{TB}>차단기 자가진단</a></div>
 </div></section>
 <section class="band"><div class="wrap"><h2>사진 한 장이면 예상 비용부터 알려드려요</h2><p>강남·서초·서대문 중심 서울 전 지역 · 24시간 연중무휴</p>
-<div class="cta"><a class="btn p" href="tel:{TEL}">AI기사 전화 {TELD}</a><a class="btn s" href="{FORM}">사진 한 장 남기기</a></div></div></section>
+<div class="cta"><a class="btn p" href="tel:{TEL}">AI기사 전화 {TELD}</a><a class="btn s" href="{FORM}"{TB}>사진 한 장 남기기</a></div></div></section>
 <footer><div class="wrap"><strong>강남누전전기</strong> · 서울 강남구 삼성동 · 24시간 연중무휴 · AI기사 전화 {TELD}</div></footer>
-<div class="bar"><a class="btn p" href="tel:{TEL}">☎ AI기사 전화</a><a class="btn s" href="{FORM}">사진 남기기</a></div>
+<div class="bar"><a class="btn p" href="tel:{TEL}">☎ AI기사 전화</a><a class="btn s" href="{FORM}"{TB}>사진 남기기</a></div>
 </body>
 </html>'''
 OUT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
