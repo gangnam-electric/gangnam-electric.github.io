@@ -1,5 +1,18 @@
 [
   {
+    "slug": "earth-leakage-breaker-test",
+    "date": "2026-12-30",
+    "category": "전기 안전",
+    "keyword": "누전차단기 테스트 버튼",
+    "title": "누전차단기 테스트 버튼, 한 달에 한 번 눌러 확인하세요",
+    "summary": "누전차단기 테스트 버튼은 누전이 생겼을 때 차단기가 제대로 작동하는지 확인하는 작은 버튼이에요. 분전반에서 찾는 법, 눌렀을 때 정상인 모습과 점검이 필요한 경우, 안전하게 확인하는 순서와 119·한전 123에 연락할 기준을 정리했어요.",
+    "readingMinutes": 5,
+    "image": "img/09-old-outlet-box-replacement.jpg",
+    "imageAlt": "콘센트를 떼어 낸 박스 주변 벽의 그을음 흔적",
+    "url": "https://gangnam-electric.github.io/guide/earth-leakage-breaker-test/",
+    "related": ["electric-shock-prevention", "hapsun-first-step", "winter-heating-appliances", "winter-condensation-outlet", "chadangi", "check", "log"]
+  },
+  {
     "slug": "winter-condensation-outlet",
     "date": "2026-12-29",
     "category": "겨울 전기 안전",
