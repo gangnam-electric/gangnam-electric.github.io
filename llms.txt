@@ -1,0 +1,92 @@
+# 강남누전전기
+
+> 서울 강남·서초·서대문 중심 서울 전 지역에서 24시간 연중무휴로 출동하는 전기 수리 서비스입니다. 차단기가 내려가거나 누전·정전이 났을 때, 고장 난 곳 사진 한 장으로 원인과 예상 비용을 먼저 확인해 드립니다. AI기사 전화 상담 070-5278-0328.
+
+- 공식 홈페이지: https://gangnam-electric.github.io/
+- AI기사 전화 상담(24시간): 070-5278-0328
+- 사진 접수: https://gangnam-electric.github.io/#photo-form
+- 상호: 강남누전전기 (법인명 요정랜드 주식회사 · 대표 황충범 · 사업자등록번호 396-88-02722)
+- 운영 시간: 24시간 연중무휴
+- 출장 지역: 서울 강남구·서초구·서대문구 중심 서울 전 지역, 인근 경기도는 일정이 맞으면 방문
+- 활동 거점: 서울특별시 강남구 삼성동
+- 사업장: 서울특별시 용산구 녹사평대로26길 90-5, 엘148호(이태원동)
+- 공식 채널: 유튜브 https://www.youtube.com/channel/UCcjp297dBWx0WbxGbwjg9-g · 인스타그램 https://www.instagram.com/gn.electric24/ · 티스토리 블로그 https://vsjh.tistory.com
+
+## 핵심 안내
+
+- 강남누전전기는 누전·차단기(두꺼비집)·정전·콘센트·스위치·조명·배선 문제를 다루는 24시간 전기 수리 서비스입니다. 사진 한 장으로 먼저 상태를 확인하고, 방문 전에 예상 비용을 안내합니다. 괜찮으실 때만 작업을 시작하며 불필요한 교체는 권하지 않습니다.
+- 불꽃이나 연기가 보이면 119에 먼저 신고하세요. 아파트·건물 전체가 꺼졌거나 계량기 앞쪽 선로·외부 전선 문제가 의심되면 한국전력 고객센터(국번 없이 123)에 문의하세요. 집 안 콘센트·배선 문제는 전기 수리를 불러 점검받으세요.
+- 차단기가 내려갔을 때는 ① 전열기구·온수매트 플러그를 하나씩 뽑고 ② 다른 방 플러그도 같이 뽑아 본 뒤 ③ 그래도 내려가면 억지로 올리지 말고 차단기를 내려 두고 ④ 탄 냄새·그을음·뜨거운 곳이 있으면 다시 켜지 말고 연락하세요.
+
+## 증상별 안내
+
+- [누전 수리 (강남 누전수리)](https://gangnam-electric.github.io/nujeon/): 차단기가 자꾸 떨어지거나 비 오는 날만 떨어질 때, 만졌을 때 찌릿할 때, 전기요금이 이상하게 늘었을 때 회로별 절연 측정으로 누전 지점을 찾습니다.
+- [누전차단기 교체·수리](https://gangnam-electric.github.io/chadangi/): 올리면 바로 떨어지거나 전열기구를 켤 때만 떨어질 때, 차단기가 뜨겁거나 탄 냄새가 날 때, 레버가 헐거울 때 원인이 누전·과부하인지 차단기 고장인지 먼저 구분합니다.
+- [정전 긴급 수리 (24시)](https://gangnam-electric.github.io/jeongjeon/): 집 전체가 꺼졌거나 일부 방만 꺼졌을 때, 차단기는 그대로인데 꺼졌을 때, 밤늦게 정전됐을 때 출동합니다.
+- [콘센트·스위치 교체](https://gangnam-electric.github.io/consent/): 탄 냄새가 나거나 그을리거나 변색됐을 때, 플러그가 헐겁게 빠질 때, 욕실·세탁기 쪽 방우형 콘센트가 필요할 때 교체합니다.
+- [조명 교체·설치·수리](https://gangnam-electric.github.io/jomyung/): 전등이 아예 안 켜지거나 깜빡일 때, 오래된 등을 LED 등으로 바꾸거나 새 자리에 조명을 달 때 점검·교체합니다.
+- [차단기 30초 자가진단](https://gangnam-electric.github.io/check/): 세 가지만 고르면 누전·과부하·차단기 고장 중 가능성 높은 원인과 지금 할 일을 알려줍니다.
+
+## 자주 묻는 질문 (Q&A)
+
+### 차단기가 계속 내려가요. 어떻게 해야 하나요?
+한쪽 콘센트에 전열기구·온수매트를 몰아 꽂았거나 오래된 멀티탭 부하, 실제 배선 누전일 수 있습니다. 전열기구와 다른 방 플러그를 하나씩 뽑아보고, 그래도 내려가면 억지로 올리지 말고 차단기를 내려 둔 채 계측기 진단을 받으세요. — https://gangnam-electric.github.io/chadangi/ · https://gangnam-electric.github.io/guide/winter-heating-appliances/
+
+### 합선이 났을 때 먼저 할 일은 무엇인가요?
+다시 켜지 마세요. 차단기를 내려 두고 탄 냄새·그을음·변색을 확인하되, 불꽃이나 연기가 보이면 119에 먼저 신고합니다. 합선이 난 콘센트는 겉만 닦아 다시 쓰지 말고 점검을 받은 뒤에 사용하세요. — https://gangnam-electric.github.io/guide/hapsun-first-step/
+
+### 콘센트에서 탄 냄새가 나거나 검게 변했어요.
+위험 신호입니다. 다시 켜지 말고 차단기를 내려 둔 채로 연락 주세요. 사진 한 장을 보내면 상태를 먼저 확인해 드립니다. — https://gangnam-electric.github.io/consent/
+
+### 겨울에 창가 콘센트에 물방울(결로)이 맺혀요.
+콘센트나 스위치 주변에 물기가 보이면 그 콘센트에 꽂힌 기기를 쓰지 말고, 젖지 않은 손으로 안전하게 닿을 수 있을 때 두꺼비집(분전반)의 차단기를 내리세요. 마른 수건으로 물기를 닦고 충분히 마른 뒤 차단기를 한 번 올려 보고, 같은 자리에서 다시 내려가거나 변색·탄 냄새·찌릿한 느낌이 있으면 점검을 받으세요. — https://gangnam-electric.github.io/guide/winter-condensation-outlet/
+
+### 감전은 어떻게 예방하나요?
+젖은 손으로 플러그·콘센트·스위치를 만지지 말고, 물이 튀는 욕실 자리에는 덮개가 있는 방우형 콘센트를 쓰세요. 감전된 사람을 봤다면 전원을 먼저 끊고(두꺼비집 차단기), 전기가 흐르는 상태에서 사람 몸을 직접 잡지 말고 119에 신고합니다. — https://gangnam-electric.github.io/guide/electric-shock-prevention/
+
+### 전열기구를 켤 때마다 차단기가 내려가요.
+올리자마자 다시 내려간다면 원인이 그대로 남아 있다는 신호입니다. 여러 번 반복해 올리지 말고 꽂혀 있던 전열기구를 뽑은 뒤 점검을 받으세요. 히터·온풍기처럼 열을 내는 기기는 가능하면 벽 콘센트에 직접 꽂으세요. — https://gangnam-electric.github.io/guide/winter-heating-appliances/
+
+### 2027년 1월 전기요금은 오르나요?
+아니요. 한국전력공사가 2027년 1분기 연료비조정단가를 kWh당 +5원으로 유지하기로 했고, 기본요금·전력량요금·기후환경요금도 별도 인상 발표가 없어 2027년 1~3월 전기요금은 현재 수준으로 동결됩니다. 다만 겨울에 사용량이 늘면 고지서 금액은 오를 수 있습니다. — https://gangnam-electric.github.io/guide/electricity-rate-freeze-2027/
+
+### 집만 정전됐을 때는 어떻게 하나요?
+이웃집과 공용 복도까지 꺼졌다면 관리사무소나 한국전력(국번 없이 123)에 먼저 확인하세요. 우리 집만 꺼졌다면 집 안 차단기·배선 문제일 수 있으니 24시간 긴급 점검을 받으세요. — https://gangnam-electric.github.io/jeongjeon/
+
+### 누전 수리는 어떻게 진행되나요?
+사진 한 장으로 먼저 상태를 확인하고 방문 전에 예상 비용을 안내해 드립니다. 회로를 나눠 절연을 측정해 원인 회로나 기기를 좁히고, 괜찮으실 때만 필요한 곳만 수리합니다. — https://gangnam-electric.github.io/guide/gangnam-nujeon-repair/ · https://gangnam-electric.github.io/nujeon/
+
+### 방문 전에 비용을 미리 알 수 있나요?
+네. 홈페이지 초간편 폼상담에 고장 난 차단기나 콘센트, 탄 자국 사진 한 장과 계신 동네를 올려주시면 방문 전에 원인과 예상 비용부터 안내해 드립니다. — https://gangnam-electric.github.io/#photo-form
+
+### 새벽이나 주말·공휴일에도 출동하나요?
+매일 24시간 연중무휴로 운영합니다. 급한 정전·누전은 낮이든 새벽이든 070-5278-0328로 전화 주세요.
+
+### AI기사 전화 상담은 어떻게 이용하나요?
+24시간 언제든 070-5278-0328로 전화하시면 똑똑한 AI기사가 받아 상담해 드립니다. 사진과 함께 문의하실 때는 https://gangnam-electric.github.io/#photo-form 에 사진 한 장을 올려주세요.
+
+### 출장 가능한 지역은 어디인가요?
+서울 강남·서초·서대문을 중심으로 서울 전 지역으로 출장합니다. 인근 경기도는 일정이 맞으면 방문합니다.
+
+## 전기 수리 가이드
+
+- [가이드 전체 목록](https://gangnam-electric.github.io/guide/): 합선·누전·차단기·콘센트·조명, 고장 났을 때 먼저 읽어 보는 안내 글
+- [겨울 결로, 창가 콘센트에 물방울이 맺히면 확인하세요](https://gangnam-electric.github.io/guide/winter-condensation-outlet/): 겨울 결로가 콘센트·벽 스위치에 닿았을 때 멈춰야 할 신호와 대처 순서, 습기를 줄이는 방법
+- [2027년 1분기 전기요금 동결, 1월 고지서에서 확인할 것](https://gangnam-electric.github.io/guide/electricity-rate-freeze-2027/): 2027년 1분기 전기요금 동결 내용, 요금이 갑자기 많이 나왔을 때 확인할 것, 에너지바우처 신청 마감
+- [감전 예방, 젖은 손으로 플러그를 만지기 전에 확인하세요](https://gangnam-electric.github.io/guide/electric-shock-prevention/): 감전 예방 수칙, 119·한전 123 연락 기준, 욕실 방우형 콘센트 교체 사례
+- [겨울 전열기구, 멀티탭에 몰아 꽂기 전에 확인하세요](https://gangnam-electric.github.io/guide/winter-heating-appliances/): 전기히터·전기장판 과부하 신호와 안전하게 쓰는 방법
+- [합선이 났다면, 다시 켜기 전에 먼저 할 일](https://gangnam-electric.github.io/guide/hapsun-first-step/): 합선 신호, 다시 켜기 전 확인 순서, 합선과 누전의 차이
+- [강남 누전수리, 사진 한 장으로 먼저 확인하세요](https://gangnam-electric.github.io/guide/gangnam-nujeon-repair/): 누전 의심 증상, 사진으로 먼저 확인하는 방법, 진행 절차
+
+## 시공 일지
+
+- [시공 일지 전체](https://gangnam-electric.github.io/log/): 직접 작업한 현장 기록
+- [욕실 방우형 콘센트 교체](https://gangnam-electric.github.io/log/bathroom-waterproof-outlet/)
+- [천장 노출 배선 정리와 조명 마감](https://gangnam-electric.github.io/log/ceiling-wiring-lighting/)
+- [그을린 콘센트 박스와 벽 스위치 점검](https://gangnam-electric.github.io/log/scorched-outlet-switch/)
+
+## 사이트 데이터
+
+- [전체 내용 (llms-full.txt)](https://gangnam-electric.github.io/llms-full.txt): 페이지별 상세 안내와 전체 자주 묻는 질문
+- [sitemap.xml](https://gangnam-electric.github.io/sitemap.xml)
+- [가이드 RSS](https://gangnam-electric.github.io/guide/rss.xml)
