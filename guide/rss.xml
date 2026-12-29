@@ -7,12 +7,23 @@
     <description>합선·누전·차단기·콘센트·조명, 고장 났을 때 먼저 읽어 보는 강남누전전기 가이드입니다.</description>
     <language>ko</language>
     <copyright>© 2026 강남누전전기 (요정랜드 주식회사)</copyright>
-    <lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 09:00:00 +0900</lastBuildDate>
     <image>
       <url>https://gangnam-electric.github.io/assets/logo.png</url>
       <title>강남누전전기 전기 수리 가이드</title>
       <link>https://gangnam-electric.github.io/guide/</link>
     </image>
+    <item>
+      <title>누전차단기 테스트 버튼, 한 달에 한 번 눌러 확인하세요</title>
+      <link>https://gangnam-electric.github.io/guide/earth-leakage-breaker-test/</link>
+      <guid isPermaLink="true">https://gangnam-electric.github.io/guide/earth-leakage-breaker-test/</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
+      <category>전기 안전</category>
+      <dc:creator>강남누전전기</dc:creator>
+      <description><![CDATA[<p>누전차단기는 전기가 새는 것을 감지해 전원을 끊어 주는 안전장치예요. 평소에는 작동할 일이 거의 없어서 고장이 나도 그냥 지나치기 쉬워요.</p>
+<p>누전차단기 테스트 버튼의 위치, 한 달에 한 번 안전하게 확인하는 순서, 눌렀을 때 정상인 모습과 점검이 필요한 경우(119·한전 123), 차단기가 자주 내려갈 때 확인할 것을 담았습니다.</p>
+<p><a href="https://gangnam-electric.github.io/guide/earth-leakage-breaker-test/">전체 글 읽기 →</a></p>]]></description>
+    </item>
     <item>
       <title>겨울 결로, 창가 콘센트에 물방울이 맺히면 확인하세요</title>
       <link>https://gangnam-electric.github.io/guide/winter-condensation-outlet/</link>
