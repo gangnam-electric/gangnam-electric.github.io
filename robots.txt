@@ -1,4 +1,65 @@
+# 강남누전전기 (https://gangnam-electric.github.io/) — 검색엔진·AI 검색 크롤링 허용
+# 2026-12-29 [메인AI] 구글·네이버·다음 검색엔진과 AI 검색(Google AI 개요·ChatGPT·Perplexity·Claude·네이버 AI 브리핑 등) 크롤러 명시 허용
+# AI용 사이트 요약: https://gangnam-electric.github.io/llms.txt
+
 User-agent: *
+Allow: /
+Disallow: /log/latest.html
+Disallow: /log/TEMPLATE.md
+
+# 검색엔진
+User-agent: Googlebot
+Allow: /
+Disallow: /log/latest.html
+Disallow: /log/TEMPLATE.md
+
+User-agent: Yeti
+Allow: /
+Disallow: /log/latest.html
+Disallow: /log/TEMPLATE.md
+
+User-agent: Daumoa
+Allow: /
+Disallow: /log/latest.html
+Disallow: /log/TEMPLATE.md
+
+User-agent: Bingbot
+Allow: /
+Disallow: /log/latest.html
+Disallow: /log/TEMPLATE.md
+
+# AI 검색·학습 크롤러
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /log/latest.html
+Disallow: /log/TEMPLATE.md
+
+User-agent: GPTBot
+Allow: /
+Disallow: /log/latest.html
+Disallow: /log/TEMPLATE.md
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /log/latest.html
+Disallow: /log/TEMPLATE.md
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /log/latest.html
+Disallow: /log/TEMPLATE.md
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /log/latest.html
+Disallow: /log/TEMPLATE.md
+
+User-agent: Claude-User
+Allow: /
+Disallow: /log/latest.html
+Disallow: /log/TEMPLATE.md
+
+User-agent: Google-Extended
 Allow: /
 Disallow: /log/latest.html
 Disallow: /log/TEMPLATE.md
