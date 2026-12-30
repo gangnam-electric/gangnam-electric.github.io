@@ -1449,6 +1449,9 @@
     #photo-form #pf-submit:active { transform: translateY(1px) scale(0.985); }
     #photo-form #pf-submit[disabled] { transform: none; }
     #photo-form .pf-note { text-align: center; font-size: 14.5px; color: var(--stone-muted); }
+    /* v24 — 제출 버튼 바로 아래 한 줄 안내(진한 글씨) + 개인정보 안내(그 아래 작고 연한 글씨) */
+    #photo-form .pf-lead { margin: 10px 0 0; text-align: center; font-size: 15.5px; line-height: 1.55; font-weight: 700; letter-spacing: 0.01em; color: var(--stone-navy); word-break: keep-all; }
+    #photo-form .pf-privacy { margin-top: 6px; font-size: 13px; line-height: 1.6; font-weight: 500; color: #7B8794; }
     @media (min-width: 760px) {
       #photo-form.form-card { padding: 36px 40px 32px; }
       #photo-form .pf-title { font-size: 26px; margin-bottom: 24px; }
@@ -3028,8 +3031,9 @@
             <div class="form-err" id="form-err" role="alert">사진 1장, 증상 한 줄, 대략 동네, 연락처를 모두 넣어주세요.</div>
 
             <div class="form-actions">
-              <button type="submit" class="btn btn-primary" id="pf-submit">사진 올리고 접수하기</button>
+              <button type="submit" class="btn btn-primary" id="pf-submit">사진 올리고 무료 진단 받기</button>
             </div>
+            <p class="pf-lead">AI기사가 사진 먼저 보고, 안내해 드려요.</p>
 
             <div class="form-sending" id="form-sending" role="status" aria-live="polite">
               <span class="fs-spinner" aria-hidden="true"></span>
@@ -3040,7 +3044,7 @@
               <p class="pf-note pf-noscript">사진을 보내면 접수 서버의 응답까지 최대 수십 초 걸릴 수 있어요. 창을 닫지 마시고 조금만 기다려 주세요. 급하시면 AI기사 070-5278-0328로 전화 주세요.</p>
             </noscript>
 
-            <p class="pf-note">보내주신 사진과 연락처는 상담과 방문 안내에만 사용합니다.</p>
+            <p class="pf-note pf-privacy">보내주신 사진과 연락처는 상담과 방문 안내에만 사용합니다.</p>
 
             <div class="form-result" id="form-result" role="status" aria-live="polite">
               <b>접수 서버 응답이 지연되고 있어요. 아래 버튼으로 바로 연결하실 수 있어요</b>
@@ -3562,7 +3566,7 @@
         pResText.textContent = msg;
         pSending.classList.remove('show');
         pSubmit.disabled = false;
-        pSubmit.textContent = '사진 올리고 접수하기';
+        pSubmit.textContent = '사진 올리고 무료 진단 받기';
         pForm.removeAttribute('aria-busy');
         pRes.classList.add('show');
         try { pRes.scrollIntoView({ block: 'nearest' }); } catch (_) {}
@@ -3705,7 +3709,7 @@
         }
         if (sending) return;
         pSubmit.disabled = false;
-        pSubmit.textContent = '사진 올리고 접수하기';
+        pSubmit.textContent = '사진 올리고 무료 진단 받기';
       });
 
       // 접수 후 FormSubmit가 _next(?sent=1#photo-form)로 돌려보내면 감사 화면 표시 (JS 없이 일반 제출된 경우 포함)
