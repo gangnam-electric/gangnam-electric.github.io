@@ -1604,7 +1604,7 @@
       color: #CFC9BA;
     }
 
-    /* Sticky bottom action bar (mobile) */
+    /* Sticky bottom action bar (mobile) — v23: 첫 화면(스크롤 y < 480px)에서는 숨김, 히어로를 지난 뒤에만 부드럽게 등장 */
     .sticky-cta {
       position: fixed;
       left: 0;
@@ -1617,6 +1617,18 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
+      transform: translateY(110%);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.24s ease, visibility 0s linear 0.3s;
+    }
+    .sticky-cta.is-shown {
+      transform: none;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.24s ease, visibility 0s;
     }
     .sticky-cta .btn { min-height: 52px; font-size: 15px; padding: 0 8px; }
     .sticky-cta .btn-navy { background: var(--surface); color: var(--forest-deep); border: 1.5px solid #A9C4B4; }
@@ -2200,9 +2212,9 @@
 
     /* =====================================================================
        v21 (2026-12-30) — 첫 화면(Hero) 리디자인 · 신뢰 3카드 앞당김 · 이용 순서 3단계
-       ① CTA 위계: 1순위 [무료 진단 사진 보내기] → 2순위 [AI기사 전화 · 070-5278-0328]
-       ② 실제 천장 조명·배선 비포·애프터 '드래그 슬라이더'를 첫 화면에 (갤러리 중복 제거)
-       ③ 사실 배지: 사업자 인증 · 24시간 연중무휴 · 출장 전 비용 안내 · 실제 시공 6건(갤러리 6건과 일치)
+       v23 (2026-12-30) 첫 화면 다이어트 — 덜어 내기만: ① CTA는 [무료 진단 사진 보내기] 하나 + 가벼운 전화 링크 1줄
+       ② 천장 조명·배선 비포·애프터 드래그 슬라이더는 원본 비율(880×563) 그대로 첫 화면에 (잘림 없음, 갤러리 중복 제거)
+       ③ 알약 배지 4개·긴 부제(2줄)·헤더/하단 고정바의 중복 [무료 진단]은 첫 화면에서 덜어 냄
        ===================================================================== */
     .hero-actions .btn { width: 100%; max-width: 440px; justify-content: flex-start; text-align: left; gap: 14px; border-radius: 14px; }
     .btn-hero-primary {
@@ -2213,25 +2225,20 @@
       box-shadow: 0 12px 26px rgba(34, 54, 79, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
     .btn-hero-primary:hover { background: linear-gradient(180deg, #22364F 0%, #182838 100%); transform: translateY(-2px); box-shadow: 0 16px 32px rgba(34, 54, 79, 0.32); }
-    .btn-hero-call {
-      min-height: 56px; padding: 8px 20px;
-      font-size: 16px; font-weight: 700;
-      color: #22364F; background: #FFFFFF; border: 1.5px solid #22364F;
-      box-shadow: 0 4px 12px rgba(34, 54, 79, 0.08);
-    }
-    .btn-hero-call:hover { background: #F2F5F8; transform: translateY(-2px); }
     .hero-btn-ico { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; flex: 0 0 38px; border-radius: 50%; }
     .btn-hero-primary .hero-btn-ico { background: rgba(255, 255, 255, 0.14); border: 1.5px solid rgba(255, 255, 255, 0.72); color: #fff; }
-    .btn-hero-call .hero-btn-ico { background: #22364F; color: #fff; }
     .hero-btn-ico svg { display: block; width: 20px; height: 20px; }
     .hero-btn-txt { display: flex; flex-direction: column; line-height: 1.35; min-width: 0; }
-    .btn-hero-call .hero-call-k { font-size: 13px; font-weight: 700; color: #46515E; letter-spacing: 0.02em; }
-    .btn-hero-call .hero-call-num { font-size: 20px; font-weight: 800; color: #22364F; letter-spacing: 0.01em; white-space: nowrap; }
-
-    .hero-facts { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-    .hero-facts li { display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px; border-radius: 999px; background: #FFFFFF; border: 1px solid #C9D3DE; color: #22364F; font-size: 13px; font-weight: 700; line-height: 1.4; letter-spacing: 0.01em; white-space: nowrap; }
-    .hero-facts li::before { content: ""; width: 6px; height: 6px; flex: 0 0 6px; border-radius: 50%; background: #F68E09; }
-
+    /* v23 — 큰 전화 버튼 대신 버튼 바로 아래 가벼운 텍스트 링크 1줄 */
+    .hero-call-link {
+      display: inline-flex; align-items: center; align-self: flex-start;
+      margin-top: 8px; padding: 9px 2px;
+      font-size: 14px; font-weight: 700; line-height: 1.4; letter-spacing: 0.01em;
+      color: #22364F; text-decoration: underline; text-underline-offset: 3px;
+      text-decoration-color: rgba(34, 54, 79, 0.42); text-decoration-thickness: 1px;
+      word-break: keep-all;
+    }
+    .hero-call-link:hover { text-decoration-color: #22364F; }
     .hero-photo { margin: 0; width: 100%; max-width: 400px; justify-self: center; }
     .hero-photo-card {
       display: block; position: relative; text-decoration: none; color: inherit;
@@ -2251,9 +2258,8 @@
     .hero-photo-more { display: inline-block; margin-top: 2px; font-size: 13.5px; font-weight: 800; color: #22364F; line-height: 1.5; }
     .hero-photo-cap-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 3px; }
     .hero-photo-cap-row .ba-hint { font-size: 13px; color: #46515E; }
-    /* 첫 화면 슬라이더는 갤러리(3:4)보다 약간 낮게 — 첫 화면에서 버튼·배지와 함께 한 화면에 들어오게 */
-    .hero-photo .ba-stage { aspect-ratio: 1 / 1; }
-    @media (min-width: 760px) { .hero-photo .ba-stage { aspect-ratio: 5 / 4; } }
+    /* 첫 화면 슬라이더 — 원본 사진(880×563) 비율 그대로: 모바일·PC 모두 사진 전체가 잘림 없이 한눈에 */
+    .hero-photo .ba-stage { aspect-ratio: 880 / 563; }
 
     /* 신뢰 3카드(시공 갤러리 바로 뒤) */
     #standards { background: var(--bg); padding: 0 0 92px; }
@@ -2269,9 +2275,7 @@
     @media (min-width: 760px) {
       .hero-actions .btn { max-width: 440px; }
       .btn-hero-primary { min-height: 68px; font-size: 22px; padding: 14px 26px; }
-      .btn-hero-call { min-height: 62px; padding: 10px 26px; }
-      .hero-facts { margin-top: 22px; gap: 8px; }
-      .hero-facts li { padding: 5px 12px; font-size: 14px; }
+      .hero-call-link { font-size: 15.5px; margin-top: 14px; }
       .hero-photo-card { padding: 12px; border-radius: 16px; }
       .hero-photo-frame { aspect-ratio: 1 / 0.84; }
       .hero-photo-cap { padding: 12px 6px 4px; }
@@ -2286,22 +2290,21 @@
       .steps-3 .step-art { width: 124px; height: 124px; margin-bottom: 30px; }
     }
     @media (max-width: 759px) {
-      /* v21 모바일 첫 화면: 사진 카드 캡션까지 하단 고정바 위에 들어오도록 높이를 촘촘하게 */
-      .hero { padding: 20px 0 36px; }
-      .hero-grid { gap: 16px; }
-      .hero h1 { font-size: 26px; line-height: 1.4; margin-bottom: 10px; }
-      .hero-assure { font-size: 15px; margin-bottom: 10px; }
+      /* v23 모바일 첫 화면: 헤더는 로고·이름만(우측 중복 [무료 진단] 숨김) */
+      .header-inner { min-height: 60px; }
+      .header-call { display: none; }
+      /* v23 모바일 첫 화면: 제목 + 한 줄 안내 + 주 버튼 + 전화 한 줄 + 사진 전체가 390×660에 통째로 */
+      .hero { padding: 12px 0 22px; }
+      .hero-grid { gap: 12px; }
+      .hero h1 { font-size: 26px; line-height: 1.32; margin-bottom: 8px; }
+      .hero-assure { font-size: 15px; margin-bottom: 12px; }
       .hero-actions { gap: 8px; }
       .btn-hero-primary { min-height: 54px; font-size: 18px; gap: 12px; padding: 8px 16px; }
-      .btn-hero-call { min-height: 54px; gap: 12px; padding: 6px 16px; }
-      .btn-hero-call .hero-btn-ico { width: 36px; height: 36px; flex-basis: 36px; }
-      .btn-hero-call .hero-call-num { font-size: 19px; }
-      .hero-facts { margin-top: 10px; gap: 5px; }
-      .hero-facts li { padding: 3px 9px; font-size: 12.5px; }
+      .hero-call-link { margin-top: 4px; padding: 8px 2px; font-size: 14px; }
       .hero-photo { max-width: 420px; }
-      .hero-photo-frame { aspect-ratio: 1 / 0.78; }
-      .hero-photo-cap { padding: 8px 4px 0; }
-      .hero-photo-cap b { font-size: 17.5px; }
+      .hero-photo-card { padding: 8px; }
+      .hero-photo-cap { padding: 8px 4px 2px; gap: 1px; }
+      .hero-photo-cap b { font-size: 16.5px; }
       .hero-photo-more { display: none; }
     }
 
@@ -2357,31 +2360,19 @@
 
   <main id="top">
 
-    <!-- 히어로(v22 2026-12-30): 무료 진단 포지셔닝 — 1순위 [무료 진단 사진 보내기] · 2순위 [AI기사 전화 · 070-5278-0328] + 실제 천장 조명·배선 비포·애프터 드래그 슬라이더 -->
+    <!-- 히어로(v23 2026-12-30 첫 화면 다이어트): 제목 + 한 줄 안내 + [무료 진단 사진 보내기] 1개 + 가벼운 전화 링크 1줄 + 천장 조명·배선 비포·애프터 드래그 슬라이더. 배지·중복 버튼·긴 부제는 덜어 냄 -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <h1 id="hero-title">전기 문제,<br /><em>무료로</em> 진단해 드려요.</h1>
-          <p class="hero-assure">현장 사진 1장만 남겨 주세요. 누전·차단기·콘센트·조명까지, 원인과 예상 비용을 먼저 안내해 드려요.</p>
+          <p class="hero-assure">현장 사진 1장만 남겨 주세요.</p>
           <div class="hero-actions">
             <a class="btn btn-hero-primary js-photo-cta" href="#photo-form">
               <span class="hero-btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2L8.8 5h6.4L16.5 7h2A1.5 1.5 0 0 1 20 8.5v9A1.5 1.5 0 0 1 18.5 19h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.4"/></svg></span>
               <span class="hero-btn-txt">무료 진단 사진 보내기</span>
             </a>
-            <a class="btn btn-hero-call" href="tel:07052780328" aria-label="AI기사 전화 070-5278-0328">
-              <span class="hero-btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.71 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.35 1.85.59 2.81.71A2 2 0 0 1 22 16.92z"/></svg></span>
-              <span class="hero-btn-txt">
-                <span class="hero-call-k">AI기사 전화</span>
-                <span class="hero-call-num">070-5278-0328</span>
-              </span>
-            </a>
           </div>
-          <ul class="hero-facts" aria-label="신뢰 안내 요약">
-            <li>사업자 인증</li>
-            <li>24시간 연중무휴</li>
-            <li>출장 전 비용 안내</li>
-            <li>실제 시공 6건</li>
-          </ul>
+          <a class="hero-call-link" href="tel:07052780328" aria-label="급한 누전·정전은 AI기사 070-5278-0328">📞 급한 누전·정전은 AI기사 070-5278-0328</a>
         </div>
 
         <!-- v22: 첫 화면에도 갤러리와 같은 '진짜 드래그' 비포·애프터 슬라이더 (실제 시공 전·후 2장, 터치·마우스·키보드) -->
@@ -3754,6 +3745,22 @@
           window.addEventListener('resize', requestUpdate);
           updateBar();
         }
+      }
+
+      // 1-2) v23 — 하단 고정바: 첫 화면(스크롤 y < 480px)에서는 숨김, 히어로를 지난 뒤에만 부드럽게 등장
+      const stickyCta = document.querySelector('.sticky-cta');
+      if (stickyCta) {
+        let stickyTicking = false;
+        const updateSticky = () => {
+          stickyTicking = false;
+          stickyCta.classList.toggle('is-shown', window.scrollY >= 480);
+        };
+        const requestSticky = () => {
+          if (!stickyTicking) { stickyTicking = true; window.requestAnimationFrame(updateSticky); }
+        };
+        window.addEventListener('scroll', requestSticky, { passive: true });
+        window.addEventListener('resize', requestSticky);
+        updateSticky();
       }
 
       // 2) 스크롤 등장(reveal) — html.js-ready 클래스가 있을 때만 숨김 상태가 되므로
