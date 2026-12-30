@@ -567,12 +567,12 @@
         var(--bg-alt);
     }
     #gallery { background: var(--bg); }
-    /* v20 — 앞 mid-cta(--bg)에서 --bg-alt로 끊김 없이 스며들고, 아래 #contact와 같은 바탕이 이어짐(경계선 제거) */
-    #tips { background: linear-gradient(180deg, var(--bg) 0%, var(--bg-alt) 240px, var(--bg-alt) 100%); }
+    /* v27 순서 교체 — 앞 #contact(--bg-alt)와 같은 바탕으로 이어지고, 아래 .mid-cta(--bg)로 끊김 없이 스며듦(경계선 제거) */
+    #tips { background: linear-gradient(180deg, var(--bg-alt) 0%, var(--bg-alt) calc(100% - 240px), var(--bg) 100%); }
     #area { background: var(--bg); padding: 64px 0 76px; }
     #contact.contact-band { background: var(--bg-alt); }
-    /* v20 — 앞 #contact(--bg-alt)에서 --bg로 부드럽게 스며들며 #area와 이어짐 */
-    #faq { background: linear-gradient(180deg, var(--bg-alt) 0%, var(--bg) 240px, var(--bg) 100%); }
+    /* v27 순서 교체 — 앞 .mid-cta(--bg)와 같은 바탕으로 이어지며 #area(--bg)와도 자연스럽게 연결 */
+    #faq { background: var(--bg); }
     .sec-head { margin-bottom: 52px; }
     .eyebrow {
       display: inline-flex;
@@ -1237,7 +1237,7 @@
 
     /* Contact band & forms */
     .contact-band { background: var(--bg-alt); }
-    /* v20: #tips·#contact는 같은 바탕이 이어지고, 아래 #faq는 그라데이션으로 스며들어 섹션 경계선 제거 */
+    /* v27: #contact·#tips는 같은 바탕(--bg-alt)이 이어지고, 아래 .mid-cta(--bg)·#faq·#area는 --bg로 이어져 섹션 경계선 제거 */
     /* (v16) #contact의 큰 AI기사 카드·전화 안내 박스는 중복이라 삭제 — 히어로·하단 고정 바·푸터에 같은 안내가 있음 */
 
     .form-card {
@@ -1844,10 +1844,10 @@
       opacity: 0.8;
     }
     .interlude-gallery {
-      /* v18: 위·아래 가로선 프레임 제거 — 앞 섹션(--bg-alt)의 은은한 빛 번짐을 이어받아 --bg로 스며들고, 아래 mid-cta(--bg)와 자연스럽게 연결 */
+      /* v27 순서 교체: 앞 #process(--bg-alt)의 은은한 빛 번짐을 이어받아, 아래 #contact(--bg-alt)와 같은 바탕으로 이어짐 */
       background:
         radial-gradient(560px 320px at 8% 0%, rgba(234, 228, 215, 0.65) 0%, rgba(234, 228, 215, 0) 70%),
-        linear-gradient(180deg, var(--bg-alt) 0%, var(--bg) 62%, var(--bg) 100%);
+        var(--bg-alt);
       padding: 104px 0 116px;
       text-align: center;
     }
@@ -2877,81 +2877,6 @@
     <section class="ge-latest" hidden aria-labelledby="ge-latest-h"><div class="ge-wrap"><h2 id="ge-latest-h">최근 시공 일지</h2><p class="ge-sub">직접 작업한 현장을 사진과 함께 기록해요.</p><div class="ge-grid"><a class="ge-card" href="/log/bathroom-waterproof-outlet/"><img src="/img/01-bathroom-waterproof-outlet-before-after.jpg" alt="욕실 방우형 콘센트 교체 시공 사진" loading="lazy" decoding="async"><div><time datetime="2026-12-22">2026.12.22 · 콘센트·스위치</time><h3>욕실 방우형 콘센트 교체</h3><p>욕실 벽의 노후 콘센트를 떼어 내고 덮개가 있는 방우형(방수 커버) 콘센트로 새로 달았어요.</p></div></a><a class="ge-card" href="/log/ceiling-wiring-lighting/"><img src="/img/06-ceiling-exposed-wiring-before.jpg" alt="천장 노출 배선 정리와 조명 마감 시공 사진" loading="lazy" decoding="async"><div><time datetime="2026-12-22">2026.12.22 · 배선·조명</time><h3>천장 노출 배선 정리와 조명 마감</h3><p>천장에 노출돼 있던 배선을 정리하고, 천장 마감 후 조명 자리를 타공해 배선을 빼냈어요.</p></div></a><a class="ge-card" href="/log/scorched-outlet-switch/"><img src="/img/09-old-outlet-box-replacement.jpg" alt="그을린 콘센트 박스와 벽 스위치 점검 시공 사진" loading="lazy" decoding="async"><div><time datetime="2026-12-22">2026.12.22 · 콘센트·스위치</time><h3>그을린 콘센트 박스와 벽 스위치 점검</h3><p>콘센트·스위치를 떼어 박스 안쪽 배선 상태를 확인하는 작업이에요. 콘센트 박스 주변에는 그을음 흔적이 남아 있었어요.</p></div></a></div><a class="ge-more" href="/log/">시공 일지 전체 보기 →</a></div></section>
     <!-- latest:end -->
 
-    <!-- 중간 배너 -->
-    <section class="mid-cta" aria-labelledby="mid-cta-title">
-      <div class="wrap">
-        <div class="mid-cta-card">
-          <span class="mid-cta-icon" aria-hidden="true">
-            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
-              <circle cx="32" cy="32" r="30" fill="#DCE8E1"/>
-              <g stroke="#1B3B2E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 22 H24 L27 17 H37 L40 22 H46 A4 4 0 0 1 50 26 V43 A4 4 0 0 1 46 47 H18 A4 4 0 0 1 14 43 V26 A4 4 0 0 1 18 22 Z" fill="#FFFDF9"/>
-                <circle cx="32" cy="34" r="8" fill="#EAE4D7" stroke="#2E6B52"/>
-                <circle cx="32" cy="34" r="2.5" fill="#2E6B52" stroke="none"/>
-                <circle cx="44" cy="28" r="1.5" fill="#2E6B52" stroke="none"/>
-              </g>
-            </svg>
-          </span>
-          <div class="mid-cta-copy">
-            <h2 id="mid-cta-title">어디가 고장 났는지, 사진으로 먼저 봐드려요</h2>
-            <p>사진 한 장과 계신 동네만 남겨주시면, 방문 전에 원인과 예상 비용부터 안내해 드립니다.</p>
-          </div>
-          <a class="btn btn-mint js-photo-cta" href="#photo-form">무료 진단 사진 보내기</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 04 현장 노트 -->
-    <section id="tips" aria-labelledby="tips-title">
-      <div class="wrap">
-        <div class="sec-head">
-          <span class="eyebrow">현장 노트</span>
-          <h2 id="tips-title">겨울철 차단기, 이렇게 확인하세요</h2>
-        </div>
-
-        <div class="note-card">
-          <div class="note-main">
-            <h3>요즘 날 추워지면서 차단기 내려간다는 연락이 많네요</h3>
-            <p>전열기구에 온수매트까지 켜면 한쪽 콘센트에 부하가 몰려 차단기가 내려갈 수 있어요. 계측기로 어느 선이 새는지 찾아야 정확합니다.</p>
-            <div class="alert-box">콘센트나 플러그에서 탄 냄새가 나거나 검게 변했다면, 다시 켜지 마시고 차단기를 내려둔 채로 연락 주세요.</div>
-          </div>
-          <div class="note-side">
-            <b>집에서 먼저 해볼 3가지</b>
-            <ol>
-              <li>전열기구를 하나씩 뽑아보세요.</li>
-              <li>다른 방 플러그도 같이 뽑아보세요.</li>
-              <li>그래도 안 되면 억지로 올리지 말고 계측기 진단을 받으세요.</li>
-            </ol>
-          </div>
-        </div>
-
-        <!-- v20 — 4줄 확인 카드(상단 배지 삭제) + 가족에게 보내기 / 내용 복사 -->
-        <div class="save-card" role="region" aria-labelledby="save-card-title">
-          <div class="save-head">
-            <h3 id="save-card-title">차단기가 내려갔을 때, 이 4가지만 확인하세요</h3>
-          </div>
-          <ol class="save-list">
-            <li><span class="save-no" aria-hidden="true">1</span><p>전열기구·온수매트 플러그를 <b>하나씩 뽑아요.</b></p></li>
-            <li><span class="save-no" aria-hidden="true">2</span><p>다른 방 플러그도 <b>같이 뽑아봐요.</b></p></li>
-            <li><span class="save-no" aria-hidden="true">3</span><p>그래도 안 되면 <b>억지로 올리지 말고</b> 차단기를 내려둬요.</p></li>
-            <li><span class="save-no" aria-hidden="true">4</span><p>탄 냄새·그을음·뜨거운 곳이 있으면 <b>다시 켜지 말고</b> 연락해요.</p></li>
-          </ol>
-          <p class="save-foot">연기나 불이 보이면 119에 먼저 신고하세요. · 강남누전전기 · gangnam-electric.github.io</p>
-          <div class="save-actions">
-            <button type="button" class="save-btn save-btn-primary" id="save-share">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12" /><path d="M8 7l4-4 4 4" /><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7" /></svg>
-              가족에게 보내기
-            </button>
-            <button type="button" class="save-btn save-btn-ghost" id="save-copy">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a1 1 0 0 1 1-1h10" /></svg>
-              내용 복사
-            </button>
-          </div>
-          <p class="save-toast" id="save-toast" role="status" aria-live="polite"></p>
-        </div>
-      </div>
-    </section>
-
     <!-- v18 — 출장 안내(#area)는 맨 아래 푸터 위로 이동. #tips와 #contact 사이의 빈 인터루드와 겹친 두 가로선은 제거 -->
     <section id="contact" class="contact-band" aria-labelledby="contact-title">
       <div class="wrap">
@@ -3124,6 +3049,81 @@
             </g>
           </svg>
         </figure>
+      </div>
+    </section>
+
+    <!-- 04 현장 노트 -->
+    <section id="tips" aria-labelledby="tips-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">현장 노트</span>
+          <h2 id="tips-title">겨울철 차단기, 이렇게 확인하세요</h2>
+        </div>
+
+        <div class="note-card">
+          <div class="note-main">
+            <h3>요즘 날 추워지면서 차단기 내려간다는 연락이 많네요</h3>
+            <p>전열기구에 온수매트까지 켜면 한쪽 콘센트에 부하가 몰려 차단기가 내려갈 수 있어요. 계측기로 어느 선이 새는지 찾아야 정확합니다.</p>
+            <div class="alert-box">콘센트나 플러그에서 탄 냄새가 나거나 검게 변했다면, 다시 켜지 마시고 차단기를 내려둔 채로 연락 주세요.</div>
+          </div>
+          <div class="note-side">
+            <b>집에서 먼저 해볼 3가지</b>
+            <ol>
+              <li>전열기구를 하나씩 뽑아보세요.</li>
+              <li>다른 방 플러그도 같이 뽑아보세요.</li>
+              <li>그래도 안 되면 억지로 올리지 말고 계측기 진단을 받으세요.</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- v20 — 4줄 확인 카드(상단 배지 삭제) + 가족에게 보내기 / 내용 복사 -->
+        <div class="save-card" role="region" aria-labelledby="save-card-title">
+          <div class="save-head">
+            <h3 id="save-card-title">차단기가 내려갔을 때, 이 4가지만 확인하세요</h3>
+          </div>
+          <ol class="save-list">
+            <li><span class="save-no" aria-hidden="true">1</span><p>전열기구·온수매트 플러그를 <b>하나씩 뽑아요.</b></p></li>
+            <li><span class="save-no" aria-hidden="true">2</span><p>다른 방 플러그도 <b>같이 뽑아봐요.</b></p></li>
+            <li><span class="save-no" aria-hidden="true">3</span><p>그래도 안 되면 <b>억지로 올리지 말고</b> 차단기를 내려둬요.</p></li>
+            <li><span class="save-no" aria-hidden="true">4</span><p>탄 냄새·그을음·뜨거운 곳이 있으면 <b>다시 켜지 말고</b> 연락해요.</p></li>
+          </ol>
+          <p class="save-foot">연기나 불이 보이면 119에 먼저 신고하세요. · 강남누전전기 · gangnam-electric.github.io</p>
+          <div class="save-actions">
+            <button type="button" class="save-btn save-btn-primary" id="save-share">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12" /><path d="M8 7l4-4 4 4" /><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7" /></svg>
+              가족에게 보내기
+            </button>
+            <button type="button" class="save-btn save-btn-ghost" id="save-copy">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a1 1 0 0 1 1-1h10" /></svg>
+              내용 복사
+            </button>
+          </div>
+          <p class="save-toast" id="save-toast" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 중간 배너 -->
+    <section class="mid-cta" aria-labelledby="mid-cta-title">
+      <div class="wrap">
+        <div class="mid-cta-card">
+          <span class="mid-cta-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+              <circle cx="32" cy="32" r="30" fill="#DCE8E1"/>
+              <g stroke="#1B3B2E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 22 H24 L27 17 H37 L40 22 H46 A4 4 0 0 1 50 26 V43 A4 4 0 0 1 46 47 H18 A4 4 0 0 1 14 43 V26 A4 4 0 0 1 18 22 Z" fill="#FFFDF9"/>
+                <circle cx="32" cy="34" r="8" fill="#EAE4D7" stroke="#2E6B52"/>
+                <circle cx="32" cy="34" r="2.5" fill="#2E6B52" stroke="none"/>
+                <circle cx="44" cy="28" r="1.5" fill="#2E6B52" stroke="none"/>
+              </g>
+            </svg>
+          </span>
+          <div class="mid-cta-copy">
+            <h2 id="mid-cta-title">어디가 고장 났는지, 사진으로 먼저 봐드려요</h2>
+            <p>사진 한 장과 계신 동네만 남겨주시면, 방문 전에 원인과 예상 비용부터 안내해 드립니다.</p>
+          </div>
+          <a class="btn btn-mint js-photo-cta" href="#photo-form">무료 진단 사진 보내기</a>
+        </div>
       </div>
     </section>
 
