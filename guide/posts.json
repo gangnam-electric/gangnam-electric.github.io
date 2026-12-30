@@ -1,5 +1,18 @@
 [
   {
+    "slug": "winter-electrical-fire",
+    "date": "2026-12-31",
+    "category": "전기 정보",
+    "keyword": "겨울철 전기화재",
+    "title": "겨울철 전기화재, 공동주택 화재 16% 늘었어요… 집에서 먼저 확인하세요",
+    "summary": "소방청 화재통계연감에 따르면 최근 5년 겨울철 화재 원인의 25.0%가 전기적 요인이에요. 같은 기간 전체 겨울 화재는 4.1% 줄었는데 공동주택 화재는 16.2% 늘었어요. 절연 열화·트래킹·접촉 불량 같은 전기적 원인과 집에서 먼저 확인할 것, 119·한전 123에 연락할 기준을 정리했어요.",
+    "readingMinutes": 6,
+    "image": "img/09-old-outlet-box-replacement.jpg",
+    "imageAlt": "콘센트를 떼어 낸 박스 주변 벽의 그을음 흔적",
+    "url": "https://gangnam-electric.github.io/guide/winter-electrical-fire/",
+    "related": ["winter-heating-appliances", "earth-leakage-breaker-test", "hapsun-first-step", "winter-condensation-outlet", "chadangi", "check", "log"]
+  },
+  {
     "slug": "earth-leakage-breaker-test",
     "date": "2026-12-30",
     "category": "전기 안전",
