@@ -3009,8 +3009,8 @@
                   <input id="f-symptom" name="symptom" type="text" maxlength="120" placeholder="예: 전열기구 켰더니 차단기가 내려가고 안 올라와요" required />
                 </div>
                 <div class="field">
-                  <label for="f-area">대략 동네 <span class="req-star" aria-hidden="true">*</span></label>
-                  <input id="f-area" name="area" type="text" placeholder="예: 강남구 삼성동, 서초구 잠원동" required />
+                  <label for="f-area">주소 <span class="req-star" aria-hidden="true">*</span></label>
+                  <input id="f-area" name="area" type="text" placeholder="예: 서울 강남구 삼성동" required />
                 </div>
                 <div class="field">
                   <label for="f-phone">연락처 <span class="req-star" aria-hidden="true">*</span></label>
@@ -3028,7 +3028,7 @@
               </select>
             </div>
 
-            <div class="form-err" id="form-err" role="alert">사진 1장, 증상 한 줄, 대략 동네, 연락처를 모두 넣어주세요.</div>
+            <div class="form-err" id="form-err" role="alert">사진 1장, 증상 한 줄, 주소, 연락처를 모두 넣어주세요.</div>
 
             <div class="form-actions">
               <button type="submit" class="btn btn-primary" id="pf-submit">사진 올리고 무료 진단 받기</button>
@@ -3558,7 +3558,7 @@
           '안녕하세요, 강남누전전기 홈페이지 보고 문의드립니다.',
           '',
           '• 증상: ' + symptom,
-          '• 대략 동네: ' + area,
+          '• 주소: ' + area,
           '• 연락처: ' + phone,
           when ? '• 희망 일정: ' + when : null,
           '• 사진: ' + ((file && file.name) || '사진 1장')
@@ -3648,7 +3648,7 @@
         const missing = [];
         if (!file) missing.push('사진 1장');
         if (!symptom) missing.push('증상 한 줄');
-        if (!area) missing.push('대략 동네');
+        if (!area) missing.push('주소');
         if (!phone) missing.push('연락처');
         if (missing.length) {
           showErr('빠진 칸을 채워주세요: ' + missing.join(', '));
