@@ -3679,6 +3679,25 @@
           return;
         }
 
+        // 텔레그램 실시간 알림(1초) — FormSubmit 전송과 병렬로 보내요.
+        // 여기서 실패해도 기존 FormSubmit 접수는 그대로 진행되므로 접수에 지장이 없어요.
+        try {
+          fetch('https://lead-notify.ieumseon.workers.dev/notify', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            keepalive: true,
+            body: JSON.stringify({
+              site: '강남누전전기',
+              symptom: symptom,
+              area: area,
+              phone: phone,
+              when: document.getElementById('f-when').value.trim(),
+              photo_count: file ? 1 : 0,
+              photo_name: file ? (file.name || '') : ''
+            })
+          }).catch(() => {});
+        } catch (_) {}
+
         // 실제 접수: FormSubmit로 사진·내용이 브라우저 기본 multipart POST로 전송돼요(사진 누락 없음).
         startSending();
         try {
