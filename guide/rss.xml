@@ -7,12 +7,23 @@
     <description>합선·누전·차단기·콘센트·조명, 고장 났을 때 먼저 읽어 보는 강남누전전기 가이드입니다.</description>
     <language>ko</language>
     <copyright>© 2026 강남누전전기 (요정랜드 주식회사)</copyright>
-    <lastBuildDate>Thu, 31 Dec 2026 09:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 09:00:00 +0900</lastBuildDate>
     <image>
       <url>https://gangnam-electric.github.io/assets/logo.png</url>
       <title>강남누전전기 전기 수리 가이드</title>
       <link>https://gangnam-electric.github.io/guide/</link>
     </image>
+    <item>
+      <title>겨울철 동파 방지 열선, 켜기 전에 겹침부터 확인하세요</title>
+      <link>https://gangnam-electric.github.io/guide/winter-heat-cable/</link>
+      <guid isPermaLink="true">https://gangnam-electric.github.io/guide/winter-heat-cable/</guid>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+      <category>겨울 전기 안전</category>
+      <dc:creator>강남누전전기</dc:creator>
+      <description><![CDATA[<p>겨울이면 수도관과 계량기 동파를 막으려고 배관에 감는 동파 방지 열선(정온전선). 한국화재보험협회가 소방청 통계를 인용한 자료에 따르면 2022년 3월부터 2025년 2월까지 열선 화재 836건 가운데 519건(약 62%)이 겨울에 났습니다.</p>
+<p>겹쳐 감기(축열)와 잘린 끝(아크 트래킹)의 위험, 대형 화재 사례, 켜기 전에 확인할 것(화재보험협회 권고 10가지), 열선 없이 동파를 막는 방법, 119·한전 123에 연락할 기준을 담았습니다.</p>
+<p><a href="https://gangnam-electric.github.io/guide/winter-heat-cable/">전체 글 읽기 →</a></p>]]></description>
+    </item>
     <item>
       <title>겨울철 전기화재, 공동주택 화재 16% 늘었어요… 집에서 먼저 확인하세요</title>
       <link>https://gangnam-electric.github.io/guide/winter-electrical-fire/</link>

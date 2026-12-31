@@ -1,5 +1,18 @@
 [
   {
+    "slug": "winter-heat-cable",
+    "date": "2027-01-01",
+    "category": "겨울 전기 안전",
+    "keyword": "동파 방지 열선",
+    "title": "겨울철 동파 방지 열선, 켜기 전에 겹침부터 확인하세요",
+    "summary": "수도관과 계량기 동파를 막으려고 배관에 감는 동파 방지 열선(정온전선)은 겹쳐 감거나 오래 쓰면 과열과 합선으로 불이 날 수 있어요. 소방청 통계로 본 열선 화재 현황, 겹쳐 감기와 잘린 끝(아크 트래킹)의 위험, 켜기 전에 확인할 것과 119·한전 123에 연락할 기준을 정리했어요.",
+    "readingMinutes": 6,
+    "image": "img/09-old-outlet-box-replacement.jpg",
+    "imageAlt": "콘센트를 떼어 낸 박스 주변 벽의 그을음 흔적",
+    "url": "https://gangnam-electric.github.io/guide/winter-heat-cable/",
+    "related": ["winter-electrical-fire", "winter-heating-appliances", "winter-condensation-outlet", "earth-leakage-breaker-test", "hapsun-first-step", "chadangi", "check", "log"]
+  },
+  {
     "slug": "winter-electrical-fire",
     "date": "2026-12-31",
     "category": "전기 정보",
