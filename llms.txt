@@ -38,6 +38,15 @@
 ### 콘센트에서 탄 냄새가 나거나 검게 변했어요.
 위험 신호입니다. 다시 켜지 말고 차단기를 내려 둔 채로 연락 주세요. 사진 한 장을 보내면 상태를 먼저 확인해 드립니다. — https://gangnam-electric.github.io/consent/
 
+### 차단기가 내려갔는데 그냥 올려도 되나요?
+탄 냄새·연기·불꽃·변색이 없고 전열기구를 몰아 쓰다 내려간 게 분명하면, 플러그를 뽑은 뒤 한 번만 올려 보세요. 올리자마자 다시 내려가면 반복하지 말고 점검을 받아요. — https://gangnam-electric.github.io/guide/breaker-tripping-causes/
+
+### 아파트 전체가 정전이면요?
+복도·엘리베이터·이웃집까지 꺼졌다면 관리사무소나 한전 고객센터 123에 먼저 문의해요. 엘리베이터에 갇혔거나 위험한 상황이면 119에 연락해요. — https://gangnam-electric.github.io/guide/apt-blackout-check/
+
+### 차단기만 바꾸면 해결되나요?
+차단기 자체가 고장이면 교체로 해결돼요. 다만 누전이나 과부하가 원인이면 새 차단기도 똑같이 내려가요. 그래서 교체 전에 원인부터 확인해요. — https://gangnam-electric.github.io/guide/gangnam-chadangi-replace/
+
 ### 겨울철 동파 방지 열선은 켜기 전에 무엇을 확인해야 하나요?
 KC 등 인증 표시가 있는 제품인지, 열선이 겹쳐 감겨 있거나 꺾이거나 피복이 손상된 곳은 없는지, 보온재는 난연·불연 재질인지 먼저 확인하세요. 기온이 영상으로 올라가면 전원을 차단하고, 설치한 지 10년이 넘은 열선은 점검·교체를 받으세요. 탄 냄새·연기·불꽃이 보이면 119에, 건물 전체 정전이나 계량기 앞쪽 문제가 의심되면 한전 고객센터 123에 문의하세요. — https://gangnam-electric.github.io/guide/winter-heat-cable/
 
@@ -80,6 +89,9 @@ KC 등 인증 표시가 있는 제품인지, 열선이 겹쳐 감겨 있거나 �
 ## 전기 수리 가이드
 
 - [가이드 전체 목록](https://gangnam-electric.github.io/guide/): 합선·누전·차단기·콘센트·조명, 고장 났을 때 먼저 읽어 보는 안내 글
+- [차단기 내려갔을 때, 원인 다섯 가지와 다시 올려도 되는 경우](https://gangnam-electric.github.io/guide/breaker-tripping-causes/): 차단기 내려갔을 때 원인 다섯 가지(누전·과부하·합선·차단기 고장·기기 고장) 구분, 다시 올려도 되는 경우, 119·한전 123 연락 기준
+- [아파트정전, 우리 집 문제인지 한전 문제인지 아는 법](https://gangnam-electric.github.io/guide/apt-blackout-check/): 아파트정전 때 우리 집만 꺼졌는지 건물 전체인지 확인하는 30초 순서, 관리사무소·한전 123·119 구분, 정전 중 냉장고·전열기구 관리
+- [강남 차단기교체, 작업 전후 사진으로 확인하세요](https://gangnam-electric.github.io/guide/gangnam-chadangi-replace/): 강남 차단기교체가 필요한 신호, 누전·과부하·차단기 고장 구분, 작업 전후 진행 순서, 비용이 달라지는 조건, 사진 찍는 방법
 - [겨울철 동파 방지 열선, 켜기 전에 겹침부터 확인하세요](https://gangnam-electric.github.io/guide/winter-heat-cable/): 동파 방지 열선(정온전선) 화재 통계, 겹쳐 감기·아크 트래킹 위험, 켜기 전 확인할 것과 119·한전 123 연락 기준
 - [겨울철 전기화재, 공동주택 화재 16% 늘었어요… 집에서 먼저 확인하세요](https://gangnam-electric.github.io/guide/winter-electrical-fire/): 최근 5년 겨울철 전기화재 통계, 절연 열화·트래킹·접촉 불량, 집에서 먼저 확인할 것
 - [누전차단기 테스트 버튼, 한 달에 한 번 눌러 확인하세요](https://gangnam-electric.github.io/guide/earth-leakage-breaker-test/): 테스트 버튼 확인 방법, 정상·이상 신호, 안전하게 확인하는 순서

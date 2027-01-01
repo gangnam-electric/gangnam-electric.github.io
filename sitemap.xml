@@ -51,6 +51,24 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://gangnam-electric.github.io/guide/breaker-tripping-causes/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://gangnam-electric.github.io/guide/apt-blackout-check/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://gangnam-electric.github.io/guide/gangnam-chadangi-replace/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://gangnam-electric.github.io/guide/winter-heat-cable/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
