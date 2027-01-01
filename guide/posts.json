@@ -1,5 +1,44 @@
 [
   {
+    "slug": "breaker-tripping-causes",
+    "date": "2027-01-01",
+    "category": "차단기",
+    "keyword": "차단기내려감",
+    "title": "차단기 내려갔을 때, 원인 다섯 가지와 다시 올려도 되는 경우",
+    "summary": "차단기가 내려갔을 때 누전·과부하·합선·차단기 고장·기기 고장 다섯 가지 원인을 구분하는 방법과, 다시 올려도 되는 경우와 119·한전 123에 연락해야 하는 경우를 정리했어요.",
+    "readingMinutes": 5,
+    "image": "img/01-bathroom-waterproof-outlet-before-after.jpg",
+    "imageAlt": "변색·파손된 욕실 콘센트를 덮개 있는 방우형 콘센트로 교체한 작업 전후",
+    "url": "https://gangnam-electric.github.io/guide/breaker-tripping-causes/",
+    "related": ["chadangi", "gangnam-chadangi-replace", "hapsun-first-step", "gangnam-nujeon-repair", "check", "log"]
+  },
+  {
+    "slug": "apt-blackout-check",
+    "date": "2027-01-01",
+    "category": "정전",
+    "keyword": "아파트정전",
+    "title": "아파트정전, 우리 집 문제인지 한전 문제인지 아는 법",
+    "summary": "아파트정전이 됐을 때 우리 집만 꺼진 건지 건물 전체가 꺼진 건지 확인하는 순서와 관리사무소·한전 고객센터 123·119에 연락할 기준을 정리했어요.",
+    "readingMinutes": 5,
+    "image": "img/06-ceiling-exposed-wiring-before.jpg",
+    "imageAlt": "천장에 여러 가닥이 얽혀 있던 노출 배선",
+    "url": "https://gangnam-electric.github.io/guide/apt-blackout-check/",
+    "related": ["jeongjeon", "breaker-tripping-causes", "gangnam-chadangi-replace", "check", "nujeon", "log"]
+  },
+  {
+    "slug": "gangnam-chadangi-replace",
+    "date": "2027-01-01",
+    "category": "차단기",
+    "keyword": "강남차단기교체",
+    "title": "강남 차단기교체, 작업 전후 사진으로 확인하세요",
+    "summary": "강남·서초·서대문 차단기 교체. 차단기가 자꾸 내려가거나 레버가 헐겁고 탄 냄새가 날 때, 교체가 필요한지 누전·과부하가 원인인지 먼저 확인하는 순서와 작업 전후 확인법을 정리했어요.",
+    "readingMinutes": 5,
+    "image": "img/09-old-outlet-box-replacement.jpg",
+    "imageAlt": "콘센트를 떼어 낸 박스 주변 벽의 그을음 흔적",
+    "url": "https://gangnam-electric.github.io/guide/gangnam-chadangi-replace/",
+    "related": ["breaker-tripping-causes", "chadangi", "gangnam-nujeon-repair", "check", "consent", "log"]
+  },
+  {
     "slug": "winter-heat-cable",
     "date": "2027-01-01",
     "category": "겨울 전기 안전",
