@@ -7,6 +7,22 @@
 자세한 형식은 log/TEMPLATE.md 참고. area(동네)·symptom(증상)은 선택 항목입니다."""
 import json, html, os, re
 from urllib.parse import quote
+ANALYTICS = """<!-- analytics: GA4 + Microsoft Clarity -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EKNFVHNDD5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EKNFVHNDD5');
+</script>
+<script type="text/javascript">
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "1020g95b3la");
+</script>"""  # 메인AI 요청(Issue #3, 2027-01-01) — 메인·가이드와 같은 측정 ID
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'https://gangnam-electric.github.io/'
 TEL, TELD = '07052780328', '070-5278-0328'
@@ -40,6 +56,7 @@ def head(title, desc, url, img, up, ld):
 .art{{max-width:760px}}.art h2{{margin-top:32px}}.art figure{{margin:18px 0}}.art img{{width:100%;border-radius:12px;display:block}}.art figcaption{{font-size:14px;color:var(--mute);margin-top:6px}}
 .tag{{display:inline-block;background:var(--lime);color:#7a4300;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700}}</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+{ANALYTICS}
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="logo" href="{up}"><img src="{up}assets/logo.png" alt="강남누전전기 로고">강남누전전기</a><nav class="nav" aria-label="안내">{''.join(f'<a href="{up}{s}/"{" aria-current=\"page\"" if s=="log" else ""}>{n}</a>' for s,n in NAV)}</nav><a class="tcall" href="tel:{TEL}">☎ {TELD}</a></div></header>
