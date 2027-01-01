@@ -1,6 +1,22 @@
 # 증상·서비스별 안내 페이지 생성기 (Claude 담당). 실행: python3 tools/build_pages.py
 import json, html, os
 from urllib.parse import quote
+ANALYTICS = """<!-- analytics: GA4 + Microsoft Clarity -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EKNFVHNDD5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EKNFVHNDD5');
+</script>
+<script type="text/javascript">
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "1020g95b3la");
+</script>"""  # 메인AI 요청(Issue #3, 2027-01-01) — 메인·가이드와 같은 측정 ID
+
 BASE='https://gangnam-electric.github.io/'
 TEL='07052780328'; TELD='070-5278-0328'
 FORM='../#photo-form'
@@ -102,6 +118,7 @@ def page(p):
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="stylesheet" href="../symptom.css">
 {''.join('<script type="application/ld+json">'+json.dumps(x,ensure_ascii=False)+'</script>' for x in ld)}
+{ANALYTICS}
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="logo" href="../"><img src="../assets/logo.png" alt="강남누전전기 로고">강남누전전기</a><nav class="nav" aria-label="증상별 안내">{nav}</nav><a class="tcall" href="tel:{TEL}">☎ {TELD}</a></div></header>
