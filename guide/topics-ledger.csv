@@ -1,7 +1,7 @@
 rank,tier,type,keyword,area,monthly_search,competition,avg_ads,intent,score,slug,status,published_date,url,title,note
 1,S,증상·수리형,전기수리,공통,3280,높음,10,수리·긴급,80,electric-repair-choose,queued,,,전기수리업체 고르기 전에 확인하는 세 가지,실측 2026-12-24 ma-pia.net(네이버 검색광고 미러) PC+모바일
 2,S,지역형,강남누전수리,강남,250,낮음,0,수리·긴급,80,gangnam-nujeon-repair,published,2026-12-25,https://gangnam-electric.github.io/guide/gangnam-nujeon-repair/,"강남 누전수리, 사진 한 장으로 먼저 확인하세요",실측 2026-12-24 ma-pia.net(네이버 검색광고 미러) PC+모바일
-3,S,지역형,강남전기수리,강남,190,중간,7,수리·긴급,80,gangnam-electric-repair,queued,,,"강남 전기수리, 어떤 상황에 불러야 할까요",실측 2026-12-24 ma-pia.net(네이버 검색광고 미러) PC+모바일
+3,S,지역형,강남전기수리,강남,190,중간,7,수리·긴급,80,gangnam-electric-repair,published,2027-01-02,https://gangnam-electric.github.io/guide/gangnam-electric-repair/,"강남 전기수리, 어떤 상황에 불러야 할까요",실측 2026-12-24 ma-pia.net(네이버 검색광고 미러) PC+모바일
 4,S,지역형,강남전기,강남,160,높음,10,수리·긴급,80,gangnam-electric,queued,,,"강남 전기, 집에서 안심하고 부르는 방법",실측 2026-12-24 ma-pia.net(네이버 검색광고 미러) PC+모바일
 5,S,지역형,방이동전기,송파,100,높음,10,수리·긴급,80,bangidong-electric,queued,,,"방이동 전기, 송파에서 빠르게 확인하는 방법",실측 2026-12-24 ma-pia.net(네이버 검색광고 미러) PC+모바일
 6,S,증상·수리형,콘센트교체,공통,3120,높음,10,교체,78,outlet-replace,queued,,,"콘센트 교체, 작업 전후로 달라지는 것",실측 2026-12-24 ma-pia.net(네이버 검색광고 미러) PC+모바일

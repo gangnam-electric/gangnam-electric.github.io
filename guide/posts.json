@@ -1,5 +1,18 @@
 [
   {
+    "slug": "gangnam-electric-repair",
+    "date": "2027-01-02",
+    "category": "전기 수리",
+    "keyword": "강남전기수리",
+    "title": "강남 전기수리, 어떤 상황에 불러야 할까요",
+    "summary": "강남 전기수리, 어떤 상황에 불러야 할지 신호부터 정리했어요. 탄 냄새·그을음·변색, 차단기 반복 차단, 콘센트·플러그 뜨거움, 콘센트·멀티탭 화재 통계와 119·한전 123 연락 기준, 직접 손대면 안 되는 것을 담았어요.",
+    "readingMinutes": 6,
+    "image": "guide/gangnam-electric-repair/cover.png",
+    "imageAlt": "탄 냄새·그을음, 차단기 반복 차단, 콘센트·플러그 뜨거움 세 가지 신호를 담은 전기 안전 인포그래픽 카드",
+    "url": "https://gangnam-electric.github.io/guide/gangnam-electric-repair/",
+    "related": ["nujeon", "chadangi", "consent", "check", "log", "breaker-tripping-causes", "gangnam-nujeon-repair", "gangnam-chadangi-replace", "hapsun-first-step", "electric-shock-prevention"]
+  },
+  {
     "slug": "breaker-tripping-causes",
     "date": "2027-01-01",
     "category": "차단기",
