@@ -58,15 +58,15 @@ def head(title, desc, url, img, up, ld):
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 {ANALYTICS}
 </head>
-<body>
+<body><p class="svc-notice" style="margin:0;padding:10px 20px;background:#FFF0D2;color:#0B2545;font-size:14px;line-height:1.6;text-align:center;word-break:keep-all">강남누전전기는 전기공사를 하지 않는 연결 서비스입니다. 공사 계약과 시공 책임의 당사자는 연결된 시공업체입니다. <a href="/privacy/" style="color:inherit;text-decoration:underline">개인정보 처리방침</a></p>
 <header class="top"><div class="wrap"><a class="logo" href="{up}"><img src="{up}assets/logo.png" alt="강남누전전기 로고">강남누전전기</a><nav class="nav" aria-label="안내">{''.join(f'<a href="{up}{s}/"{" aria-current=\"page\"" if s=="log" else ""}>{n}</a>' for s,n in NAV)}</nav><a class="tcall" href="tel:{TEL}">☎ {TELD}</a></div></header>
 '''
 
 def foot():
-    return f'''<section class="band"><div class="wrap"><h2>비슷한 증상이면 사진 한 장 보내주세요</h2><p>출장 전에 원인과 예상 비용부터 알려드려요 · 24시간 연중무휴</p>
-<div class="cta"><a class="btn p" href="tel:{TEL}">AI기사 전화 {TELD}</a><a class="btn s" href="{FORM}">사진 한 장 남기기</a></div></div></section>
-<footer><div class="wrap"><strong>강남누전전기</strong> · 서울 강남구 삼성동 · 24시간 연중무휴 · AI기사 전화 {TELD}</div></footer>
-<div class="bar"><a class="btn p" href="tel:{TEL}">☎ AI기사 전화</a><a class="btn s" href="{FORM}">사진 남기기</a></div>
+    return f'''<section class="band"><div class="wrap"><h2>비슷한 증상이면 사진 한 장 보내주세요</h2><p>증상을 남기시면 시공업체를 연결해 드려요 · 24시간 연중무휴</p>
+<div class="cta"><a class="btn p" href="tel:{TEL}">AI 상담원 전화 {TELD}</a><a class="btn s" href="{FORM}">사진 한 장 남기기</a></div></div></section>
+<footer><div class="wrap"><strong>강남누전전기</strong> · 서울 강남구 삼성동 · 24시간 연중무휴 · AI 상담원 전화 {TELD}</div></footer>
+<div class="bar"><a class="btn p" href="tel:{TEL}">☎ AI 상담원 전화</a><a class="btn s" href="{FORM}">사진 남기기</a></div>
 </body>
 </html>'''
 
@@ -76,7 +76,7 @@ def crumb(*items):
 def meta_desc(e):
     # 화면 요약(summary)은 그대로 두고, 검색 결과용 설명만 확인된 사실(요약·동네·연락 방법)로 보강
     area = f" ({e['area']})" if e.get('area') else ""
-    return f"{e['summary']}{area} 강남누전전기가 직접 작업한 {e['category']} 현장 기록이에요. 비슷한 증상이면 사진 한 장을 홈페이지 폼으로 남기거나 AI기사 070-5278-0328로 전화해 주세요."
+    return f"{e['summary']}{area} 실제 {e['category']} 현장 기록이에요. 비슷한 증상이면 사진 한 장을 홈페이지 폼으로 남기거나 AI 상담원 070-5278-0328로 전화해 주세요."
 
 def entry_page(e):
     url = f'{BASE}log/{e["slug"]}/'
@@ -113,9 +113,9 @@ def index_page(entries):
           "hasPart":[{"@type":"Article","headline":e['title'],"url":f'{BASE}log/{e["slug"]}/',"datePublished":e['date']} for e in entries]},
           crumb(("강남누전전기",BASE),("시공 일지",url))]}
     cards = ''.join(f'''<a class="logcard" href="{e["slug"]}/"><img src="../img/{e["photos"][0][0]}" alt="{E(e["title"])} 시공 사진" loading="lazy" decoding="async"><div><time datetime="{e["date"]}">{e["date"].replace("-",".")}</time> · {E(e["category"])}<h3>{E(e["title"])}</h3><p>{E(e["summary"])}</p></div></a>''' for e in entries)
-    return head('시공 일지 | 강남누전전기 실제 현장 기록', '강남누전전기가 직접 작업한 누전·차단기·콘센트·배선 현장을 사진과 함께 기록합니다. 비슷한 증상이 있다면 참고해 보세요.', url, entries[0]['photos'][0][0], '../', ld) + f'''<section class="hero"><div class="wrap">
+    return head('시공 일지 | 강남누전전기 실제 현장 기록', '실제 누전·차단기·콘센트·배선 현장을 사진과 함께 기록합니다. 비슷한 증상이 있다면 참고해 보세요.', url, entries[0]['photos'][0][0], '../', ld) + f'''<section class="hero"><div class="wrap">
 <div class="crumb"><a href="../">강남누전전기 홈</a> › 시공 일지</div>
-<h1>시공 일지</h1><p>직접 작업한 현장을 사진과 함께 기록해요. 어떤 증상이었고 어떻게 고쳤는지, 비슷한 고민이 있는 분께 참고가 되도록 남깁니다.</p>
+<h1>시공 일지</h1><p>현장 사진과 작업 내용을 기록해요. 어떤 증상이었고 어떻게 고쳤는지, 비슷한 고민이 있는 분께 참고가 되도록 남깁니다.</p>
 </div></section>
 <section><div class="wrap"><div class="loglist">{cards}</div></div></section>
 ''' + foot()
@@ -135,7 +135,7 @@ def latest_fragment(entries, n=3):
     cards = ''.join(f'<a class="ge-card" href="/log/{e["slug"]}/"><img src="/img/{e["photos"][0][0]}" alt="{E(e["title"])} 시공 사진" loading="lazy" decoding="async"><div><time datetime="{e["date"]}">{e["date"].replace("-",".")} · {E(e["category"])}</time><h3>{E(e["title"])}</h3><p>{E(e["summary"])}</p></div></a>' for e in entries[:n])
     return (f'<!-- latest:start (tools/build_log.py 자동 생성, 직접 수정 금지) -->\n<style>{css}</style>\n'
             f'<section class="ge-latest" aria-labelledby="ge-latest-h"><div class="ge-wrap"><h2 id="ge-latest-h">최근 시공 일지</h2>'
-            f'<p class="ge-sub">직접 작업한 현장을 사진과 함께 기록해요.</p><div class="ge-grid">{cards}</div>'
+            f'<p class="ge-sub">현장 사진과 작업 내용을 기록해요.</p><div class="ge-grid">{cards}</div>'
             f'<a class="ge-more" href="/log/">시공 일지 전체 보기 →</a></div></section>\n<!-- latest:end -->\n')
 
 def update_sitemap(entries):
