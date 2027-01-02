@@ -89,6 +89,7 @@ KC 등 인증 표시가 있는 제품인지, 열선이 겹쳐 감겨 있거나 �
 ## 전기 수리 가이드
 
 - [가이드 전체 목록](https://gangnam-electric.github.io/guide/): 합선·누전·차단기·콘센트·조명, 고장 났을 때 먼저 읽어 보는 안내 글
+- [강남 전기수리, 어떤 상황에 불러야 할까요](https://gangnam-electric.github.io/guide/gangnam-electric-repair/): 강남 전기수리가 필요한 신호(탄 냄새·그을음·변색, 차단기 반복 차단, 콘센트·플러그 뜨거움), 콘센트·멀티탭 화재 통계(2024년 841건·전기적 요인 89.4%), 119·한전 123 연락 기준, 직접 손대면 안 되는 것
 - [차단기 내려갔을 때, 원인 다섯 가지와 다시 올려도 되는 경우](https://gangnam-electric.github.io/guide/breaker-tripping-causes/): 차단기 내려갔을 때 원인 다섯 가지(누전·과부하·합선·차단기 고장·기기 고장) 구분, 다시 올려도 되는 경우, 119·한전 123 연락 기준
 - [아파트정전, 우리 집 문제인지 한전 문제인지 아는 법](https://gangnam-electric.github.io/guide/apt-blackout-check/): 아파트정전 때 우리 집만 꺼졌는지 건물 전체인지 확인하는 30초 순서, 관리사무소·한전 123·119 구분, 정전 중 냉장고·전열기구 관리
 - [강남 차단기교체, 작업 전후 사진으로 확인하세요](https://gangnam-electric.github.io/guide/gangnam-chadangi-replace/): 강남 차단기교체가 필요한 신호, 누전·과부하·차단기 고장 구분, 작업 전후 진행 순서, 비용이 달라지는 조건, 사진 찍는 방법
