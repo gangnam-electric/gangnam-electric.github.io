@@ -120,7 +120,7 @@ def page(p):
 {''.join('<script type="application/ld+json">'+json.dumps(x,ensure_ascii=False)+'</script>' for x in ld)}
 {ANALYTICS}
 </head>
-<body><p class="svc-notice" style="margin:0;padding:10px 20px;background:#FFF0D2;color:#0B2545;font-size:14px;line-height:1.6;text-align:center;word-break:keep-all">강남누전전기는 전기공사를 하지 않는 연결 서비스입니다. 공사 계약과 시공 책임의 당사자는 연결된 시공업체입니다. <a href="/privacy/" style="color:inherit;text-decoration:underline">개인정보 처리방침</a></p>
+<body><p class="svc-notice" style="margin:0;padding:10px 20px;background:#E6EAEF;color:#17202B;font-size:14px;line-height:1.6;text-align:center;word-break:keep-all">강남누전전기는 전기공사를 하지 않는 연결 서비스입니다. 공사 계약과 시공 책임의 당사자는 연결된 시공업체입니다. <a href="/privacy/" style="color:inherit;text-decoration:underline">개인정보 처리방침</a></p>
 <header class="top"><div class="wrap"><a class="logo" href="../"><img src="../assets/logo.png" alt="강남누전전기 로고">강남누전전기</a><nav class="nav" aria-label="증상별 안내">{nav}</nav><a class="tcall" href="tel:{TEL}">☎ {TELD}</a></div></header>
 <section class="hero"><div class="wrap">
 <div class="crumb"><a href="../">강남누전전기 홈</a> › {E(p['svc'])}</div>
